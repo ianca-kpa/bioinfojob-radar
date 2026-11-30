@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioinfoJob Radar | França & Copenhaga — Ianca Albuquerque</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome para ícones científicos e de interface -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            petrol: {
+              950: '#041f28',
+              900: '#083344',
+              800: '#155e75',
+              700: '#0e7490',
+              600: '#0891b2',
+              500: '#06b6d4',
+              100: '#cffafe',
+              50: '#ecfeff',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-active {
+      background-color: #083344;
+      color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(8, 51, 68, 0.2);
+    }
+    .tab-inactive {
+      background-color: #ffffff;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .tab-inactive:hover {
+      background-color: #f1f5f9;
+      color: #083344;
+    }
+    /* Animação suave de entrada */
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast de Notificação (substitui alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-petrol-900 text-white px-5 py-3.5 rounded-xl shadow-xl border border-petrol-700 flex items-center gap-3">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-petrol-500 text-lg"></i>
+      <span id="toast-msg" class="text-sm font-medium">Ação concluída!</span>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Principal -->
+  <header class="bg-gradient-to-r from-petrol-950 via-petrol-900 to-slate-900 text-white shadow-lg border-b border-petrol-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-petrol-700/60 border border-petrol-500/40 flex items-center justify-center text-petrol-100 shadow-inner">
+              <i class="fa-solid fa-dna text-xl"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight">BioinfoJob Radar</h1>
+                <span class="text-xs font-mono bg-petrol-800 text-petrol-100 px-2.5 py-0.5 rounded-full border border-petrol-600/50">
+                  🇫🇷 França & 🇩🇰 Copenhaga
+                </span>
+              </div>
+              <p class="text-sm text-slate-300 mt-0.5">
+                Central personalizada para <strong class="text-white">Ianca K. P. de Albuquerque, PhD</strong> • Bioinformática, Pós-Doc & Omics Data Science
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges do Perfil-Alvo -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span class="text-xs font-medium bg-slate-800/90 text-cyan-200 border border-cyan-700/50 px-2.5 py-1 rounded-lg">
+            <i class="fa-brands fa-r-project mr-1"></i>R & Shiny
+          </span>
+          <span class="text-xs font-medium bg-slate-800/90 text-cyan-200 border border-cyan-700/50 px-2.5 py-1 rounded-lg">
+            <i class="fa-solid fa-flask-vial mr-1"></i>LC-MS/MS Metabolomics
+          </span>
+          <span class="text-xs font-medium bg-slate-800/90 text-cyan-200 border border-cyan-700/50 px-2.5 py-1 rounded-lg">
+            <i class="fa-solid fa-bacterium mr-1"></i>Microbiology / AMR
+          </span>
+          <span class="text-xs font-medium bg-slate-800/90 text-cyan-200 border border-cyan-700/50 px-2.5 py-1 rounded-lg">
+            <i class="fa-solid fa-chart-network mr-1"></i>Multi-omics & Biostatistics
+          </span>
+          <a href="https://github.com/ianca-kpa?tab=repositories" target="_blank" rel="noopener noreferrer"
+             class="text-xs font-medium bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg transition">
+            <i class="fa-brands fa-github mr-1"></i>GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Navegação por Abas -->
+      <nav class="mt-6 flex flex-wrap gap-2" aria-label="Abas principais">
+        <button onclick="switchTab('radar')" id="btn-tab-radar"
+                class="tab-active px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-satellite-dish"></i>
+          <span>Radar de Vagas & Portais</span>
+        </button>
+        <button onclick="switchTab('analyzer')" id="btn-tab-analyzer"
+                class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-calculator"></i>
+          <span>Analisador de Aderência</span>
+        </button>
+        <button onclick="switchTab('generator')" id="btn-tab-generator"
+                class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Gerador de Busca</span>
+        </button>
+        <button onclick="switchTab('tracker')" id="btn-tab-tracker"
+                class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Rastreador</span>
+          <span id="tracker-badge" class="ml-1 text-xs bg-petrol-600 text-white px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="switchTab('automation')" id="btn-tab-automation"
+                class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-robot"></i>
+          <span>Automação Diária (GitHub)</span>
+        </button>
+        <button onclick="switchTab('kits')" id="btn-tab-kits"
+                class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-file-signature"></i>
+          <span>Kits (EN / FR)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- ABA 1: RADAR DE VAGAS & PORTAIS                                     -->
+    <!-- =================================================================== -->
+    <section id="tab-radar" class="fade-in space-y-6">
+      <!-- Barra de Status de Atualização Dinâmica -->
+      <div class="bg-gradient-to-r from-petrol-50 to-emerald-50 border border-petrol-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <span id="feed-status-dot" class="w-3 h-3 rounded-full bg-emerald-500 mt-1 sm:mt-0 shrink-0 animate-pulse"></span>
+          <div>
+            <p id="feed-status-text" class="text-xs sm:text-sm font-semibold text-petrol-950">
+              Sincronizando feeds dinâmicos (vagas.json + APIs europeias abertas)...
+            </p>
+            <p class="text-xs text-slate-600">
+              Scores calculados automaticamente pelo motor ponderado com base no seu perfil (R/Shiny, LC-MS/MS, Microbiologia/AMR, PhD + M2).
+            </p>
+          </div>
+        </div>
+        <button onclick="fetchDynamicFeeds(true)" class="self-start sm:self-auto bg-white hover:bg-petrol-900 hover:text-white text-petrol-900 border border-petrol-300 text-xs font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer shrink-0">
+          <i class="fa-solid fa-rotate mr-1.5"></i>Atualizar Feeds Agora
+        </button>
+      </div>
+
+      <!-- Barra de Filtros do Radar -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Atalhos Diretos & Oportunidades Ranqueadas por Aderência</h2>
+          <p class="text-sm text-slate-600">Portais oficiais da França e Copenhaga + vagas ranqueadas dinamicamente pelo seu score.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterRadar('all', this)" class="radar-cat-btn bg-petrol-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+            Todas as Áreas
+          </button>
+          <button onclick="filterRadar('postdoc', this)" class="radar-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+            Pós-Doc
+          </button>
+          <button onclick="filterRadar('rshiny', this)" class="radar-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+            Engenharia / R & Shiny
+          </button>
+          <button onclick="filterRadar('omics', this)" class="radar-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+            Metabolômica / Multi-omics
+          </button>
+          <button onclick="filterRadar('micro', this)" class="radar-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+            Microbiologia / AMR
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Duplo: Portais França vs Portais Copenhaga -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Coluna França -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">🇫🇷</span>
+              <div>
+                <h3 class="font-bold text-base">Portais Oficiais — França</h3>
+                <p class="text-xs text-slate-300">Nice/Sophia Antipolis, Paris, Lyon, Montpellier & Nacional</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono bg-petrol-800 px-2.5 py-1 rounded-md">6 portais</span>
+          </div>
+          <div id="portals-france" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+
+        <!-- Coluna Copenhaga / Dinamarca -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-petrol-950 text-white px-5 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">🇩🇰</span>
+              <div>
+                <h3 class="font-bold text-base">Portais Oficiais — Copenhaga / Medicon Valley</h3>
+                <p class="text-xs text-petrol-100">Storkøbenhavn, Lyngby, Søborg, Ballerup & Frederiksberg</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono bg-petrol-800 px-2.5 py-1 rounded-md">6 portais</span>
+          </div>
+          <div id="portals-denmark" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Vagas Ranqueadas pelo Motor de Aderência -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">
+              <i class="fa-solid fa-bullseye text-petrol-700 mr-1.5"></i>Vagas Mapeadas & Feeds Dinâmicos (Ordenadas por Score %)
+            </h3>
+            <p class="text-xs text-slate-600">Cada card exibe o score real calculado pelo algoritmo e os termos do seu CV detectados na vaga.</p>
+          </div>
+        </div>
+        <div id="sample-jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 2: ANALISADOR DE ADERÊNCIA (COLAR VAGA)                         -->
+    <!-- =================================================================== -->
+    <section id="tab-analyzer" class="hidden fade-in space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Formulário de Entrada da Vaga -->
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">
+              <i class="fa-solid fa-microscope text-petrol-700 mr-1.5"></i>Analisador de Aderência de Vaga
+            </h2>
+            <p class="text-sm text-slate-600">Cole o anúncio completo do LinkedIn, SFBI, UCPH, CNRS, INSERM ou Novo Nordisk para calcular sua compatibilidade real.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Título da Vaga *</label>
+              <input type="text" id="an-title" placeholder="Ex: Postdoc in Metabolomics & R"
+                     class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Instituição / Empresa</label>
+              <input type="text" id="an-org" placeholder="Ex: UCPH / CNRS / Novo Nordisk"
+                     class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">País / Região</label>
+              <select id="an-country" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none bg-white">
+                <option value="França">🇫🇷 França</option>
+                <option value="Copenhaga (Dinamarca)">🇩🇰 Copenhaga (Dinamarca)</option>
+                <option value="Outro (Europa)">🇪🇺 Outro (Europa)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Link da Vaga (Opcional)</label>
+              <input type="url" id="an-link" placeholder="https://..."
+                     class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none">
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-semibold text-slate-700">Descrição Completa da Vaga (EN / FR) *</label>
+              <button type="button" onclick="fillSampleDescription()" class="text-xs text-petrol-700 hover:underline font-medium cursor-pointer">
+                Preencher exemplo de vaga
+              </button>
+            </div>
+            <textarea id="an-desc" rows="8" placeholder="Cole aqui os requisitos, responsabilidades e palavras-chave da vaga..."
+                      class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button type="button" onclick="runJobAnalysis()"
+                    class="flex-1 bg-petrol-900 hover:bg-petrol-800 text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
+              <i class="fa-solid fa-calculator mr-1.5"></i>Calcular Aderência
+            </button>
+            <button type="button" onclick="clearAnalyzer()"
+                    class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
+              Limpar
+            </button>
+          </div>
+        </div>
+
+        <!-- Resultado Detalhado do Cálculo -->
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
+          <div id="analyzer-empty" class="my-auto text-center py-12 px-4">
+            <div class="w-14 h-14 rounded-2xl bg-petrol-50 text-petrol-700 flex items-center justify-center mx-auto mb-3 text-2xl">
+              <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base">Aguardando descrição da vaga</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
+              O motor pondera suas competências em <strong>Peso 3</strong> (R, Shiny, Metabolomics, LC-MS, Omics, Biostatistics), <strong>Peso 2</strong> (Python, Microbiology, AMR, Mycology, Git, Docker) e <strong>Peso 1</strong> (PhD, Postdoc, Linux, Workflow, Clinical).
+            </p>
+          </div>
+
+          <div id="analyzer-result" class="hidden space-y-5">
+            <!-- Cabeçalho do Score -->
+            <div class="flex items-center justify-between gap-4 bg-slate-900 text-white p-4 rounded-2xl">
+              <div>
+                <span class="text-xs font-mono uppercase text-cyan-300">Compatibilidade Estimada</span>
+                <h3 id="res-title" class="font-bold text-base sm:text-lg leading-snug mt-0.5">Título da Vaga</h3>
+                <p id="res-cv-rec" class="text-xs text-slate-300 mt-1">CV recomendado: ...</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div id="res-score" class="text-3xl sm:text-4xl font-extrabold text-emerald-400">0%</div>
+                <span id="res-tier" class="text-[11px] font-mono bg-white/10 px-2 py-0.5 rounded">Alta Aderência</span>
+              </div>
+            </div>
+
+            <!-- Barras por Pilar -->
+            <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Decomposição por Pilar do Perfil</h4>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Stack Técnica (R, Shiny, Python, Estatística/FDR)</span>
+                  <span id="pillar-tech-val">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2">
+                  <div id="pillar-tech-bar" class="bg-petrol-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Domínio Ômico & Biológico (Metabolômica LC-MS/MS, Microbiologia/AMR)</span>
+                  <span id="pillar-bio-val">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2">
+                  <div id="pillar-bio-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Nível Acadêmico & Fluxo Científico (PhD, Postdoc, Reprodutibilidade)</span>
+                  <span id="pillar-acad-val">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2">
+                  <div id="pillar-acad-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Matches e Gaps -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-emerald-50/70 border border-emerald-200 p-3.5 rounded-xl">
+                <h4 class="text-xs font-bold text-emerald-900 mb-2">
+                  <i class="fa-solid fa-circle-check mr-1"></i>Termos com Match no seu CV
+                </h4>
+                <div id="res-matches" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-200 p-3.5 rounded-xl">
+                <h4 class="text-xs font-bold text-amber-900 mb-2">
+                  <i class="fa-solid fa-triangle-exclamation mr-1"></i>Possíveis Gaps / Pontos de Atenção
+                </h4>
+                <div id="res-gaps" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Dica de Adaptação -->
+            <div id="res-advice" class="text-xs text-slate-700 bg-petrol-50 border border-petrol-200 p-3.5 rounded-xl leading-relaxed">
+            </div>
+
+            <!-- Botões de Ação Pós-Análise -->
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button type="button" onclick="saveAnalyzedToRadar()"
+                      class="flex-1 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition cursor-pointer">
+                <i class="fa-solid fa-satellite-dish mr-1"></i>Adicionar ao Radar
+              </button>
+              <button type="button" onclick="saveAnalyzedToTracker()"
+                      class="flex-1 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition cursor-pointer">
+                <i class="fa-solid fa-bookmark mr-1"></i>Salvar no Rastreador
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 3: GERADOR DE BUSCA INTELIGENTE (BOOLEAN BUILDER)               -->
+    <!-- =================================================================== -->
+    <section id="tab-generator" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="mb-5">
+          <h2 class="text-lg font-bold text-slate-900">Gerador de Busca Booleana Sob Medida</h2>
+          <p class="text-sm text-slate-600">Combine suas competências técnicas, regiões de interesse e tipo de contrato para gerar queries otimizadas e abrir buscas em 1 clique.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Bloco 1: Habilidades -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h3 class="text-sm font-bold text-petrol-900 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-code"></i> 1. Habilidades & Domínios
+            </h3>
+            <div class="space-y-2.5 text-sm">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="bool-skill mt-1 rounded text-petrol-700 focus:ring-petrol-600" value='("R" OR "RStudio" OR "Shiny")' checked onchange="updateBooleanQuery()">
+                <span><strong>R / Shiny</strong> <span class="block text-xs text-slate-500">Pipelines reprodutíveis, dashboards interativos</span></span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="bool-skill mt-1 rounded text-petrol-700 focus:ring-petrol-600" value='("metabolomics" OR "LC-MS" OR "Compound Discoverer" OR "mass spectrometry")' checked onchange="updateBooleanQuery()">
+                <span><strong>LC-MS/MS Metabolomics</strong> <span class="block text-xs text-slate-500">Un-targeted, QC/LOESS, anotação</span></span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="bool-skill mt-1 rounded text-petrol-700 focus:ring-petrol-600" value='("microbiology" OR "antimicrobial resistance" OR "mycology" OR "Candida" OR "infectious diseases")' onchange="updateBooleanQuery()">
+                <span><strong>Microbiology / AMR</strong> <span class="block text-xs text-slate-500">Resistência antifúngica, patógenos</span></span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="bool-skill mt-1 rounded text-petrol-700 focus:ring-petrol-600" value='("multi-omics" OR "omics" OR "biostatistics" OR "data analysis")' onchange="updateBooleanQuery()">
+                <span><strong>Multi-omics / Biostatistics</strong> <span class="block text-xs text-slate-500">PCA, FDR, estatística multivariada</span></span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="bool-skill mt-1 rounded text-petrol-700 focus:ring-petrol-600" value='("Python" OR "Linux" OR "Git")' onchange="updateBooleanQuery()">
+                <span><strong>Python & Linux</strong> <span class="block text-xs text-slate-500">Automação e análise de dados</span></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Bloco 2: Localização -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h3 class="text-sm font-bold text-petrol-900 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-location-dot"></i> 2. Localizações
+            </h3>
+            <div class="space-y-2.5 text-sm">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="bool-loc mt-1 rounded text-petrol-700 focus:ring-petrol-600" value='("France")' checked onchange="updateBooleanQuery()">
+                <span><strong>🇫🇷 França (Geral)</strong> <span class="block text-xs text-slate-500">Todo o território francês</span></span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="bool-loc mt-1 rounded text-petrol-700 focus:ring-petrol-600" value='("Nice" OR "Sophia Antipolis" OR "Valbonne" OR "Côte d'\''Azur")' onchange="updateBooleanQuery()">
+                <span><strong>🇫🇷 Nice / Sophia Antipolis</strong> <span class="block text-xs text-slate-500">IPMC, CNRS, INRIA, biotechs locais</span></span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="bool-loc mt-1 rounded text-petrol-700 focus:ring-petrol-600" value='("Paris" OR "Île-de-France")' onchange="updateBooleanQuery()">
+                <span><strong>🇫🇷 Paris / Île-de-France</strong> <span class="block text-xs text-slate-500">Pasteur, Curie, INSERM, CNRS</span></span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="bool-loc mt-1 rounded text-petrol-700 focus:ring-petrol-600" value='("Copenhagen" OR "København" OR "Lyngby" OR "Søborg" OR "Denmark")' checked onchange="updateBooleanQuery()">
+                <span><strong>🇩🇰 Copenhaga / Grande Copenhaga</strong> <span class="block text-xs text-slate-500">UCPH, DTU, Novo Nordisk, Novonesis</span></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Bloco 3: Tipo de Contrato -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h3 class="text-sm font-bold text-petrol-900 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-briefcase"></i> 3. Tipo de Posição / Contrato
+            </h3>
+            <div class="space-y-2.5 text-sm">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="bool-role mt-1 rounded text-petrol-700 focus:ring-petrol-600" value='("Postdoc" OR "Postdoctoral" OR "Post-doctorant")' checked onchange="updateBooleanQuery()">
+                <span><strong>Postdoc / Pós-Doutorado</strong> <span class="block text-xs text-slate-500">Universidades, CNRS, INSERM, UCPH</span></span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="bool-role mt-1 rounded text-petrol-700 focus:ring-petrol-600" value='("Bioinformatician" OR "Bioinformatics Engineer" OR "Ingénieur de Recherche" OR "Ingénieur d'\''études" OR "CDD")' checked onchange="updateBooleanQuery()">
+                <span><strong>Ingénieur de Recherche / CDD</strong> <span class="block text-xs text-slate-500">Engenharia bioinformática e plataformas</span></span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="bool-role mt-1 rounded text-petrol-700 focus:ring-petrol-600" value='("Data Scientist" OR "Computational Biologist" OR "Biotech" OR "Pharma")' onchange="updateBooleanQuery()">
+                <span><strong>Indústria / Biotech / Pharma</strong> <span class="block text-xs text-slate-500">P&D privado, CDI ou contratos industriais</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resultado da String Booleana -->
+        <div class="mt-6 bg-petrol-950 text-white p-5 rounded-2xl border border-petrol-800">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-petrol-100">
+              <i class="fa-solid fa-terminal mr-1.5"></i>String Booleana Gerada
+            </span>
+            <button onclick="copyBooleanQuery()" class="bg-petrol-700 hover:bg-petrol-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition self-start sm:self-auto cursor-pointer">
+              <i class="fa-regular fa-copy mr-1"></i>Copiar Query
+            </button>
+          </div>
+          <textarea id="boolean-output" rows="3" readonly
+                    class="w-full bg-slate-900/90 text-cyan-200 font-mono text-xs sm:text-sm p-3.5 rounded-xl border border-slate-700 focus:outline-none resize-none"></textarea>
+
+          <!-- Botões de Busca em 1 Clique -->
+          <div class="mt-4 pt-4 border-t border-petrol-800/80">
+            <p class="text-xs text-slate-300 mb-3 font-medium">Pesquisar diretamente com esta combinação:</p>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="launchSearch('google')" class="bg-white text-slate-900 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+                <i class="fa-brands fa-google text-petrol-700"></i> Google Jobs / Busca Web
+              </button>
+              <button onclick="launchSearch('linkedin')" class="bg-[#0a66c2] hover:bg-[#004182] text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+                <i class="fa-brands fa-linkedin"></i> LinkedIn Vagas
+              </button>
+              <button onclick="launchSearch('euraxess')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+                <span>🇪🇺</span> EURAXESS (FR & DK)
+              </button>
+              <button onclick="launchSearch('sfbi')" class="bg-petrol-700 hover:bg-petrol-600 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+                <span>🇫🇷</span> SFBI Emplois (França)
+              </button>
+              <button onclick="launchSearch('jobindex')" class="bg-rose-700 hover:bg-rose-600 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+                <span>🇩🇰</span> Jobindex (Copenhaga)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 4: RASTREADOR DE CANDIDATURAS (LOCALSTORAGE + CSV)              -->
+    <!-- =================================================================== -->
+    <section id="tab-tracker" class="hidden fade-in space-y-6">
+      <!-- Cards de Resumo Estatístico -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Total Salvas</span>
+          <div id="stat-total" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Na Fila (Salva)</span>
+          <div id="stat-salva" class="text-2xl font-bold text-slate-700 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="text-xs font-semibold text-petrol-700">Aplicadas</span>
+          <div id="stat-aplicada" class="text-2xl font-bold text-petrol-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="text-xs font-semibold text-amber-600">Entrevistas</span>
+          <div id="stat-entrevista" class="text-2xl font-bold text-amber-700 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm col-span-2 sm:col-span-1">
+          <span class="text-xs font-semibold text-emerald-600">Ofertas</span>
+          <div id="stat-oferta" class="text-2xl font-bold text-emerald-700 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Formulário para Adicionar Vaga Manualmente -->
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+        <h3 class="text-base font-bold text-slate-900 mb-3">
+          <i class="fa-solid fa-plus-circle text-petrol-700 mr-1.5"></i>Adicionar Nova Candidatura
+        </h3>
+        <form id="add-job-form" onsubmit="addApplication(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <input type="text" id="job-title" required placeholder="Cargo (ex: Postdoc Omics)"
+                 class="px-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none">
+          <input type="text" id="job-org" required placeholder="Instituição (ex: CNRS / UCPH)"
+                 class="px-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none">
+          <select id="job-country" class="px-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none bg-white">
+            <option value="França">🇫🇷 França</option>
+            <option value="Copenhaga (Dinamarca)">🇩🇰 Copenhaga (Dinamarca)</option>
+          </select>
+          <select id="job-cv" class="px-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none bg-white">
+            <option value="CV_Metabolomics_R_Shiny">CV Metabolomics & R/Shiny</option>
+            <option value="CV_Microbiology_AMR_Omics">CV Microbiology / AMR & Omics</option>
+            <option value="CV_Bioinfo_Francais">CV Français (Ingénieur/Postdoc)</option>
+          </select>
+          <select id="job-status" class="px-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none bg-white">
+            <option value="Salva">Salva</option>
+            <option value="Aplicada">Aplicada</option>
+            <option value="Entrevista">Entrevista</option>
+            <option value="Oferta">Oferta</option>
+          </select>
+          <div class="flex gap-2">
+            <input type="url" id="job-link" placeholder="Link (opcional)"
+                   class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none">
+            <button type="submit" class="bg-petrol-900 hover:bg-petrol-800 text-white px-4 py-2 rounded-xl text-sm font-semibold transition shrink-0 cursor-pointer">
+              Salvar
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Controles de Visualização, Filtros e Exportação -->
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl self-start">
+            <button id="view-table-btn" onclick="setTrackerView('table')" class="bg-white text-petrol-900 shadow-sm px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+              <i class="fa-solid fa-table mr-1"></i>Tabela
+            </button>
+            <button id="view-kanban-btn" onclick="setTrackerView('kanban')" class="text-slate-600 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+              <i class="fa-solid fa-columns mr-1"></i>Kanban
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filter-country" onchange="renderTracker()" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white">
+              <option value="ALL">Todos os Países</option>
+              <option value="França">🇫🇷 França</option>
+              <option value="Copenhaga (Dinamarca)">🇩🇰 Copenhaga (Dinamarca)</option>
+            </select>
+            <select id="filter-status" onchange="renderTracker()" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white">
+              <option value="ALL">Todos os Status</option>
+              <option value="Salva">Salva</option>
+              <option value="Aplicada">Aplicada</option>
+              <option value="Entrevista">Entrevista</option>
+              <option value="Oferta">Oferta</option>
+            </select>
+            <button onclick="exportCSV()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+              <i class="fa-solid fa-file-csv mr-1"></i>Exportar CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Visualização Tabela -->
+        <div id="tracker-table-container" class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs font-bold uppercase text-slate-500">
+                <th class="py-3 px-3">Vaga / Instituição</th>
+                <th class="py-3 px-3">Local</th>
+                <th class="py-3 px-3">CV Utilizado</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3">Data</th>
+                <th class="py-3 px-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- Visualização Kanban -->
+        <div id="tracker-kanban-container" class="hidden grid grid-cols-1 md:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 5: AUTOMAÇÃO DIÁRIA (GITHUB ACTIONS + PYTHON)                   -->
+    <!-- =================================================================== -->
+    <section id="tab-automation" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-petrol-700 bg-petrol-50 px-2.5 py-1 rounded-md">
+              100% Gratuito via GitHub Pages + GitHub Actions
+            </span>
+            <h2 class="text-lg font-bold text-slate-900 mt-1.5">Kit de Atualização Diária Automática (08:00 CET)</h2>
+            <p class="text-sm text-slate-600">
+              Hospede este arquivo HTML como <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">index.html</code> no seu GitHub junto com os dois arquivos abaixo. Todo dia às 8h da manhã, o GitHub buscará vagas novas da França e de Copenhaga, calculará seu score e atualizará o <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">vagas.json</code> automaticamente.
+            </p>
+          </div>
+        </div>
+
+        <!-- Passo a Passo Rápido -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <span class="font-bold text-petrol-900 block mb-1">Passo 1: Criar Repositório</span>
+            Crie um repositório público (ex: <code class="font-mono">bioinfojob-radar</code>) em <code class="font-mono">github.com/ianca-kpa</code> e suba este HTML renomeado para <code class="font-mono">index.html</code>.
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <span class="font-bold text-petrol-900 block mb-1">Passo 2: Adicionar Script & Workflow</span>
+            Salve <code class="font-mono">fetch_jobs.py</code> na raiz e <code class="font-mono">.github/workflows/daily-radar.yml</code> na pasta de workflows.
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <span class="font-bold text-petrol-900 block mb-1">Passo 3: Ativar GitHub Pages</span>
+            Em <em>Settings → Pages</em>, selecione a branch <code class="font-mono">main</code>. O painel passará a carregar <code class="font-mono">vagas.json</code> atualizado diariamente!
+          </div>
+        </div>
+
+        <!-- Arquivos Prontos para Copiar / Baixar -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Arquivo 1: fetch_jobs.py -->
+          <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-col justify-between border border-slate-800">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs font-mono text-cyan-300 font-semibold">
+                  <i class="fa-brands fa-python mr-1.5"></i>fetch_jobs.py
+                </span>
+                <div class="flex gap-2">
+                  <button onclick="copyCode('code-fetch-py')" class="text-xs bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                    <i class="fa-regular fa-copy mr-1"></i>Copiar
+                  </button>
+                  <button onclick="downloadCodeFile('fetch_jobs.py', 'code-fetch-py')" class="text-xs bg-petrol-700 hover:bg-petrol-600 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                    <i class="fa-solid fa-download mr-1"></i>Baixar
+                  </button>
+                </div>
+              </div>
+              <textarea id="code-fetch-py" rows="15" readonly class="w-full bg-slate-950 text-slate-200 font-mono text-xs p-3 rounded-xl border border-slate-800 focus:outline-none">import json
+import re
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+
+# Pesos calibrados para o perfil da Ianca K. P. de Albuquerque
+WEIGHTS = {
+    3: ["r", "shiny", "metabolomics", "lc-ms", "compound discoverer", "omics", "biostatistics", "fdr"],
+    2: ["python", "microbiology", "antimicrobial", "antifungal", "fungal", "mycology", "git", "docker", "data integration", "bioinformatics"],
+    1: ["phd", "postdoc", "postdoctoral", "linux", "workflow", "reproducible", "clinical", "digital health", "pca", "visualization"]
+}
+
+def compute_score(text):
+    text_low = text.lower()
+    matched = []
+    raw_points = 0
+    for weight, terms in WEIGHTS.items():
+        for term in terms:
+            pattern = r"\b" + re.escape(term) + r"\b"
+            if re.search(pattern, text_low):
+                matched.append(term)
+                raw_points += weight
+    # Normaliza contra um alvo forte de 18 pontos
+    score = min(99, max(35, round((raw_points / 18) * 100)))
+    return score, matched
+
+def fetch_arbeitnow():
+    jobs = []
+    url = "https://www.arbeitnow.com/api/job-board-api"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "BioinfoJobRadar/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            for item in data.get("data", []):
+                title = item.get("title", "")
+                desc = item.get("description", "")
+                loc = item.get("location", "")
+                blob = f"{title} {desc} {loc}"
+                if any(k in blob.lower() for k in ["bioinformatic", "metabolomic", "omics", "computational biolog", "biostatistic", "r shiny"]):
+                    score, matched = compute_score(blob)
+                    country = "Copenhaga (Dinamarca)" if any(c in loc.lower() for c in ["copenhagen", "denmark", "københavn"]) else ("França" if "france" in loc.lower() else f"Europa ({loc})")
+                    jobs.append({
+                        "title": title,
+                        "org": item.get("company_name", "European Employer"),
+                        "country": country,
+                        "category": "postdoc" if "postdoc" in title.lower() else "omics",
+                        "cv": "CV Metabolomics & R/Shiny",
+                        "link": item.get("url", ""),
+                        "description": re.sub("<[^<]+?>", "", desc)[:400],
+                        "score": score,
+                        "matched": matched,
+                        "source": "Arbeitnow API"
+                    })
+    except Exception as e:
+        print("Aviso Arbeitnow:", e)
+    return jobs
+
+def main():
+    collected = fetch_arbeitnow()
+    collected.sort(key=lambda x: x["score"], reverse=True)
+    payload = {
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "count": len(collected),
+        "jobs": collected[:30]
+    }
+    with open("vagas.json", "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"Salvo vagas.json com {len(payload['jobs'])} vagas.")
+
+if __name__ == "__main__":
+    main()</textarea>
+            </div>
+          </div>
+
+          <!-- Arquivo 2: .github/workflows/daily-radar.yml -->
+          <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-col justify-between border border-slate-800">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs font-mono text-emerald-300 font-semibold">
+                  <i class="fa-solid fa-gear mr-1.5"></i>.github/workflows/daily-radar.yml
+                </span>
+                <div class="flex gap-2">
+                  <button onclick="copyCode('code-workflow-yml')" class="text-xs bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                    <i class="fa-regular fa-copy mr-1"></i>Copiar
+                  </button>
+                  <button onclick="downloadCodeFile('daily-radar.yml', 'code-workflow-yml')" class="text-xs bg-petrol-700 hover:bg-petrol-600 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                    <i class="fa-solid fa-download mr-1"></i>Baixar
+                  </button>
+                </div>
+              </div>
+              <textarea id="code-workflow-yml" rows="15" readonly class="w-full bg-slate-950 text-slate-200 font-mono text-xs p-3 rounded-xl border border-slate-800 focus:outline-none">name: Atualizar BioinfoJob Radar Diariamente
+
+on:
+  schedule:
+    # Roda todos os dias às 07:00 UTC (08:00 CET em Nice e Copenhaga)
+    - cron: '0 7 * * *'
+  workflow_dispatch: # Permite rodar manualmente na aba Actions do GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  update-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Buscar vagas e calcular aderência
+        run: python fetch_jobs.py
+
+      - name: Salvar vagas.json atualizado no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add vagas.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: atualiza vagas.json automaticamente" && git push)</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 6: KITS DE CANDIDATURA (EN / FR)                                -->
+    <!-- =================================================================== -->
+    <section id="tab-kits" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="mb-5">
+          <h2 class="text-lg font-bold text-slate-900">Kits de Candidatura Prontos (Inglês & Francês)</h2>
+          <p class="text-sm text-slate-600">Textos calibrados com base no seu PhD em Medicina Tropical, M2 em Bioinformática (Université Côte d'Azur) e projeto de metabolômica no IPMC/CNRS.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Kit 1: Summary Metabolomics & R/Shiny (EN) -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-petrol-800 bg-petrol-100 px-2.5 py-0.5 rounded-md">
+                  🇬🇧 Summary • Foco Metabolomics & R/Shiny
+                </span>
+                <button onclick="copyKit('kit-summary-metabo')" class="text-xs font-semibold bg-petrol-900 hover:bg-petrol-800 text-white px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  <i class="fa-regular fa-copy mr-1"></i>Copiar
+                </button>
+              </div>
+              <textarea id="kit-summary-metabo" rows="6" readonly class="w-full text-xs sm:text-sm text-slate-800 bg-white p-3 rounded-xl border border-slate-200 focus:outline-none">Bioinformatician and Computational Biologist (M2, Université Côte d'Azur) with a PhD in Tropical Medicine and strong expertise in untargeted LC-MS/MS metabolomics, statistical data analysis, and reproducible R/Shiny workflow development. Experienced in processing Compound Discoverer outputs, LOESS-based QC normalization, multivariate statistics (PCA, FDR correction), and building interactive Shiny applications for biological data exploration (IPMC/CNRS). Seeking Bioinformatics Engineer, Omics Data Scientist, or Postdoctoral roles in France or Copenhagen.</textarea>
+            </div>
+          </div>
+
+          <!-- Kit 2: Summary Microbiology / AMR & Multi-omics (EN) -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-md">
+                  🇬🇧 Summary • Foco Microbiology / AMR & Multi-omics
+                </span>
+                <button onclick="copyKit('kit-summary-micro')" class="text-xs font-semibold bg-petrol-900 hover:bg-petrol-800 text-white px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  <i class="fa-regular fa-copy mr-1"></i>Copiar
+                </button>
+              </div>
+              <textarea id="kit-summary-micro" rows="6" readonly class="w-full text-xs sm:text-sm text-slate-800 bg-white p-3 rounded-xl border border-slate-200 focus:outline-none">Translational Researcher and Bioinformatician combining a PhD in Tropical Medicine (antimicrobial resistance, medical mycology, and host-pathogen models) with an M2 in Bioinformatics & Computational Biology (France) and a Specialization in Data Science & Digital Health. Skilled in R, Python, Shiny, biostatistics, and omics data integration, bridging wet-lab microbiological insights with reproducible computational pipelines across international teams in France and Denmark.</textarea>
+            </div>
+          </div>
+
+          <!-- Kit 3: Résumé Professionnel en Français -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-md">
+                  🇫🇷 Profil CV • Ingénieur Bioinformatique / Post-doc
+                </span>
+                <button onclick="copyKit('kit-summary-fr')" class="text-xs font-semibold bg-petrol-900 hover:bg-petrol-800 text-white px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  <i class="fa-regular fa-copy mr-1"></i>Copiar
+                </button>
+              </div>
+              <textarea id="kit-summary-fr" rows="6" readonly class="w-full text-xs sm:text-sm text-slate-800 bg-white p-3 rounded-xl border border-slate-200 focus:outline-none">Bioinformaticienne titulaire d'un Doctorat en Médecine Tropicale (microbiologie et résistance aux antifongiques) et d'un Master 2 en Bioinformatique et Biologie Computationnelle (Université Côte d'Azur). Expérience confirmée en analyse de données omiques (métabolomique LC-MS/MS sous Compound Discoverer), biostatistiques, développement de pipelines reproductibles sous R et création d'applications interactives R Shiny (stage à l'IPMC - CNRS/UCA). Disponible pour un poste d'Ingénieur de Recherche, Bioinformaticienne ou Post-doctorat.</textarea>
+            </div>
+          </div>
+
+          <!-- Kit 4: Cold Email para PIs (França & Copenhaga) -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md">
+                  ✉️ Cold Email para PIs (França & Copenhaga - EN)
+                </span>
+                <button onclick="copyKit('kit-cold-email')" class="text-xs font-semibold bg-petrol-900 hover:bg-petrol-800 text-white px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  <i class="fa-regular fa-copy mr-1"></i>Copiar
+                </button>
+              </div>
+              <textarea id="kit-cold-email" rows="6" readonly class="w-full text-xs sm:text-sm text-slate-800 bg-white p-3 rounded-xl border border-slate-200 focus:outline-none">Subject: Postdoctoral / Bioinformatician Inquiry — Omics Data Analysis, R/Shiny & Microbiology
+
+Dear Prof./Dr. [Last Name],
+
+I am writing to express my strong interest in joining your research group at [Institution/University]. I hold a PhD in Tropical Medicine (focused on fungal pathogenesis and antimicrobial resistance, including a visiting stay at Université de Nantes) and recently completed my Master 2 in Bioinformatics and Computational Biology at Université Côte d'Azur, where I developed reproducible R pipelines and an interactive Shiny application for untargeted LC-MS/MS metabolomics at IPMC (CNRS).
+
+I would welcome the opportunity to discuss potential Postdoctoral or Bioinformatics Engineer openings—or joint fellowship applications—in your lab. Please find my CV attached, and feel free to explore my R/Shiny workflows on GitHub (github.com/ianca-kpa).
+
+Best regards,
+Ianca Karine Prudencio de Albuquerque, PhD</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>BioinfoJob Radar • Desenvolvido para <strong>Ianca K. P. de Albuquerque</strong></p>
+      <p>Os dados do Rastreador ficam salvos localmente no seu navegador (localStorage).</p>
+    </div>
+  </footer>
+
+  <!-- Lógica JavaScript Completa -->
+  <script>
+    // =========================================================================
+    // 0. MOTOR DE CÁLCULO PONDERADO DE ADERÊNCIA (PERFIL IANCA ALBUQUERQUE)
+    // =========================================================================
+    const PROFILE_KEYWORDS = {
+      weight3: {
+        weight: 3,
+        pillar: 'tech_omics',
+        terms: ['R', 'Shiny', 'Metabolomics', 'LC-MS', 'LC-MS/MS', 'Compound Discoverer', 'Omics', 'Biostatistics', 'FDR']
+      },
+      weight2: {
+        weight: 2,
+        pillar: 'bio_dev',
+        terms: ['Python', 'Microbiology', 'Antimicrobial', 'Antifungal', 'Fungal', 'Mycology', 'Candida', 'Git', 'Docker', 'Data Integration', 'Bioinformatics']
+      },
+      weight1: {
+        weight: 1,
+        pillar: 'acad',
+        terms: ['PhD', 'Postdoc', 'Postdoctoral', 'Linux', 'Workflow', 'Reproducible', 'Clinical', 'Digital Health', 'PCA', 'Visualization', 'Multi-omics']
+      }
+    };
+
+    const COMMON_GAPS_DICTIONARY = [
+      { term: 'Nextflow', tip: 'Mencione sua experiência em pipelines reprodutíveis em R/Linux e facilidade para migrar fluxos para Nextflow/Snakemake.' },
+      { term: 'Snakemake', tip: 'Destaque automação de fluxos analíticos e versionamento Git no seu estágio no IPMC/CNRS.' },
+      { term: 'Single-cell', tip: 'Enfatize seu domínio em redução de dimensionalidade (PCA), normalização e estatística multivariada em R, diretamente transferíveis para scRNA-seq.' },
+      { term: 'RNA-seq', tip: 'Relacione sua experiência com testes estatísticos, correção FDR, volcano plots e heatmaps em dados ômicos.' },
+      { term: 'AWS', tip: 'Cite sua vivência com ambientes Linux, reprodutibilidade e Docker básico.' },
+      { term: 'Kubernetes', tip: 'Destaque sua base em Docker e boas práticas de engenharia de software científico.' },
+      { term: 'Proteomics', tip: 'Sua experiência com espectrometria de massas (LC-MS/MS) e controle de qualidade (LOESS/QC) é altamente transferível para proteômica.' }
+    ];
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function calculateMatchScore(title, description) {
+      const fullText = `${title || ''} ${description || ''}`;
+      const matchedTerms = [];
+      let totalPoints = 0;
+
+      let techPoints = 0, techMax = 15;
+      let bioPoints = 0, bioMax = 12;
+      let acadPoints = 0, acadMax = 6;
+
+      const allGroups = [PROFILE_KEYWORDS.weight3, PROFILE_KEYWORDS.weight2, PROFILE_KEYWORDS.weight1];
+
+      allGroups.forEach(group => {
+        group.terms.forEach(term => {
+          const regex = new RegExp(`(^|[^a-zA-Z0-9])${escapeRegExp(term)}([^a-zA-Z0-9]|$)`, 'i');
+          if (regex.test(fullText)) {
+            matchedTerms.push({ term, weight: group.weight });
+            totalPoints += group.weight;
+
+            if (['R', 'Shiny', 'Python', 'Biostatistics', 'FDR', 'Git', 'Docker'].includes(term)) {
+              techPoints += group.weight;
+            } else if (['Metabolomics', 'LC-MS', 'LC-MS/MS', 'Compound Discoverer', 'Omics', 'Multi-omics', 'Microbiology', 'Antimicrobial', 'Antifungal', 'Fungal', 'Mycology', 'Candida', 'Bioinformatics', 'Data Integration'].includes(term)) {
+              bioPoints += group.weight;
+            } else {
+              acadPoints += group.weight;
+            }
+          }
+        });
+      });
+
+      // Normaliza pontuação: 18+ pontos = ~95%-99% de aderência
+      const rawPct = Math.round((totalPoints / 18) * 100);
+      const score = Math.min(99, Math.max(fullText.trim().length > 10 ? 32 : 0, rawPct));
+
+      const techPct = Math.min(100, Math.round((techPoints / techMax) * 100));
+      const bioPct = Math.min(100, Math.round((bioPoints / bioMax) * 100));
+      const acadPct = Math.min(100, Math.round((acadPoints / acadMax) * 100));
+
+      // Detecta possíveis gaps mencionados na vaga que não são o foco principal do CV
+      const detectedGaps = COMMON_GAPS_DICTIONARY.filter(g => {
+        const regex = new RegExp(`(^|[^a-zA-Z0-9])${escapeRegExp(g.term)}([^a-zA-Z0-9]|$)`, 'i');
+        return regex.test(fullText);
+      });
+
+      // Recomenda versão do CV
+      const hasMicro = matchedTerms.some(m => ['Microbiology', 'Antimicrobial', 'Antifungal', 'Fungal', 'Mycology', 'Candida'].includes(m.term));
+      const recommendedCV = hasMicro ? 'CV_Microbiology_AMR_Omics' : 'CV_Metabolomics_R_Shiny';
+
+      return {
+        score,
+        matchedTerms,
+        detectedGaps,
+        techPct,
+        bioPct,
+        acadPct,
+        recommendedCV
+      };
+    }
+
+    // =========================================================================
+    // 1. DADOS DOS PORTAIS (FRANÇA & COPENHAGA)
+    // =========================================================================
+    const portalsFrance = [
+      {
+        name: "SFBI Emplois",
+        desc: "Portal nº 1 de Bioinformática na França (Postdocs, IR, IE, CDD)",
+        url: "https://www.sfbi.fr/emplois",
+        tag: "Bioinfo FR"
+      },
+      {
+        name: "CNRS Emploi",
+        desc: "Vagas de Ingénieur de Recherche & Post-doc no CNRS",
+        url: "https://emploi.cnrs.fr/Offres.aspx",
+        tag: "Público / Pesquisa"
+      },
+      {
+        name: "INSERM RH",
+        desc: "Pesquisa biomédica, ômicas, imunologia e microbiologia",
+        url: "https://rh.inserm.fr/nous-rejoindre/Pages/default.aspx",
+        tag: "Saúde / Ômicas"
+      },
+      {
+        name: "ABG (Intelli'agence)",
+        desc: "Vagas para Doutores (PhD) na academia e indústria francesa",
+        url: "https://www.abg.asso.fr/fr/candidatOffres",
+        tag: "PhD / Indústria"
+      },
+      {
+        name: "EURAXESS France",
+        desc: "Posições de pós-doutorado internacionais e bolsas MSCA",
+        url: "https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A784&keywords=bioinformatics",
+        tag: "Postdoc EN/FR"
+      },
+      {
+        name: "LinkedIn França (R / Omics)",
+        desc: "Busca pré-filtrada para Bioinformática & R na França",
+        url: "https://www.linkedin.com/jobs/search/?keywords=Bioinformatics%20OR%20Metabolomics%20OR%20%22R%20Shiny%22&location=France",
+        tag: "Biotech & Labs"
+      }
+    ];
+
+    const portalsDenmark = [
+      {
+        name: "University of Copenhagen (UCPH)",
+        desc: "Portal oficial da KU (CBMR, Saúde, Biologia & Bioinfo)",
+        url: "https://employment.ku.dk/all-vacancies/",
+        tag: "Postdoc / KU"
+      },
+      {
+        name: "DTU Career (Lyngby)",
+        desc: "Technical University of Denmark — Biosustain & Bioinfo",
+        url: "https://www.dtu.dk/english/about/job-and-career/vacant-positions",
+        tag: "DTU / AMR"
+      },
+      {
+        name: "Jobindex (Storkøbenhavn)",
+        desc: "Maior buscador da Dinamarca filtrado para Copenhaga",
+        url: "https://www.jobindex.dk/jobsoegning/storkoebenhavn?q=bioinformatics+OR+omics",
+        tag: "Geral CPH"
+      },
+      {
+        name: "Novo Nordisk Careers",
+        desc: "Data Science, Genética Clínica & Ômicas em Søborg/Bagsværd",
+        url: "https://careers.novonordisk.com/jobs?search=Bioinformatics&location=Denmark",
+        tag: "Pharma"
+      },
+      {
+        name: "Novonesis Careers",
+        desc: "Biotecnologia, microbioma e bioinformática em Lyngby/Hørsholm",
+        url: "https://careers.novonesis.com/search/?q=Bioinformatics&locationsearch=Denmark",
+        tag: "Biotech"
+      },
+      {
+        name: "Academic Positions (Copenhaga)",
+        desc: "Vagas acadêmicas e pós-docs na região de Copenhaga",
+        url: "https://academicpositions.com/find-jobs/in-denmark-copenhagen/bioinformatics/all/1",
+        tag: "Acadêmico EN"
+      }
+    ];
+
+    // =========================================================================
+    // 2. VAGAS-REFERÊNCIA / ALVOS ESTRATÉGICOS + FEEDS DINÂMICOS
+    // =========================================================================
+    const baseCuratedJobs = [
+      {
+        title: "Postdoctoral Researcher / IR in Biostatistics & Multi-Omics Integration",
+        org: "University of Rouen / Instituts de Recherche",
+        country: "França",
+        category: "omics",
+        link: "https://www.sfbi.fr/emplois",
+        description: "Postdoctoral researcher in biostatistics, multi-omics data integration, R, Shiny, reproducible workflow, PCA, FDR correction, metabolomics and transcriptomics."
+      },
+      {
+        title: "Postdoctoral Researcher: Hepatic Immune Metabolism & Metabolomics",
+        org: "INSERM UMR1011 (Lille)",
+        country: "França",
+        category: "postdoc",
+        link: "https://rh.inserm.fr",
+        description: "Postdoc position studying metabolism using LC-MS/MS metabolomics, R statistical analysis, visualization, omics data integration and PhD in life sciences."
+      },
+      {
+        title: "Ingénieur de Recherche en Bioinformatique (Omics & R/Shiny)",
+        org: "CNRS (Sophia Antipolis / Valbonne)",
+        country: "França",
+        category: "rshiny",
+        link: "https://emploi.cnrs.fr",
+        description: "Bioinformatics engineer developing reproducible R and Shiny applications, Linux environment, Git, statistical testing, FDR, PCA and omics data visualization."
+      },
+      {
+        title: "Postdoctoral Fellowship in Multi-omics Integration & Data Science",
+        org: "University of Copenhagen (CBMR / SMARTbiomed)",
+        country: "Copenhaga (Dinamarca)",
+        category: "postdoc",
+        link: "https://employment.ku.dk/all-vacancies/",
+        description: "Postdoctoral fellow in Copenhagen focusing on multi-omics integration, metabolomics, R, Python, biostatistics, clinical data and reproducible research."
+      },
+      {
+        title: "Bioinformatician / Research Scientist — AMR & Microbial Omics",
+        org: "DTU Biosustain / National Food Institute (Lyngby)",
+        country: "Copenhaga (Dinamarca)",
+        category: "micro",
+        link: "https://www.dtu.dk/english/about/job-and-career/vacant-positions",
+        description: "Bioinformatician with PhD in microbiology, antimicrobial resistance, fungal or bacterial pathogens, R, Python, Git and omics data analysis."
+      },
+      {
+        title: "Clinical & Omics Data Scientist (R / Shiny / Biomarkers)",
+        org: "Novo Nordisk / Medicon Valley Biotech (Søborg)",
+        country: "Copenhaga (Dinamarca)",
+        category: "rshiny",
+        link: "https://careers.novonordisk.com",
+        description: "Data scientist working with omics biomarkers, LC-MS metabolomics, R, Shiny dashboards, biostatistics, quality control and clinical data."
+      }
+    ];
+
+    let allRadarJobs = [...baseCuratedJobs];
+    let currentRadarCategory = 'all';
+
+    async function fetchDynamicFeeds(manual = false) {
+      const statusText = document.getElementById('feed-status-text');
+      const statusDot = document.getElementById('feed-status-dot');
+      if (manual) {
+        statusText.textContent = 'Buscando atualizações em vagas.json e APIs europeias abertas...';
+      }
+
+      let dynamicLoaded = 0;
+
+      // 1) Tenta carregar vagas.json local (gerado pelo GitHub Actions no GitHub Pages)
+      try {
+        const localResp = await fetch('./vagas.json', { cache: 'no-store' });
+        if (localResp.ok) {
+          const data = await localResp.json();
+          if (Array.isArray(data.jobs) && data.jobs.length > 0) {
+            allRadarJobs = [...data.jobs, ...baseCuratedJobs];
+            dynamicLoaded += data.jobs.length;
+            statusText.textContent = `Atualizado via vagas.json (${data.updated_at || 'hoje'}) • ${dynamicLoaded} vagas dinâmicas + base curada.`;
+            statusDot.className = 'w-3 h-3 rounded-full bg-emerald-500 mt-1 sm:mt-0 shrink-0';
+            renderSampleJobs(currentRadarCategory);
+            if (manual) showToast(`${dynamicLoaded} vagas carregadas de vagas.json!`);
+            return;
+          }
+        }
+      } catch (_) {
+        // Segue silenciosamente para API aberta caso rode localmente sem vagas.json
+      }
+
+      // 2) Fallback: Consulta API pública aberta da Europa (Arbeitnow) filtrando bioinfo/omics
+      try {
+        const apiResp = await fetch('https://www.arbeitnow.com/api/job-board-api');
+        if (apiResp.ok) {
+          const json = await apiResp.json();
+          const relevant = (json.data || []).filter(item => {
+            const blob = `${item.title} ${item.description} ${item.location}`.toLowerCase();
+            return ['bioinformatic', 'metabolomic', 'omics', 'computational biolog', 'biostatistic'].some(k => blob.includes(k));
+          }).slice(0, 6).map(item => {
+            const loc = item.location || 'Europe';
+            const country = /copenhagen|denmark|københavn/i.test(loc)
+              ? 'Copenhaga (Dinamarca)'
+              : (/france|paris|nice|lyon/i.test(loc) ? 'França' : `Europa (${loc})`);
+            return {
+              title: item.title,
+              org: item.company_name || 'European Organization',
+              country,
+              category: /postdoc/i.test(item.title) ? 'postdoc' : 'omics',
+              link: item.url,
+              description: (item.description || '').replace(/<[^>]+>/g, ' ').slice(0, 500),
+              isLive: true
+            };
+          });
+
+          if (relevant.length > 0) {
+            allRadarJobs = [...relevant, ...baseCuratedJobs];
+            dynamicLoaded = relevant.length;
+          }
+        }
+      } catch (_) {
+        // Mantém base curada caso esteja offline
+      }
+
+      if (dynamicLoaded > 0) {
+        statusText.textContent = `Feed ao vivo conectado: ${dynamicLoaded} vagas recentes da Europa + ${baseCuratedJobs.length} alvos curados (FR & Copenhaga).`;
+        statusDot.className = 'w-3 h-3 rounded-full bg-emerald-500 mt-1 sm:mt-0 shrink-0';
+        if (manual) showToast(`Feeds atualizados! ${dynamicLoaded} vagas dinâmicas encontradas.`);
+      } else {
+        statusText.textContent = `Base curada ativa (${baseCuratedJobs.length} alvos FR & Copenhaga) • Ative o GitHub Actions na aba "Automação Diária" para scraping diário de vagas.json.`;
+        statusDot.className = 'w-3 h-3 rounded-full bg-amber-500 mt-1 sm:mt-0 shrink-0';
+        if (manual) showToast('Base curada atualizada. Use os portais diretos ou ative o GitHub Actions.');
+      }
+
+      renderSampleJobs(currentRadarCategory);
+    }
+
+    // =========================================================================
+    // 3. ESTADO DO RASTREADOR (LOCALSTORAGE)
+    // =========================================================================
+    const STORAGE_KEY = 'bioinfojob_radar_ianca_v1';
+    let applications = [];
+    let currentTrackerView = 'table';
+
+    function loadApplications() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          applications = JSON.parse(saved);
+        } else {
+          applications = [
+            {
+              id: Date.now() - 200000,
+              title: "Bioinformatics Engineer – Omics & R/Shiny",
+              org: "INSERM / Instituts de Recherche",
+              country: "França",
+              cv: "CV_Metabolomics_R_Shiny",
+              status: "Salva",
+              link: "https://www.sfbi.fr/emplois",
+              date: new Date().toLocaleDateString('pt-BR')
+            },
+            {
+              id: Date.now() - 100000,
+              title: "Postdoc in Multi-omics & Metabolic Research",
+              org: "University of Copenhagen (UCPH)",
+              country: "Copenhaga (Dinamarca)",
+              cv: "CV_Microbiology_AMR_Omics",
+              status: "Salva",
+              link: "https://employment.ku.dk/all-vacancies/",
+              date: new Date().toLocaleDateString('pt-BR')
+            }
+          ];
+          saveApplications();
+        }
+      } catch (e) {
+        console.error("Erro ao carregar localStorage:", e);
+        applications = [];
+      }
+    }
+
+    function saveApplications() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(applications));
+      } catch (e) {
+        console.error("Erro ao salvar no localStorage:", e);
+      }
+      updateTrackerStats();
+    }
+
+    // =========================================================================
+    // 4. NAVEGAÇÃO ENTRE ABAS & NOTIFICAÇÕES
+    // =========================================================================
+    function switchTab(tabName) {
+      const tabs = ['radar', 'analyzer', 'generator', 'tracker', 'automation', 'kits'];
+      tabs.forEach(t => {
+        const section = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`btn-tab-${t}`);
+        if (section && btn) {
+          if (t === tabName) {
+            section.classList.remove('hidden');
+            btn.classList.remove('tab-inactive');
+            btn.classList.add('tab-active');
+          } else {
+            section.classList.add('hidden');
+            btn.classList.remove('tab-active');
+            btn.classList.add('tab-inactive');
+          }
+        }
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      }, 10);
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 5. RENDERIZAÇÃO DO RADAR & PORTAIS (COM SCORE CALCULADO DINAMICAMENTE)
+    // =========================================================================
+    function renderPortals() {
+      const frContainer = document.getElementById('portals-france');
+      const dkContainer = document.getElementById('portals-denmark');
+
+      const createCard = (p) => `
+        <a href="${p.url}" target="_blank" rel="noopener noreferrer"
+           class="group block p-3.5 rounded-xl border border-slate-200 hover:border-petrol-600 hover:bg-petrol-50/40 transition">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-sm text-slate-900 group-hover:text-petrol-800">${p.name}</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-petrol-700"></i>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed mb-2">${p.desc}</p>
+          <span class="inline-block text-[11px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${p.tag}</span>
+        </a>
+      `;
+
+      if (frContainer) frContainer.innerHTML = portalsFrance.map(createCard).join('');
+      if (dkContainer) dkContainer.innerHTML = portalsDenmark.map(createCard).join('');
+    }
+
+    function filterRadar(category, btnEl) {
+      currentRadarCategory = category;
+      document.querySelectorAll('.radar-cat-btn').forEach(btn => {
+        btn.classList.remove('bg-petrol-900', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('bg-slate-100', 'text-slate-700');
+        btnEl.classList.add('bg-petrol-900', 'text-white');
+      }
+      renderSampleJobs(category);
+    }
+
+    function renderSampleJobs(category = 'all') {
+      const grid = document.getElementById('sample-jobs-grid');
+      const enriched = allRadarJobs.map(job => {
+        const analysis = calculateMatchScore(job.title, job.description);
+        return { ...job, analysis };
+      }).sort((a, b) => b.analysis.score - a.analysis.score);
+
+      const filtered = category === 'all'
+        ? enriched
+        : enriched.filter(j => j.category === category);
+
+      grid.innerHTML = filtered.map((job, idx) => {
+        const topMatches = job.analysis.matchedTerms.slice(0, 5).map(m =>
+          `<span class="text-[10px] font-mono bg-emerald-50 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded">${m.term}</span>`
+        ).join('');
+
+        const scoreColor = job.analysis.score >= 80
+          ? 'bg-emerald-600 text-white'
+          : (job.analysis.score >= 60 ? 'bg-petrol-700 text-white' : 'bg-slate-700 text-white');
+
+        return `
+        <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:shadow-md transition bg-slate-50/50">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${job.country.includes('França') ? 'bg-blue-100 text-blue-900' : (job.country.includes('Copenhaga') ? 'bg-rose-100 text-rose-900' : 'bg-slate-200 text-slate-800')}">
+                ${job.country.includes('França') ? '🇫🇷' : (job.country.includes('Copenhaga') ? '🇩🇰' : '🇪🇺')} ${job.country}
+              </span>
+              <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${scoreColor}" title="Score calculado automaticamente pelo motor ponderado">
+                ${job.analysis.score}% Match
+              </span>
+            </div>
+            <h4 class="font-bold text-sm text-slate-900 leading-snug mb-1">${job.title}</h4>
+            <p class="text-xs font-medium text-petrol-800 mb-2">${job.org}</p>
+            <div class="flex flex-wrap gap-1 mb-3">
+              ${topMatches || '<span class="text-[11px] text-slate-400">Termos gerais de bioinformática</span>'}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-200/70">
+            <a href="${job.link}" target="_blank" rel="noopener noreferrer"
+               class="flex-1 text-center text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 py-2 rounded-lg transition">
+              Abrir Vaga
+            </a>
+            <button onclick="quickSaveSampleJob(${idx}, '${category}')"
+                    class="flex-1 text-xs font-semibold bg-petrol-900 hover:bg-petrol-800 text-white py-2 rounded-lg transition cursor-pointer">
+              + Rastreador
+            </button>
+          </div>
+        </div>
+      `}).join('');
+    }
+
+    function quickSaveSampleJob(idx, category) {
+      const enriched = allRadarJobs.map(job => ({
+        ...job,
+        analysis: calculateMatchScore(job.title, job.description)
+      })).sort((a, b) => b.analysis.score - a.analysis.score);
+
+      const filtered = category === 'all' ? enriched : enriched.filter(j => j.category === category);
+      const job = filtered[idx];
+      if (!job) return;
+
+      applications.unshift({
+        id: Date.now(),
+        title: job.title,
+        org: job.org,
+        country: job.country,
+        cv: job.analysis.recommendedCV,
+        status: 'Salva',
+        link: job.link,
+        date: new Date().toLocaleDateString('pt-BR')
+      });
+      saveApplications();
+      renderTracker();
+      showToast(`Vaga (${job.analysis.score}% match) salva no rastreador!`);
+    }
+
+    // =========================================================================
+    // 5B. LÓGICA DO ANALISADOR DE ADERÊNCIA (ABA 2)
+    // =========================================================================
+    let lastAnalyzedJob = null;
+
+    function fillSampleDescription() {
+      document.getElementById('an-title').value = 'Bioinformatics & Metabolomics Scientist (R / Shiny)';
+      document.getElementById('an-org').value = 'University of Copenhagen / Novo Nordisk Foundation Center';
+      document.getElementById('an-country').value = 'Copenhaga (Dinamarca)';
+      document.getElementById('an-desc').value = 'We are seeking a highly motivated Postdoc or Bioinformatician with a PhD in life sciences, microbiology, or computational biology. Experience with untargeted LC-MS/MS metabolomics, Compound Discoverer, statistical data analysis in R, FDR correction, PCA, and building interactive Shiny web applications is strongly desired. Familiarity with Python, Git, Linux, and multi-omics data integration or Nextflow workflows is an advantage.';
+      runJobAnalysis();
+    }
+
+    function clearAnalyzer() {
+      document.getElementById('an-title').value = '';
+      document.getElementById('an-org').value = '';
+      document.getElementById('an-link').value = '';
+      document.getElementById('an-desc').value = '';
+      document.getElementById('analyzer-result').classList.add('hidden');
+      document.getElementById('analyzer-empty').classList.remove('hidden');
+      lastAnalyzedJob = null;
+    }
+
+    function runJobAnalysis() {
+      const title = document.getElementById('an-title').value.trim();
+      const org = document.getElementById('an-org').value.trim() || 'Instituição não informada';
+      const country = document.getElementById('an-country').value;
+      const link = document.getElementById('an-link').value.trim();
+      const desc = document.getElementById('an-desc').value.trim();
+
+      if (!title && !desc) {
+        showToast('Cole pelo menos o título ou a descrição da vaga para analisar.');
+        return;
+      }
+
+      const res = calculateMatchScore(title, desc);
+      lastAnalyzedJob = {
+        title: title || 'Vaga Analisada',
+        org,
+        country,
+        link: link || 'https://www.linkedin.com/jobs/',
+        description: desc,
+        category: /postdoc/i.test(`${title} ${desc}`) ? 'postdoc' : 'omics',
+        analysis: res
+      };
+
+      document.getElementById('analyzer-empty').classList.add('hidden');
+      document.getElementById('analyzer-result').classList.remove('hidden');
+
+      document.getElementById('res-title').textContent = lastAnalyzedJob.title;
+      document.getElementById('res-cv-rec').textContent = `Versão de CV sugerida: ${res.recommendedCV}`;
+      document.getElementById('res-score').textContent = `${res.score}%`;
+
+      const tierEl = document.getElementById('res-tier');
+      if (res.score >= 80) {
+        tierEl.textContent = 'Excelente Aderência';
+        document.getElementById('res-score').className = 'text-3xl sm:text-4xl font-extrabold text-emerald-400';
+      } else if (res.score >= 60) {
+        tierEl.textContent = 'Boa Aderência';
+        document.getElementById('res-score').className = 'text-3xl sm:text-4xl font-extrabold text-cyan-300';
+      } else {
+        tierEl.textContent = 'Aderência Moderada';
+        document.getElementById('res-score').className = 'text-3xl sm:text-4xl font-extrabold text-amber-300';
+      }
+
+      // Atualiza barras dos pilares
+      document.getElementById('pillar-tech-val').textContent = `${res.techPct}%`;
+      document.getElementById('pillar-tech-bar').style.width = `${res.techPct}%`;
+      document.getElementById('pillar-bio-val').textContent = `${res.bioPct}%`;
+      document.getElementById('pillar-bio-bar').style.width = `${res.bioPct}%`;
+      document.getElementById('pillar-acad-val').textContent = `${res.acadPct}%`;
+      document.getElementById('pillar-acad-bar').style.width = `${res.acadPct}%`;
+
+      // Renderiza matches
+      const matchesEl = document.getElementById('res-matches');
+      matchesEl.innerHTML = res.matchedTerms.length > 0
+        ? res.matchedTerms.map(m => `<span class="text-xs font-mono bg-white border border-emerald-300 text-emerald-900 px-2 py-0.5 rounded-md">${m.term} <strong class="text-emerald-600">(+${m.weight})</strong></span>`).join('')
+        : '<span class="text-xs text-slate-500">Nenhum termo específico detectado.</span>';
+
+      // Renderiza gaps
+      const gapsEl = document.getElementById('res-gaps');
+      gapsEl.innerHTML = res.detectedGaps.length > 0
+        ? res.detectedGaps.map(g => `<span class="text-xs font-mono bg-white border border-amber-300 text-amber-900 px-2 py-0.5 rounded-md">${g.term}</span>`).join('')
+        : '<span class="text-xs text-emerald-800">Nenhum gap crítico detectado!</span>';
+
+      // Dica estratégica
+      const adviceEl = document.getElementById('res-advice');
+      if (res.detectedGaps.length > 0) {
+        adviceEl.innerHTML = `<strong><i class="fa-solid fa-lightbulb text-petrol-700 mr-1"></i>Como adaptar seu CV/Carta:</strong> ${res.detectedGaps.map(g => g.tip).join(' ')}`;
+      } else {
+        adviceEl.innerHTML = `<strong><i class="fa-solid fa-lightbulb text-petrol-700 mr-1"></i>Estratégia recomendada:</strong> Destaque no topo do CV seu pipeline reprodutível em R/Shiny para metabolômica LC-MS/MS no IPMC/CNRS e sua sólida base experimental/estatística do PhD.`;
+      }
+    }
+
+    function saveAnalyzedToRadar() {
+      if (!lastAnalyzedJob) return;
+      allRadarJobs.unshift(lastAnalyzedJob);
+      renderSampleJobs(currentRadarCategory);
+      showToast('Vaga adicionada ao Radar com score calculado!');
+    }
+
+    function saveAnalyzedToTracker() {
+      if (!lastAnalyzedJob) return;
+      applications.unshift({
+        id: Date.now(),
+        title: lastAnalyzedJob.title,
+        org: lastAnalyzedJob.org,
+        country: lastAnalyzedJob.country,
+        cv: lastAnalyzedJob.analysis.recommendedCV,
+        status: 'Salva',
+        link: lastAnalyzedJob.link,
+        date: new Date().toLocaleDateString('pt-BR')
+      });
+      saveApplications();
+      renderTracker();
+      showToast('Vaga salva no Rastreador de Candidaturas!');
+    }
+
+    // =========================================================================
+    // 6. GERADOR DE BUSCA INTELIGENTE (BOOLEAN)
+    // =========================================================================
+    function updateBooleanQuery() {
+      const skills = Array.from(document.querySelectorAll('.bool-skill:checked')).map(el => el.value);
+      const locs = Array.from(document.querySelectorAll('.bool-loc:checked')).map(el => el.value);
+      const roles = Array.from(document.querySelectorAll('.bool-role:checked')).map(el => el.value);
+
+      const parts = [];
+      if (roles.length > 0) parts.push(`(${roles.join(' OR ')})`);
+      if (skills.length > 0) parts.push(`(${skills.join(' AND ')})`);
+      if (locs.length > 0) parts.push(`(${locs.join(' OR ')})`);
+
+      const query = parts.join(' AND ');
+      document.getElementById('boolean-output').value = query || '("Bioinformatics" OR "Metabolomics") AND ("France" OR "Copenhagen")';
+    }
+
+    function copyBooleanQuery() {
+      const textarea = document.getElementById('boolean-output');
+      textarea.select();
+      document.execCommand('copy');
+      showToast('String booleana copiada para a área de transferência!');
+    }
+
+    function launchSearch(platform) {
+      const query = document.getElementById('boolean-output').value.trim();
+      const encoded = encodeURIComponent(query);
+      let targetUrl = '';
+
+      switch (platform) {
+        case 'google':
+          targetUrl = `https://www.google.com/search?q=${encoded}+jobs`;
+          break;
+        case 'linkedin':
+          targetUrl = `https://www.linkedin.com/jobs/search/?keywords=${encoded}`;
+          break;
+        case 'euraxess':
+          targetUrl = `https://euraxess.ec.europa.eu/jobs/search?keywords=${encodeURIComponent('bioinformatics metabolomics')}`;
+          break;
+        case 'sfbi':
+          targetUrl = `https://www.sfbi.fr/emplois`;
+          copyBooleanQuery();
+          break;
+        case 'jobindex':
+          targetUrl = `https://www.jobindex.dk/jobsoegning/storkoebenhavn?q=${encodeURIComponent('bioinformatics metabolomics R')}`;
+          break;
+      }
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 7. RASTREADOR DE CANDIDATURAS (CRUD, KANBAN, TABELA E CSV)
+    // =========================================================================
+    function addApplication(e) {
+      e.preventDefault();
+      const title = document.getElementById('job-title').value.trim();
+      const org = document.getElementById('job-org').value.trim();
+      const country = document.getElementById('job-country').value;
+      const cv = document.getElementById('job-cv').value;
+      const status = document.getElementById('job-status').value;
+      const link = document.getElementById('job-link').value.trim();
+
+      if (!title || !org) return;
+
+      applications.unshift({
+        id: Date.now(),
+        title,
+        org,
+        country,
+        cv,
+        status,
+        link,
+        date: new Date().toLocaleDateString('pt-BR')
+      });
+
+      saveApplications();
+      renderTracker();
+      document.getElementById('add-job-form').reset();
+      showToast('Vaga adicionada ao rastreador!');
+    }
+
+    function updateAppStatus(id, newStatus) {
+      const item = applications.find(a => a.id === id);
+      if (item) {
+        item.status = newStatus;
+        saveApplications();
+        renderTracker();
+        showToast(`Status atualizado para "${newStatus}"`);
+      }
+    }
+
+    function deleteApplication(id) {
+      applications = applications.filter(a => a.id !== id);
+      saveApplications();
+      renderTracker();
+      showToast('Vaga removida do rastreador.');
+    }
+
+    function updateTrackerStats() {
+      const total = applications.length;
+      const salva = applications.filter(a => a.status === 'Salva').length;
+      const aplicada = applications.filter(a => a.status === 'Aplicada').length;
+      const entrevista = applications.filter(a => a.status === 'Entrevista').length;
+      const oferta = applications.filter(a => a.status === 'Oferta').length;
+
+      document.getElementById('tracker-badge').textContent = total;
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-salva').textContent = salva;
+      document.getElementById('stat-aplicada').textContent = aplicada;
+      document.getElementById('stat-entrevista').textContent = entrevista;
+      document.getElementById('stat-oferta').textContent = oferta;
+    }
+
+    function setTrackerView(view) {
+      currentTrackerView = view;
+      const tableContainer = document.getElementById('tracker-table-container');
+      const kanbanContainer = document.getElementById('tracker-kanban-container');
+      const btnTable = document.getElementById('view-table-btn');
+      const btnKanban = document.getElementById('view-kanban-btn');
+
+      if (view === 'table') {
+        tableContainer.classList.remove('hidden');
+        kanbanContainer.classList.add('hidden');
+        btnTable.classList.add('bg-white', 'text-petrol-900', 'shadow-sm');
+        btnTable.classList.remove('text-slate-600');
+        btnKanban.classList.remove('bg-white', 'text-petrol-900', 'shadow-sm');
+        btnKanban.classList.add('text-slate-600');
+      } else {
+        tableContainer.classList.add('hidden');
+        kanbanContainer.classList.remove('hidden');
+        btnKanban.classList.add('bg-white', 'text-petrol-900', 'shadow-sm');
+        btnKanban.classList.remove('text-slate-600');
+        btnTable.classList.remove('bg-white', 'text-petrol-900', 'shadow-sm');
+        btnTable.classList.add('text-slate-600');
+      }
+      renderTracker();
+    }
+
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case 'Salva': return 'bg-slate-100 text-slate-800 border-slate-300';
+        case 'Aplicada': return 'bg-cyan-100 text-petrol-900 border-cyan-300';
+        case 'Entrevista': return 'bg-amber-100 text-amber-900 border-amber-300';
+        case 'Oferta': return 'bg-emerald-100 text-emerald-900 border-emerald-300';
+        default: return 'bg-slate-100 text-slate-800';
+      }
+    }
+
+    function renderTracker() {
+      const countryFilter = document.getElementById('filter-country').value;
+      const statusFilter = document.getElementById('filter-status').value;
+
+      const filtered = applications.filter(app => {
+        const matchCountry = countryFilter === 'ALL' || app.country === countryFilter;
+        const matchStatus = statusFilter === 'ALL' || app.status === statusFilter;
+        return matchCountry && matchStatus;
+      });
+
+      // Renderiza Tabela
+      const tbody = document.getElementById('tracker-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-slate-500 text-sm">
+              Nenhuma vaga encontrada com os filtros atuais. Adicione uma acima ou salve do Radar!
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = filtered.map(app => `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3.5 px-3">
+              <div class="font-bold text-slate-900">${app.title}</div>
+              <div class="text-xs text-slate-500">${app.org}</div>
+            </td>
+            <td class="py-3.5 px-3 text-xs font-medium text-slate-700">${app.country}</td>
+            <td class="py-3.5 px-3">
+              <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2 py-1 rounded-md">${app.cv}</span>
+            </td>
+            <td class="py-3.5 px-3">
+              <select onchange="updateAppStatus(${app.id}, this.value)"
+                      class="text-xs font-semibold px-2.5 py-1 rounded-lg border ${getStatusBadgeClass(app.status)} focus:outline-none cursor-pointer">
+                <option value="Salva" ${app.status === 'Salva' ? 'selected' : ''}>Salva</option>
+                <option value="Aplicada" ${app.status === 'Aplicada' ? 'selected' : ''}>Aplicada</option>
+                <option value="Entrevista" ${app.status === 'Entrevista' ? 'selected' : ''}>Entrevista</option>
+                <option value="Oferta" ${app.status === 'Oferta' ? 'selected' : ''}>Oferta</option>
+              </select>
+            </td>
+            <td class="py-3.5 px-3 text-xs text-slate-500">${app.date}</td>
+            <td class="py-3.5 px-3 text-right space-x-2">
+              ${app.link ? `<a href="${app.link}" target="_blank" rel="noopener noreferrer" title="Abrir vaga" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-petrol-50 text-petrol-800 hover:bg-petrol-100"><i class="fa-solid fa-up-right-from-square text-xs"></i></a>` : ''}
+              <button onclick="deleteApplication(${app.id})" title="Remover" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Renderiza Kanban
+      const statuses = ['Salva', 'Aplicada', 'Entrevista', 'Oferta'];
+      const kanbanContainer = document.getElementById('tracker-kanban-container');
+      kanbanContainer.innerHTML = statuses.map(st => {
+        const colItems = filtered.filter(a => a.status === st);
+        return `
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 flex flex-col">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-700">${st}</span>
+              <span class="text-xs font-bold bg-white border border-slate-200 px-2 py-0.5 rounded-full text-slate-700">${colItems.length}</span>
+            </div>
+            <div class="space-y-2.5 flex-grow">
+              ${colItems.length === 0 ? `<p class="text-xs text-slate-400 text-center py-6">Sem vagas</p>` : colItems.map(item => `
+                <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                  <div class="text-[11px] font-semibold text-petrol-700 mb-1">${item.country}</div>
+                  <h4 class="text-xs font-bold text-slate-900 mb-1">${item.title}</h4>
+                  <p class="text-[11px] text-slate-500 mb-2">${item.org}</p>
+                  <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <select onchange="updateAppStatus(${item.id}, this.value)" class="text-[11px] font-semibold bg-slate-100 rounded px-1.5 py-0.5">
+                      <option value="Salva" ${item.status === 'Salva' ? 'selected' : ''}>Salva</option>
+                      <option value="Aplicada" ${item.status === 'Aplicada' ? 'selected' : ''}>Aplicada</option>
+                      <option value="Entrevista" ${item.status === 'Entrevista' ? 'selected' : ''}>Entrevista</option>
+                      <option value="Oferta" ${item.status === 'Oferta' ? 'selected' : ''}>Oferta</option>
+                    </select>
+                    <div class="space-x-1">
+                      ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="text-petrol-700 hover:underline text-xs"><i class="fa-solid fa-link"></i></a>` : ''}
+                      <button onclick="deleteApplication(${item.id})" class="text-rose-600 hover:text-rose-800 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportCSV() {
+      if (applications.length === 0) {
+        showToast('Nenhuma vaga para exportar.');
+        return;
+      }
+      const headers = ['Titulo', 'Instituicao', 'Pais', 'Versao_CV', 'Status', 'Data', 'Link'];
+      const rows = applications.map(a => [
+        `"${a.title.replace(/"/g, '""')}"`,
+        `"${a.org.replace(/"/g, '""')}"`,
+        `"${a.country}"`,
+        `"${a.cv}"`,
+        `"${a.status}"`,
+        `"${a.date}"`,
+        `"${a.link || ''}"`
+      ]);
+
+      const csvContent = "data:text/csv;charset=utf-8,"
+        + headers.join(",") + "\n"
+        + rows.map(e => e.join(",")).join("\n");
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `candidaturas_bioinfo_ianca_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Arquivo CSV exportado com sucesso!');
+    }
+
+    // =========================================================================
+    // 8. KITS DE CANDIDATURA (CÓPIA RÁPIDA)
+    // =========================================================================
+    function copyKit(textareaId) {
+      const el = document.getElementById(textareaId);
+      el.select();
+      document.execCommand('copy');
+      showToast('Texto copiado! Pronto para colar no CV ou e-mail.');
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    // 8. KITS DE CANDIDATURA & AUTOMAÇÃO (CÓPIA / DOWNLOAD)
+    // =========================================================================
+    function copyKit(textareaId) {
+      const el = document.getElementById(textareaId);
+      el.select();
+      document.execCommand('copy');
+      showToast('Texto copiado! Pronto para colar no CV ou e-mail.');
+    }
+
+    function copyCode(textareaId) {
+      const el = document.getElementById(textareaId);
+      el.select();
+      document.execCommand('copy');
+      showToast('Código copiado para a área de transferência!');
+    }
+
+    function downloadCodeFile(filename, textareaId) {
+      const content = document.getElementById(textareaId).value;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Arquivo ${filename} baixado!`);
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    window.onload = function () {
+      renderPortals();
+      renderSampleJobs('all');
+      updateBooleanQuery();
+      loadApplications();
+      renderTracker();
+      fetchDynamicFeeds(false);
+    };
+  </script>
+</body>
+</html>
