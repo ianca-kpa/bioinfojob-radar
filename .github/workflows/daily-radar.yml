@@ -1,0 +1,32 @@
+name: Atualizar BioinfoJob Radar Diariamente
+
+on:
+  schedule:
+    # Roda todos os dias às 07:00 UTC (08:00 CET em Nice e Copenhaga)
+    - cron: '0 7 * * *'
+  workflow_dispatch: # Permite rodar manualmente na aba Actions do GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  update-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Buscar vagas e calcular aderência
+        run: python fetch_jobs.py
+
+      - name: Salvar vagas.json atualizado no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add vagas.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: atualiza vagas.json automaticamente" && git push)
