@@ -100,7 +100,7 @@
       <form onsubmit="submitUnlockPin(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Código PIN de Acesso</label>
-          <input type="password" id="unlock-pin-input" placeholder="Digite seu PIN (4 dígitos)"
+          <input type="password" id="unlock-pin-input" placeholder="Digite seu PIN (padrão: 2026)"
                  class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none">
         </div>
         <div class="flex items-center justify-between gap-2 pt-1">
@@ -137,8 +137,8 @@
 
       <form onsubmit="submitNewPin(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Novo PIN (mínimo 4 caracteres)</label>
-          <input type="password" id="new-pin-input" minlength="4" required placeholder="Ex: 1996 ou minhaSenha"
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Novo PIN (4 dígitos ou texto)</label>
+          <input type="password" id="new-pin-input" minlength="4" required placeholder="Digite 4 dígitos ou uma senha de texto"
                  class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-slate-300 focus:border-petrol-600 focus:outline-none">
         </div>
         <div class="flex items-center justify-between gap-2 pt-1">
@@ -321,9 +321,9 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h3 class="text-base font-bold text-slate-900">
-              <i class="fa-solid fa-bullseye text-petrol-700 mr-1.5"></i>Vagas Reais Coletadas dos Feeds & APIs (Ordenadas por Score %)
+              <i class="fa-solid fa-bullseye text-petrol-700 mr-1.5"></i>Vagas Mapeadas, Feeds & Adicionadas Manualmente (Ordenadas por Score %)
             </h3>
-            <p class="text-xs text-slate-600">Exibe exclusivamente anúncios reais obtidos via <code class="font-mono text-[11px] bg-slate-100 px-1 rounded">vagas.json</code> (SFBI, EURAXESS) e APIs abertas, com score calculado para o seu perfil.</p>
+            <p class="text-xs text-slate-600">Suas vagas manuais ficam salvas neste navegador e são combinadas com os feeds reais e alvos estratégicos.</p>
           </div>
         </div>
         <div id="sample-jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -417,12 +417,12 @@
           <div class="flex flex-wrap gap-2.5 pt-1">
             <button type="button" onclick="runJobAnalysis()"
                     class="flex-1 bg-petrol-900 hover:bg-petrol-800 text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
-            <select id="radar-source-filter" onchange="applyRadarFilters()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700">
-              <option value="ALL">Todas as Fontes Reais</option>
-              <option value="SFBI">🇫🇷 SFBI (França)</option>
-              <option value="EURAXESS">🇪🇺 EURAXESS (FR & DK)</option>
-              <option value="API">🌐 APIs Europeias</option>
-            </select>
+              <i class="fa-solid fa-calculator mr-1.5"></i>Calcular Aderência
+            </button>
+            <button type="button" onclick="clearAnalyzer()"
+                    class="px-4 py-2.5 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
+              Limpar
+            </button>
           </div>
         </div>
 
@@ -928,7 +928,7 @@ def fetch_euraxess_rss(country_label, rss_url):
 
 def fetch_sfbi_rss():
     jobs = []
-    urls = ["https://www.sfbi.fr/emplois/offres-en-cours", "https://www.sfbi.fr"]
+    urls = ["https://www.sfbi.fr/emplois/offres-en-cours/feed", "https://www.sfbi.fr/emplois/feed", "https://www.sfbi.fr/feed"]
     for url in urls:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/3.0)"})
@@ -1216,7 +1216,6 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
         if (analyzerLockedHint) analyzerLockedHint.classList.remove('hidden');
       }
 
-      // Atualiza os botões "+ Rastreador" nos cards do radar
       renderSampleJobs(currentRadarCategory);
     }
 
@@ -1364,13 +1363,13 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
     }
 
     // =========================================================================
-    // 1. DADOS DOS PORTAIS & VAGAS-REFERÊNCIA
+    // 1. DADOS DOS PORTAIS & VAGAS-REFERÊNCIA (URLS VERIFICADAS)
     // =========================================================================
     const portalsFrance = [
       { name: "SFBI Emplois", desc: "Portal nº 1 de Bioinformática na França (Postdocs, IR, IE, CDD)", url: "https://www.sfbi.fr/emplois/offres-en-cours", tag: "Bioinfo FR" },
-      { name: "CNRS Emploi", desc: "Vagas de Ingénieur de Recherche & Post-doc no CNRS", url: "https://emploi.cnrs.fr/Offres/Recherche.aspx", tag: "Público / Pesquisa" },
-      { name: "INSERM RH", desc: "Pesquisa biomédica, ômicas, imunologia e microbiologia", url: "https://pro.inserm.fr/rubriques/nous-rejoindre/offres-demploi", tag: "Saúde / Ômicas" },
-      { name: "ABG (Intelli'agence)", desc: "Vagas para Doutores (PhD) na academia e indústria francesa", url: "https://www.abg.asso.fr/fr/candidatOffres", tag: "PhD / Indústria" },
+      { name: "CNRS Emploi", desc: "Vagas de Ingénieur de Recherche & Post-doc no CNRS", url: "https://emploi.cnrs.fr/", tag: "Público / Pesquisa" },
+      { name: "INSERM RH", desc: "Pesquisa biomédica, ômicas, imunologia e microbiologia", url: "https://rh.inserm.fr/Pages/default.aspx", tag: "Saúde / Ômicas" },
+      { name: "ABG (Intelli'agence)", desc: "Vagas para Doutores (PhD) na academia e indústria francesa", url: "https://emploi.abg.asso.fr/", tag: "PhD / Indústria" },
       { name: "EURAXESS France", desc: "Posições de pós-doutorado internacionais e bolsas MSCA", url: "https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A784&keywords=bioinformatics", tag: "Postdoc EN/FR" },
       { name: "LinkedIn França (R / Omics)", desc: "Busca pré-filtrada para Bioinformática & R na França", url: "https://www.linkedin.com/jobs/search/?keywords=Bioinformatics%20OR%20Metabolomics%20OR%20%22R%20Shiny%22&location=France", tag: "Biotech & Labs" }
     ];
@@ -1378,10 +1377,10 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
     const portalsDenmark = [
       { name: "University of Copenhagen (UCPH)", desc: "Portal oficial da KU (CBMR, Saúde, Biologia & Bioinfo)", url: "https://employment.ku.dk/all-vacancies/", tag: "Postdoc / KU" },
       { name: "DTU Career (Lyngby)", desc: "Technical University of Denmark — Biosustain & Bioinfo", url: "https://www.dtu.dk/english/about/job-and-career/vacant-positions", tag: "DTU / AMR" },
-      { name: "Jobindex (Storkøbenhavn)", desc: "Maior buscador da Dinamarca filtrado para Copenhaga", url: "https://www.jobindex.dk/jobsoegning/storkoebenhavn?q=bioinformatics+OR+omics", tag: "Geral CPH" },
-      { name: "Novo Nordisk Careers", desc: "Data Science, Genética Clínica & Ômicas em Søborg/Bagsværd", url: "https://careers.novonordisk.com/jobs?search=Bioinformatics&location=Denmark", tag: "Pharma" },
-      { name: "Novonesis Careers", desc: "Biotecnologia, microbioma e bioinformática em Lyngby/Hørsholm", url: "https://careers.novonesis.com/search/?q=Bioinformatics&locationsearch=Denmark", tag: "Biotech" },
-      { name: "Academic Positions (Copenhaga)", desc: "Vagas acadêmicas e pós-docs na região de Copenhaga", url: "https://academicpositions.com/find-jobs/in-denmark-copenhagen/bioinformatics/all/1", tag: "Acadêmico EN" }
+      { name: "Jobindex (Storkøbenhavn)", desc: "Maior buscador da Dinamarca filtrado para Copenhaga", url: "https://www.jobindex.dk/jobsoegning/storkoebenhavn?q=bioinformatics", tag: "Geral CPH" },
+      { name: "Novo Nordisk Careers", desc: "Data Science, Genética Clínica & Ômicas em Søborg/Bagsværd", url: "https://www.novonordisk.com/careers/find-a-job/career-search-results.html", tag: "Pharma" },
+      { name: "Novonesis Careers", desc: "Biotecnologia, microbioma e bioinformática em Lyngby/Hørsholm", url: "https://www.novonesis.com/en/careers/jobs", tag: "Biotech" },
+      { name: "Academic Positions (Copenhaga)", desc: "Vagas acadêmicas e pós-docs na região de Copenhaga", url: "https://academicpositions.com/find-jobs?locations%5B0%5D=Copenhagen%2C%20Denmark&q=bioinformatics", tag: "Acadêmico EN" }
     ];
 
     const targetLabsDirectory = [
@@ -1390,21 +1389,21 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
         city: "Sophia Antipolis / Valbonne 🇫🇷",
         focus: "Farmacologia Molecular, Metabolômica, Neurociências & Bioinformática",
         note: "Onde você realizou seu estágio de M2 (2026). Excelente para manter rede interna, buscar vagas de IR/CDD no CNRS ou projetos colaborativos.",
-        url: "https://www.ipmc.cnrs.fr/cgi-bin/site.cgi"
+        url: "https://www.ipmc.cnrs.fr/en/"
       },
       {
         name: "CBMR — Novo Nordisk Foundation Center for Basic Metabolic Research",
         city: "Copenhaga (UCPH) 🇩🇰",
         focus: "Metabolismo, Multi-omics, Genética Estatística & Microbioma",
         note: "Um dos maiores centros de pesquisa em metabolismo e ômicas da Europa, com chamadas frequentes de Postdoc 100% em inglês.",
-        url: "https://cbmr.ku.dk/vacancies/"
+        url: "https://cbmr.ku.dk/join-us/"
       },
       {
         name: "DTU Biosustain & DTU National Food Institute",
         city: "Lyngby (Grande Copenhaga) 🇩🇰",
         focus: "Resistência Antimicrobiana (AMR), Biologia de Sistemas, Fungos & Genômica",
         note: "Referência mundial em vigilância de AMR e biotecnologia microbiana; alinhamento direto com seu PhD e curso da DTU.",
-        url: "https://www.biosustain.dtu.dk/about/vacant-positions"
+        url: "https://www.biosustain.dtu.dk/about/jobs"
       },
       {
         name: "Institut Pasteur — Dept. of Mycology & Computational Biology",
@@ -1418,20 +1417,41 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
         city: "Nantes Université 🇫🇷",
         focus: "Antifúngicos, Química Medicinal, Microbiologia & Metabolômica",
         note: "Instituição onde você fez seu doutorado sanduíche (2022–2023) e publicou em 2025; ótima porta para pós-docs e parcerias.",
-        url: "https://sante.univ-nantes.fr/recherche"
+        url: "https://iicimed.univ-nantes.fr/en/"
       },
       {
         name: "Statens Serum Institut (SSI)",
         city: "Copenhaga 🇩🇰",
         focus: "Doenças Infecciosas, Micologia Clínica, Vigilância Epidemiológica & Saúde Digital",
         note: "Instituto nacional dinamarquês de referência em doenças infecciosas e resistência a antimicrobianos.",
-        url: "https://en.ssi.dk/about-us/career"
+        url: "https://en.ssi.dk/about-us/job-at-ssi"
       }
     ];
 
     let dynamicJobs = [];
     let currentRadarCategory = 'all';
     let lastAnalyzedJob = null;
+    const MANUAL_RADAR_STORAGE_KEY = 'ianca_manual_radar_jobs_v1';
+
+    function getManualRadarJobs() {
+      try {
+        const raw = localStorage.getItem(MANUAL_RADAR_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveManualRadarJobs(list) {
+      localStorage.setItem(MANUAL_RADAR_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function removeManualRadarJob(manualId) {
+      const updated = getManualRadarJobs().filter(j => j.manualId !== manualId);
+      saveManualRadarJobs(updated);
+      renderSampleJobs(currentRadarCategory);
+      showToast('Vaga manual removida do Radar.');
+    }
 
     // =========================================================================
     // 3. NAVEGAÇÃO ENTRE ABAS & TOAST
@@ -1528,7 +1548,9 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
     }
 
     function getAllScoredJobs() {
-      return dynamicJobs.map(job => {
+      const manualJobs = getManualRadarJobs();
+      const merged = [...manualJobs, ...dynamicJobs];
+      return merged.map(job => {
         const analysis = calculateMatchScore(job.title, job.description);
         return {
           ...job,
@@ -1559,8 +1581,10 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
       if (countryF !== 'ALL') {
         list = list.filter(j => (j.country || '').toLowerCase().includes(countryF.toLowerCase()));
       }
-      if (sourceF !== 'ALL') {
-        list = list.filter(j => (j.source || '').toUpperCase().includes(sourceF));
+      if (sourceF === 'LIVE') {
+        list = list.filter(j => j.source !== 'Alvo Estratégico');
+      } else if (sourceF === 'CURATED') {
+        list = list.filter(j => j.source === 'Alvo Estratégico');
       }
       if (searchQ) {
         list = list.filter(j =>
@@ -1571,14 +1595,7 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
       window._renderedJobsCache = list;
 
       if (list.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-slate-50 border border-dashed border-slate-300 rounded-xl p-6 text-center space-y-2">
-            <p class="text-sm font-semibold text-slate-700">Nenhuma vaga real carregada neste filtro no momento.</p>
-            <p class="text-xs text-slate-500 max-w-xl mx-auto">
-              Para evitar vagas fictícias, esta lista exibe apenas anúncios reais vindos do <code class="font-mono">vagas.json</code> (SFBI / EURAXESS) ou APIs abertas.
-              Use os <strong>Portais Oficiais</strong> logo abaixo ou rode o workflow <strong>Atualizar BioinfoJob Radar Diariamente</strong> no GitHub Actions.
-            </p>
-          </div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-500">Nenhuma vaga encontrada para esta combinação de filtros.</div>`;
         return;
       }
 
@@ -1587,41 +1604,47 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
           ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
           : (job.score >= 60 ? 'bg-cyan-100 text-cyan-900 border-cyan-200' : 'bg-slate-100 text-slate-700 border-slate-200');
 
-        const isFr = (job.country || '').includes('França');
-        const isDk = (job.country || '').includes('Copenhaga') || (job.country || '').includes('Dinamarca');
-        const flag = isFr ? '🇫🇷' : (isDk ? '🇩🇰' : '🇪🇺');
-        const countryBadge = isFr ? 'bg-blue-100 text-blue-800' : (isDk ? 'bg-rose-100 text-rose-800' : 'bg-indigo-100 text-indigo-800');
-
+        const isLive = job.source !== 'Alvo Estratégico';
+        const isManual = Boolean(job.manualId);
+        const btnText = job.portalLabel || (isLive ? 'Abrir Edital Direto' : 'Abrir Portal');
         const matchChips = (job.matched || []).slice(0, 5).map(t =>
           `<span class="text-[10px] font-mono bg-white border border-slate-200 text-slate-700 px-1.5 py-0.5 rounded">${t}</span>`
         ).join('');
 
         return `
-        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 hover:bg-white hover:shadow-md transition flex flex-col justify-between gap-3">
+        <div class="border ${isManual ? 'border-petrol-400 bg-petrol-50/30' : 'border-slate-200 bg-slate-50/70'} rounded-xl p-4 hover:bg-white hover:shadow-md transition flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${countryBadge}">
-                ${flag} ${job.country}
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${job.country.includes('França') ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800'}">
+                ${job.country.includes('França') ? '🇫🇷' : '🇩🇰'} ${job.country}
               </span>
-              <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md border ${badgeColor}">
-                Score: ${job.score}%
-              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md border ${badgeColor}">
+                  Score: ${job.score}%
+                </span>
+                ${isManual && unlocked ? `
+                  <button onclick="removeManualRadarJob('${job.manualId}')" title="Remover vaga manual do Radar"
+                          class="text-xs text-slate-400 hover:text-rose-600 px-1 cursor-pointer">
+                    <i class="fa-solid fa-trash-can"></i>
+                  </button>
+                ` : ''}
+              </div>
             </div>
             <h4 class="font-bold text-sm text-slate-900 leading-snug">${job.title}</h4>
             <p class="text-xs text-slate-600 mt-1">${job.org}</p>
             <div class="flex flex-wrap gap-1 mt-2.5">
-              ${matchChips || '<span class="text-[10px] text-slate-400">Área relacionada</span>'}
+              ${matchChips || '<span class="text-[10px] text-slate-400">Perfil geral</span>'}
             </div>
             <p class="text-[11px] text-slate-500 mt-2">
-              Fonte: <span class="font-medium text-emerald-700">${job.source}</span> • CV: <strong class="text-petrol-800">${job.cv}</strong>
+              Fonte: <span class="font-medium ${isLive ? 'text-emerald-700' : 'text-slate-700'}">${job.source}</span> • CV: <strong class="text-petrol-800">${job.cv}</strong>
             </p>
           </div>
           <div class="flex items-center gap-2 pt-2 border-t border-slate-200/70">
             <a href="${job.link}" target="_blank" rel="noopener noreferrer"
                class="flex-1 text-center text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 py-2 px-2 rounded-lg transition truncate">
-              <i class="fa-solid fa-arrow-up-right-from-square text-petrol-700 mr-1"></i>Ver Vaga Oficial
+              <i class="fa-solid fa-arrow-up-right-from-square text-petrol-700 mr-1"></i>${btnText}
             </a>
-            <a href="https://www.google.com/search?q=${encodeURIComponent(job.title + ' ' + job.org)}" target="_blank" rel="noopener noreferrer"
+            <a href="${job.altLink || `https://www.google.com/search?q=${encodeURIComponent(job.title + ' ' + job.country + ' jobs')}`}" target="_blank" rel="noopener noreferrer"
                title="Pesquisar esta vaga no Google"
                class="px-2.5 text-center text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 py-2 rounded-lg transition">
               <i class="fa-brands fa-google"></i>
@@ -1677,12 +1700,13 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
       const statusText = document.getElementById('feed-status-text');
       const statusDot = document.getElementById('feed-status-dot');
       if (manualTrigger) {
-        statusText.textContent = 'Buscando atualizações em vagas.json e APIs europeias...';
+        statusText.textContent = 'Buscando atualizações em vagas.json, SFBI RSS e APIs europeias...';
       }
 
       let loadedFromJson = false;
       const fresh = [];
 
+      // 1. Tenta carregar o vagas.json gerado pelo GitHub Actions
       try {
         const resJson = await fetch(`./vagas.json?t=${Date.now()}`);
         if (resJson.ok) {
@@ -1695,6 +1719,41 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
         }
       } catch (_) {}
 
+      // 2. Busca ao vivo no feed RSS da SFBI (França) via proxy CORS público
+      try {
+        const sfbiRssUrl = encodeURIComponent('https://www.sfbi.fr/emplois/offres-en-cours/feed');
+        const resSfbi = await fetch(`https://api.allorigins.win/get?url=${sfbiRssUrl}`);
+        if (resSfbi.ok) {
+          const wrapper = await resSfbi.json();
+          if (wrapper && wrapper.contents) {
+            const parser = new DOMParser();
+            const xml = parser.parseFromString(wrapper.contents, 'text/xml');
+            const items = Array.from(xml.querySelectorAll('item')).slice(0, 12);
+            items.forEach(item => {
+              const title = (item.querySelector('title')?.textContent || '').trim();
+              const link = (item.querySelector('link')?.textContent || '').trim();
+              const rawDesc = (item.querySelector('description')?.textContent || '').replace(/<[^>]*>?/gm, ' ');
+              if (title && link) {
+                const analysis = calculateMatchScore(title, rawDesc);
+                fresh.push({
+                  title,
+                  org: 'SFBI France (Ao Vivo)',
+                  country: 'França',
+                  category: /postdoc|post-doc/i.test(title) ? 'postdoc' : (/shiny/i.test(title) ? 'rshiny' : 'omics'),
+                  cv: analysis.recommendedCV,
+                  link,
+                  description: rawDesc.slice(0, 350),
+                  score: analysis.score,
+                  matched: analysis.matchedTerms.map(m => m.term),
+                  source: 'SFBI RSS ao Vivo'
+                });
+              }
+            });
+          }
+        }
+      } catch (_) {}
+
+      // 3. Busca ao vivo na API europeia Arbeitnow
       try {
         const resApi = await fetch('https://www.arbeitnow.com/api/job-board-api');
         if (resApi.ok) {
@@ -1703,16 +1762,14 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
           const matchedApiJobs = (apiData.data || []).filter(item => {
             const cleanDesc = (item.description || '').replace(/<[^>]*>?/gm, ' ');
             const blob = `${item.title} ${cleanDesc}`;
-            const loc = (item.location || '').toLowerCase();
-            const isTargetRegion = /copenhagen|denmark|københavn|lyngby|søborg|france|paris|nice|lyon|montpellier|nantes/i.test(loc) || item.remote;
-            return isTargetRegion && strictRegex.test(blob);
-          }).slice(0, 12).map(item => {
+            return strictRegex.test(blob);
+          }).slice(0, 10).map(item => {
             const cleanDesc = (item.description || '').replace(/<[^>]*>?/gm, ' ');
             const analysis = calculateMatchScore(item.title, cleanDesc);
             const loc = item.location || 'Europa';
             const country = /copenhagen|denmark|københavn|lyngby|søborg/i.test(loc)
               ? 'Copenhaga (Dinamarca)'
-              : (/france|paris|nice|lyon|montpellier|nantes/i.test(loc) ? 'França' : `Europa Remoto (${loc})`);
+              : (/france|paris|nice|lyon|montpellier|nantes/i.test(loc) ? 'França' : `Europa (${loc})`);
             return {
               title: item.title,
               org: item.company_name || 'Empregador Europeu',
@@ -1723,27 +1780,39 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
               description: cleanDesc.slice(0, 350),
               score: analysis.score,
               matched: analysis.matchedTerms.map(m => m.term),
-              source: 'Arbeitnow API'
+              source: 'Feed Europeu ao Vivo'
             };
           });
 
-          if (matchedApiJobs.length > 0 && !loadedFromJson) {
+          if (matchedApiJobs.length > 0) {
             fresh.push(...matchedApiJobs);
-            statusText.textContent = `Feed ao vivo conectado (${new Date().toLocaleDateString('pt-BR')}) — ${matchedApiJobs.length} vagas reais filtradas.`;
           }
         }
-      } catch (_) {
+      } catch (_) {}
+
+      // Evita duplicatas mantendo o que já estava carregado se a rede falhar
+      if (fresh.length > 0) {
+        const seen = new Set();
+        dynamicJobs = fresh.filter(j => {
+          const key = j.link || j.title.toLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
         if (!loadedFromJson) {
-          statusText.textContent = `Aguardando vagas.json — Use os Portais Oficiais abaixo ou rode o GitHub Actions.`;
-          statusDot.classList.remove('bg-emerald-500');
-          statusDot.classList.add('bg-cyan-500');
+          statusText.textContent = `Feeds sincronizados agora (${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}) — ${dynamicJobs.length} vagas externas + alvos estratégicos.`;
         }
+        statusDot.classList.remove('bg-cyan-500');
+        statusDot.classList.add('bg-emerald-500');
+      } else if (!loadedFromJson) {
+        statusText.textContent = `Alvos estratégicos e vagas manuais ativos (${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}) — Rode o GitHub Actions para atualizar vagas.json.`;
+        statusDot.classList.remove('bg-emerald-500');
+        statusDot.classList.add('bg-cyan-500');
       }
 
-      dynamicJobs = fresh;
       renderSampleJobs(currentRadarCategory);
       if (manualTrigger) {
-        showToast('Feeds reais atualizados!');
+        showToast(`Atualização concluída! (${getAllScoredJobs().length} vagas exibidas)`);
       }
     }
 
@@ -1880,9 +1949,16 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
 
     function saveAnalyzedToRadar() {
       if (!lastAnalyzedJob) return;
-      dynamicJobs.unshift(lastAnalyzedJob);
+      const manualList = getManualRadarJobs();
+      const jobToSave = {
+        ...lastAnalyzedJob,
+        manualId: 'manual_' + Date.now(),
+        source: 'Adicionada Manualmente'
+      };
+      manualList.unshift(jobToSave);
+      saveManualRadarJobs(manualList);
       renderSampleJobs(currentRadarCategory);
-      showToast('Vaga adicionada ao Radar com score calculado!');
+      showToast('Vaga salva permanentemente no Radar!');
     }
 
     function saveAnalyzedToTracker() {
@@ -1979,7 +2055,7 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
           url = `https://euraxess.ec.europa.eu/jobs/search?keywords=${encodeURIComponent('bioinformatics metabolomics R')}`;
           break;
         case 'sfbi':
-          url = `https://www.sfbi.fr/emplois`;
+          url = `https://www.sfbi.fr/emplois/offres-en-cours`;
           break;
         case 'jobindex':
           url = `https://www.jobindex.dk/jobsoegning/storkoebenhavn?q=${encodeURIComponent('bioinformatics OR metabolomics OR R')}`;
