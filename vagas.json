@@ -1,29 +1,7 @@
 {
-  "updated_at": "2026-12-01 15:03 UTC",
-  "count": 29,
+  "updated_at": "2026-12-01 18:00 UTC",
+  "count": 14,
   "jobs": [
-    {
-      "title": "Temporal rhizosphere profiling in two contrasting wheat genotypes.",
-      "org": "INRAE",
-      "country": "França",
-      "category": "micro",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611100156-stage-temporal-rhizosphere-profiling-in-two-contrasting-wheat-genotypes",
-      "description": "Temporal rhizosphere profiling in two contrasting wheat genotypes. \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Temporal rhizosphere profiling in two contrasting wheat genotypes. | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new",
-      "score": 99,
-      "matched": [
-        "r",
-        "biostatistics",
-        "microbiology",
-        "git",
-        "bioinformatics",
-        "bioinformatique",
-        "computational biology",
-        "workflow",
-        "reproducible"
-      ],
-      "source": "SFBI France"
-    },
     {
       "title": "Research Engineer - Bioinformatics",
       "org": "CNRS",
@@ -32,6 +10,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611090247-cdd-research-engineer-bioinformatics",
       "description": "Research Engineer - Bioinformatics \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Research Engineer - Bioinformatics | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});\n            (functio",
+      "deadline": "04/12/2026",
       "score": 99,
       "matched": [
         "r",
@@ -48,35 +27,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "Research Engineer / Postdoctoral Researcher (M/F) – 24 months – Biostatistics and Multi-Omics Data",
-      "org": "INSERM",
-      "country": "França",
-      "category": "postdoc",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://euraxess.ec.europa.eu/jobs/473946",
-      "description": "Research Engineer / Postdoctoral Researcher (M/F) – 24 months – Biostatistics and Multi-Omics Data \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Research Engineer / Postdoctoral Researcher (M/F) – 24 months – Biostatistics and Multi-Omics Data | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm =",
-      "score": 99,
-      "matched": [
-        "r",
-        "omics",
-        "multi-omics",
-        "biostatistics",
-        "python",
-        "microbiology",
-        "git",
-        "data integration",
-        "bioinformatics",
-        "bioinformatique",
-        "computational biology",
-        "phd",
-        "postdoc",
-        "postdoctoral",
-        "linux",
-        "clinical"
-      ],
-      "source": "SFBI / Edital Oficial"
-    },
-    {
       "title": "Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc",
       "org": "INSERM",
       "country": "França",
@@ -84,6 +34,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202610160312-cdi-de-mission-gustave-roussy-europes-leading-cancer-center-is-seeking-bioinformaticiandata-scientistpost-doc",
       "description": "Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm =",
+      "deadline": "",
       "score": 99,
       "matched": [
         "r",
@@ -107,6 +58,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202610160828-cdd-bioinformatician-position-in-cancer-research-fm",
       "description": "Bioinformatician position in cancer research (F/M) \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Bioinformatician position in cancer research (F/M) | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mt",
+      "deadline": "",
       "score": 99,
       "matched": [
         "r",
@@ -121,46 +73,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "𝐁𝐢𝐨𝐢𝐧𝐟𝐨𝐫𝐦𝐚𝐭𝐢𝐜𝐬 &amp; 𝐂𝐨𝐦𝐩𝐮𝐭𝐚𝐭𝐢𝐨𝐧𝐚𝐥 𝐁𝐢𝐨𝐥𝐨𝐠𝐲 𝐈𝐧𝐭𝐞𝐫𝐧(Microbiome)",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610020825-stage-bioinformatics-computational-biology-intern",
-      "description": "𝐁𝐢𝐨𝐢𝐧𝐟𝐨𝐫𝐦𝐚𝐭𝐢𝐜𝐬 &amp; 𝐂𝐨𝐦𝐩𝐮𝐭𝐚𝐭𝐢𝐨𝐧𝐚𝐥 𝐁𝐢𝐨𝐥𝐨𝐠𝐲 𝐈𝐧𝐭𝐞𝐫𝐧(Microbiome) \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t 𝐁𝐢𝐨𝐢𝐧𝐟𝐨𝐫𝐦𝐚𝐭𝐢𝐜𝐬 &amp; 𝐂𝐨𝐦𝐩𝐮𝐭𝐚𝐭𝐢𝐨𝐧𝐚𝐥 𝐁𝐢𝐨𝐥𝐨𝐠𝐲 𝐈𝐧𝐭𝐞𝐫𝐧(Microbiome) | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().ge",
-      "score": 99,
-      "matched": [
-        "r",
-        "omics",
-        "multi-omics",
-        "python",
-        "bioinformatics",
-        "bioinformatique",
-        "computational biology"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "data scientist",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "micro",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202609220324-stage-data-scientist",
-      "description": "data scientist \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t data scientist | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});\n            (function() {\n                var d=document, g=",
-      "score": 99,
-      "matched": [
-        "r",
-        "biostatistics",
-        "python",
-        "bioinformatics",
-        "bioinformatique",
-        "computational biology",
-        "clinical"
-      ],
-      "source": "SFBI France"
-    },
-    {
       "title": "Postdoc in statistical genetics – Decoding the genetics of young-onset diabetes",
       "org": "SFBI France",
       "country": "França",
@@ -168,6 +80,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611261006-cdd-postdoc-in-statistical-genetics-decoding-the-genetics-of-young-onset-diabetes",
       "description": "Postdoc in statistical genetics – Decoding the genetics of young-onset diabetes \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Postdoc in statistical genetics – Decoding the genetics of young-onset diabetes | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.p",
+      "deadline": "15/01/2027",
       "score": 93,
       "matched": [
         "r",
@@ -190,6 +103,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611060836-autre-reserviste-data-analyst-bioinformatique-ngs-et-donnees-multi-omiques",
       "description": "réserviste Data Analyst – bioinformatique, NGS et données multi-omiques \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t réserviste Data Analyst – bioinformatique, NGS et données multi-omiques | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startT",
+      "deadline": "31/03/2027",
       "score": 93,
       "matched": [
         "r",
@@ -202,46 +116,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "Data engineering &amp; AI-ready software architecture",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "micro",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610070645-stage-data-engineering-ai-ready-software-architecture",
-      "description": "Data engineering &amp; AI-ready software architecture \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Data engineering &amp; AI-ready software architecture | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event",
-      "score": 93,
-      "matched": [
-        "python",
-        "microbiology",
-        "git",
-        "docker",
-        "data integration",
-        "bioinformatics",
-        "bioinformatique"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Development of a pipeline for HBV and HDV variants genotyping from Nanopore sequencing data",
-      "org": "INSERM",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202609030331-stage-development-of-a-pipeline-for-hbv-and-hdv-variants-genotyping-from-nanopore-sequencing-data",
-      "description": "Development of a pipeline for HBV and HDV variants genotyping from Nanopore sequencing data \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Development of a pipeline for HBV and HDV variants genotyping from Nanopore sequencing data | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm |",
-      "score": 93,
-      "matched": [
-        "r",
-        "python",
-        "git",
-        "docker",
-        "bioinformatics",
-        "bioinformatique",
-        "workflow"
-      ],
-      "source": "SFBI France"
-    },
-    {
       "title": "Modeling and Simulation Scientist, MonolixSuite Product Team",
       "org": "SFBI France",
       "country": "França",
@@ -249,6 +123,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202610200959-cdi-modeling-and-simulation-scientist-monolixsuite-product-team",
       "description": "Modeling and Simulation Scientist, MonolixSuite Product Team \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Modeling and Simulation Scientist, MonolixSuite Product Team | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getT",
+      "deadline": "",
       "score": 87,
       "matched": [
         "r",
@@ -268,6 +143,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202609211243-cdd-bioinformatician-engineer-long-read-sequencing-and-transcriptomics",
       "description": "Bioinformatician Engineer - Long-read sequencing and transcriptomics \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Bioinformatician Engineer - Long-read sequencing and transcriptomics | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': ",
+      "deadline": "15/12/2026",
       "score": 87,
       "matched": [
         "r",
@@ -288,6 +164,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202609110221-concours-postdoctorat-en-bioinformatique-et-genomique-regulatrice",
       "description": "Postdoctorat en bioinformatique et génomique régulatrice \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Postdoctorat en bioinformatique et génomique régulatrice | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), ",
+      "deadline": "31/12/2026",
       "score": 87,
       "matched": [
         "r",
@@ -301,24 +178,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "Développement d&#x27;un graphe de connaissances pour étudier la relation carbone/azote chez les plantes",
-      "org": "CNRS",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202609080910-stage-developpement-dun-graphe-de-connaissances-pour-etudier-la-relation-carboneazote-chez-les-plantes",
-      "description": "Développement d&#x27;un graphe de connaissances pour étudier la relation carbone/azote chez les plantes \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Développement d&#x27;un graphe de connaissances pour étudier la relation carbone/azote chez les plantes | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = win",
-      "score": 87,
-      "matched": [
-        "omics",
-        "omiques",
-        "multi-omics",
-        "docker",
-        "bioinformatique"
-      ],
-      "source": "SFBI France"
-    },
-    {
       "title": "Postdoctoral Position in Machine Learning for Peptide Membrane Permeability Prediction",
       "org": "CNRS",
       "country": "França",
@@ -326,6 +185,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202606010730-cdd-postdoctoral-position-in-machine-learning-for-peptide-membrane-permeability-prediction",
       "description": "Postdoctoral Position in Machine Learning for Peptide Membrane Permeability Prediction \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Postdoctoral Position in Machine Learning for Peptide Membrane Permeability Prediction | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n    ",
+      "deadline": "31/12/2026",
       "score": 87,
       "matched": [
         "python",
@@ -348,6 +208,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611100112-cdd-deux-postes-dingenieure-detudes-en-bioinformatique-et-genomique",
       "description": "Deux postes d’ingénieur·e d’études en bioinformatique et génomique \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Deux postes d’ingénieur·e d’études en bioinformatique et génomique | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new",
+      "deadline": "15/12/2026",
       "score": 80,
       "matched": [
         "r",
@@ -360,27 +221,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "Développement d’un pipeline d’analyse des CNVs par ULP WGS et d’une interface de visualisation",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "micro",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610160437-stage-developpement-dun-pipeline-danalyse-des-cnvs-par-ulp-wgs-et-dune-interface-de-visualisation",
-      "description": "Développement d’un pipeline d’analyse des CNVs par ULP WGS et d’une interface de visualisation \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Développement d’un pipeline d’analyse des CNVs par ULP WGS et d’une interface de visualisation | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window.",
-      "score": 80,
-      "matched": [
-        "microbiologie",
-        "git",
-        "docker",
-        "bioinformatique",
-        "linux",
-        "workflow",
-        "reproductible",
-        "clinique"
-      ],
-      "source": "SFBI France"
-    },
-    {
       "title": "Evaluation des approches de prédiction de gènes eucaryotes basées sur le deep learning",
       "org": "CEA",
       "country": "França",
@@ -388,6 +228,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202609210839-stage-evaluation-des-approches-de-prediction-de-genes-eucaryotes-basees-sur-le-deep-learning",
       "description": "Evaluation des approches de prédiction de gènes eucaryotes basées sur le deep learning \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Evaluation des approches de prédiction de gènes eucaryotes basées sur le deep learning | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n    ",
+      "deadline": "31/12/2026",
       "score": 80,
       "matched": [
         "r",
@@ -408,6 +249,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202412170322-cdi-de-projets-computational-engineer",
       "description": "Computational Engineer \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Computational Engineer | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});\n            (function() {\n                va",
+      "deadline": "28/02/2027",
       "score": 80,
       "matched": [
         "biostatistics",
@@ -420,79 +262,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "Facteurs de transcription et réponses aux stress chez l’huître",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611230732-stage-facteurs-de-transcription-et-reponses-aux-stress-chez-lhuitre",
-      "description": "Facteurs de transcription et réponses aux stress chez l’huître \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Facteurs de transcription et réponses aux stress chez l’huître | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().",
-      "score": 73,
-      "matched": [
-        "r",
-        "omiques",
-        "python",
-        "bioinformatique",
-        "linux"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Deciphering metabolic trade-offs between growth, survival and virulence in a plant pathogen",
-      "org": "INRAE",
-      "country": "França",
-      "category": "micro",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610200243-stage-stage-de-m2-deciphering-metabolic-trade-offs-between-growth-survival-and-virulence-in-the-plant-p",
-      "description": "Deciphering metabolic trade-offs between growth, survival and virulence in a plant pathogen \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Deciphering metabolic trade-offs between growth, survival and virulence in a plant pathogen | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm |",
-      "score": 73,
-      "matched": [
-        "r",
-        "python",
-        "bioinformatics",
-        "bioinformatique",
-        "computational biology"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Prédiction des gènes bactériens modulateurs de l’infection phagique via une approche mixte (ML+GWAS)",
-      "org": "INRAE",
-      "country": "França",
-      "category": "micro",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611231014-stage-prediction-des-genes-bacteriens-modulateurs-de-linfection-phagique-via-une-approche-mixte-mlgwas",
-      "description": "Prédiction des gènes bactériens modulateurs de l’infection phagique via une approche mixte (ML+GWAS) \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Prédiction des gènes bactériens modulateurs de l’infection phagique via une approche mixte (ML+GWAS) | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._m",
-      "score": 67,
-      "matched": [
-        "r",
-        "python",
-        "bioinformatique",
-        "computational biology",
-        "linux"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Analyse de l’expression LVRF et de sa valeur pronostique dans le médulloblastome à partir de RNA-Seq",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611120916-stage-analyse-de-lexpression-lvrf-et-de-sa-valeur-pronostique-dans-le-medulloblastome-a-partir-de-rna-seq",
-      "description": "Analyse de l’expression LVRF et de sa valeur pronostique dans le médulloblastome à partir de RNA-Seq \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Analyse de l’expression LVRF et de sa valeur pronostique dans le médulloblastome à partir de RNA-Seq | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._m",
-      "score": 67,
-      "matched": [
-        "r",
-        "python",
-        "bioinformatique",
-        "linux",
-        "reproductible",
-        "clinique"
-      ],
-      "source": "SFBI France"
-    },
-    {
       "title": "Modélisation de l’hétérogénéité spatiale du microenvironnement tumoral et de son métabolisme",
       "org": "INSERM",
       "country": "França",
@@ -500,6 +269,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611080956-cdd-modelisation-de-lheterogeneite-spatiale-du-microenvironnement-tumoral-et-de-son-metabolisme",
       "description": "Modélisation de l’hétérogénéité spatiale du microenvironnement tumoral et de son métabolisme \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Modélisation de l’hétérogénéité spatiale du microenvironnement tumoral et de son métabolisme | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm",
+      "deadline": "05/01/2027",
       "score": 67,
       "matched": [
         "métabolomique",
@@ -511,41 +281,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "Génomique évolutive et génétique des traits cardiovasculaires",
-      "org": "CNRS",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611260951-stage-genomique-evolutive-et-genetique-des-traits-cardiovasculaires",
-      "description": "Génomique évolutive et génétique des traits cardiovasculaires \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Génomique évolutive et génétique des traits cardiovasculaires | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().ge",
-      "score": 60,
-      "matched": [
-        "r",
-        "python",
-        "bioinformatique",
-        "linux",
-        "reproductible"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Gestion des données manquantes à partir de données multi-omiques dans l&#x27;étude des effets des RI",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610110432-stage-gestion-des-donnees-manquantes-a-partir-de-donnees-multi-omiques-dans-letude-des-effets-des-ri",
-      "description": "Gestion des données manquantes à partir de données multi-omiques dans l&#x27;étude des effets des RI \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Gestion des données manquantes à partir de données multi-omiques dans l&#x27;étude des effets des RI | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._m",
-      "score": 60,
-      "matched": [
-        "r",
-        "omiques",
-        "bioinformatique",
-        "reproductible"
-      ],
-      "source": "SFBI France"
-    },
-    {
       "title": "Ingénieur(e) Bio-informaticien(ne) en métagénomiques/métatranscriptomiques",
       "org": "SFBI France",
       "country": "França",
@@ -553,30 +288,13 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202609210222-cdi-ingenieure-bio-informaticienne-en-metagenomiquesmetatranscriptomiques",
       "description": "Ingénieur(e) Bio-informaticien(ne) en métagénomiques/métatranscriptomiques \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Ingénieur(e) Bio-informaticien(ne) en métagénomiques/métatranscriptomiques | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.",
+      "deadline": "",
       "score": 60,
       "matched": [
         "r",
         "python",
         "git",
         "bioinformatique"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Modeling the Spatial Heterogeneity of the Tumor Microenvironment and its Metabolism",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "postdoc",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202608251030-cdd-modeling-the-spatial-heterogeneity-of-the-tumor-microenvironment-and-its-metabolism",
-      "description": "Modeling the Spatial Heterogeneity of the Tumor Microenvironment and its Metabolism \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Modeling the Spatial Heterogeneity of the Tumor Microenvironment and its Metabolism | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n          ",
-      "score": 60,
-      "matched": [
-        "metabolomics",
-        "bioinformatics",
-        "bioinformatique",
-        "phd",
-        "postdoc"
       ],
       "source": "SFBI France"
     }
