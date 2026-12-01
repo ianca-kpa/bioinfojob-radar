@@ -5,14 +5,26 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 WEIGHTS = {
-    3: ["r", "shiny", "metabolomics", "lc-ms", "compound discoverer", "omics", "multi-omics", "biostatistics", "fdr"],
-    2: ["python", "microbiology", "antimicrobial", "antifungal", "fungal", "mycology", "git", "docker", "data integration", "bioinformatics", "computational biology"],
-    1: ["phd", "postdoc", "postdoctoral", "linux", "workflow", "reproducible", "clinical", "digital health", "pca", "visualization"]
+    3: ["r", "shiny", "metabolomics", "métabolomique", "lc-ms", "compound discoverer", "omics", "omiques", "multi-omics", "biostatistics", "biostatistiques", "fdr"],
+    2: ["python", "microbiology", "microbiologie", "antimicrobial", "antimicrobien", "antifungal", "antifongique", "fungal", "mycology", "mycologie", "git", "docker", "data integration", "bioinformatics", "bioinformatique", "computational biology"],
+    1: ["phd", "postdoc", "postdoctoral", "post-doctorant", "ingénieur de recherche", "ingénieur d'études", "linux", "workflow", "reproducible", "reproductible", "clinical", "clinique", "digital health", "pca", "visualization"]
 }
 
 # Regex estrita com borda de palavra para evitar falsos positivos como "economics"
 STRICT_DOMAIN_REGEX = re.compile(
-    r"\b(bioinformatic\w*|metabolomic\w*|multi-?omics|omics|computational biolog\w*|biostatistic\w*|r\s*shiny|microbiolog\w*|antimicrobial\w*|mycolog\w*|genomic\w*|transcriptomic\w*|proteomic\w*)\b",
+    r"\b(bioinformatic\w*|bioinformatique|metabolomic\w*|métabolomique|multi-?omics|omics|omiques|computational biolog\w*|biostatistic\w*|biostatistique\w*|r\s*shiny|microbiolog\w*|antimicrobial\w*|antimicrobien\w*|antifongique\w*|mycolog\w*|genomic\w*|génomique|transcriptomic\w*|proteomic\w*)\b",
+    re.IGNORECASE
+)
+
+# Exclui estágios (M1/M2/graduação), teses de doutorado (você já tem PhD!) e cargos administrativos/TI genérica
+EXCLUDE_TITLE_REGEX = re.compile(
+    r"\b(stage|stagiaire|stagaire|internship|intern\b|alternance|apprentissage|th[èe]se|phd\s*position|doctorant|sales|account\s*manager|recruiter|customer\s*care|marketing|human\s*resources|front-?end|devops)\b",
+    re.IGNORECASE
+)
+
+# Exclui estágios júnior (M1/graduação), alternance e cargos puramente administrativos/TI genérica
+EXCLUDE_TITLE_REGEX = re.compile(
+    r"\b(stage\s*m1|stagiaire|internship|intern\b|alternance|apprentissage|sales|account\s*manager|recruiter|customer\s*care|marketing|human\s*resources|front-?end|devops)\b",
     re.IGNORECASE
 )
 
@@ -30,12 +42,6 @@ def compute_score(text):
         return 0, []
     score = min(99, round((raw_points / 15) * 100))
     return score, matched
-
-# Exclui estágios júnior (M1/graduação), alternance e cargos puramente administrativos/TI genérica
-EXCLUDE_TITLE_REGEX = re.compile(
-    r"\b(stage\s*m1|stagiaire|internship|intern\b|alternance|apprentissage|sales|account\s*manager|recruiter|customer\s*care|marketing|human\s*resources|front-?end|devops)\b",
-    re.IGNORECASE
-)
 
 def infer_category(text_low):
     if any(k in text_low for k in ["postdoc", "post-doc", "postdoctoral", "post-doctorant"]):
@@ -82,7 +88,6 @@ def fetch_euraxess_rss(country_label, rss_url):
 
 def fetch_sfbi_jobs():
     jobs = []
-    # 1. Tenta feeds RSS da SFBI
     rss_urls = [
         "https://www.sfbi.fr/emplois/offres-en-cours/feed",
         "https://www.sfbi.fr/emplois/feed",
@@ -122,7 +127,6 @@ def fetch_sfbi_jobs():
         except Exception as e:
             print(f"Aviso SFBI RSS ({url}):", e)
 
-    # 2. Fallback: extrai links diretos da página de ofertas da SFBI
     try:
         req = urllib.request.Request("https://www.sfbi.fr/emplois/offres-en-cours", headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.0)"})
         with urllib.request.urlopen(req, timeout=25) as resp:
@@ -132,16 +136,28 @@ def fetch_sfbi_jobs():
                 title = re.sub("<[^<]+?>", "", raw_title).strip()
                 if len(title) < 12 or "offres-en-cours" in href or "archive" in href:
                     continue
+                if EXCLUDE_TITLE_REGEX.search(title):
+                    continue
                 full_link = href if href.startswith("http") else f"https://www.sfbi.fr{href}"
-                score, matched = compute_score(title)
+                page_text = title
+                try:
+                    req_detail = urllib.request.Request(full_link, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.1)"})
+                    with urllib.request.urlopen(req_detail, timeout=12) as resp_d:
+                        detail_html = resp_d.read().decode("utf-8", errors="ignore")
+                        page_text = title + " " + re.sub("<[^<]+?>", " ", detail_html)
+                except Exception:
+                    pass
+                score, matched = compute_score(page_text)
+                if score < 55:
+                    continue
                 jobs.append({
                     "title": title,
                     "org": "SFBI France",
                     "country": "França",
-                    "category": infer_category(title.lower()),
+                    "category": infer_category(page_text.lower()),
                     "cv": "CV Français (Ingénieur/Postdoc)",
                     "link": full_link,
-                    "description": title,
+                    "description": page_text[:400],
                     "score": score,
                     "matched": matched,
                     "source": "SFBI France"
