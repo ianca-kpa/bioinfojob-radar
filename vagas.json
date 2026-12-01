@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-01 13:55 UTC",
-  "count": 48,
+  "updated_at": "2026-12-01 14:09 UTC",
+  "count": 30,
   "jobs": [
     {
       "title": "Master 2 Student in Computational Biology related to Research in Oncology",
@@ -20,28 +20,6 @@
         "bioinformatique",
         "computational biology",
         "reproducible",
-        "clinical"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage M2 ou ingénieur en bioinformatique/biostatistique",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611100244-stage-stage-m2-ou-ingenieur-en-bioinformatiquebiostatistique",
-      "description": "Stage M2 ou ingénieur en bioinformatique/biostatistique \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage M2 ou ingénieur en bioinformatique/biostatistique | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'e",
-      "score": 99,
-      "matched": [
-        "r",
-        "omics",
-        "multi-omics",
-        "biostatistics",
-        "python",
-        "data integration",
-        "bioinformatics",
-        "bioinformatique",
         "clinical"
       ],
       "source": "SFBI France"
@@ -88,25 +66,6 @@
         "workflow",
         "reproducible",
         "pca"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage M2 statistiques, machine learning",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611060448-stage-stage-m2-statistiques-machine-learning",
-      "description": "Stage M2 statistiques, machine learning \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage M2 statistiques, machine learning | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});\n          ",
-      "score": 99,
-      "matched": [
-        "r",
-        "omics",
-        "omiques",
-        "multi-omics",
-        "python",
-        "bioinformatique"
       ],
       "source": "SFBI France"
     },
@@ -224,30 +183,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "PhD Position - Breast Cancer Detection Using Artificial Intelligence and Multimodal Data",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202606091109-cdd-phd-position-breast-cancer-detection-using-artificial-intelligence-and-multimodal-data",
-      "description": "PhD Position - Breast Cancer Detection Using Artificial Intelligence and Multimodal Data \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t PhD Position - Breast Cancer Detection Using Artificial Intelligence and Multimodal Data | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n",
-      "score": 99,
-      "matched": [
-        "r",
-        "omics",
-        "multi-omics",
-        "python",
-        "data integration",
-        "bioinformatics",
-        "bioinformatique",
-        "computational biology",
-        "phd",
-        "reproducible",
-        "clinical"
-      ],
-      "source": "SFBI France"
-    },
-    {
       "title": "Postdoc in statistical genetics – Decoding the genetics of young-onset diabetes",
       "org": "SFBI France",
       "country": "França",
@@ -329,64 +264,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "stage Master 2 au sein d’une plateforme technologique",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "micro",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611300532-stage-stage-master-2-au-sein-dune-plateforme-technologique",
-      "description": "stage Master 2 au sein d’une plateforme technologique \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t stage Master 2 au sein d’une plateforme technologique | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event",
-      "score": 87,
-      "matched": [
-        "r",
-        "omics",
-        "microbiologie",
-        "bioinformatique",
-        "computational biology",
-        "reproductible"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage M2 ou ingénieur en bioinformatique",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611200516-stage-stage-m2-ou-ingenieur-en-bioinformatique",
-      "description": "Stage M2 ou ingénieur en bioinformatique \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage M2 ou ingénieur en bioinformatique | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});\n        ",
-      "score": 87,
-      "matched": [
-        "r",
-        "biostatistics",
-        "python",
-        "bioinformatics",
-        "bioinformatique",
-        "clinical"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage M2 – Machine learning to uncover hidden mitochondrial microproteins in dark genomes",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "postdoc",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611031015-stage-stage-m2-machine-learning-to-uncover-hidden-mitochondrial-microproteins-in-dark-genomes",
-      "description": "Stage M2 – Machine learning to uncover hidden mitochondrial microproteins in dark genomes \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage M2 – Machine learning to uncover hidden mitochondrial microproteins in dark genomes | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || []",
-      "score": 87,
-      "matched": [
-        "omics",
-        "python",
-        "bioinformatics",
-        "bioinformatique",
-        "computational biology",
-        "phd",
-        "postdoctoral"
-      ],
-      "source": "SFBI France"
-    },
-    {
       "title": "Modeling and Simulation Scientist, MonolixSuite Product Team",
       "org": "SFBI France",
       "country": "França",
@@ -402,26 +279,6 @@
         "bioinformatique",
         "computational biology",
         "phd"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage M2 - Deep Learning for mapping the structural space of microproteins",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "postdoc",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610140942-stage-stage-m2-deep-learning-for-mapping-the-structural-space-of-microproteins",
-      "description": "Stage M2 - Deep Learning for mapping the structural space of microproteins \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage M2 - Deep Learning for mapping the structural space of microproteins | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.",
-      "score": 87,
-      "matched": [
-        "omics",
-        "python",
-        "bioinformatics",
-        "bioinformatique",
-        "computational biology",
-        "phd",
-        "postdoctoral"
       ],
       "source": "SFBI France"
     },
@@ -506,24 +363,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "OFFRE DE STAGE EN INFORMATIQUE/BIO-STATISTIQUES",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611231023-stage-offre-de-stage-en-informatiquebio-statistiques",
-      "description": "OFFRE DE STAGE EN INFORMATIQUE/BIO-STATISTIQUES \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t OFFRE DE STAGE EN INFORMATIQUE/BIO-STATISTIQUES | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Star",
-      "score": 80,
-      "matched": [
-        "r",
-        "shiny",
-        "biostatistiques",
-        "bioinformatique",
-        "ingénieur de recherche"
-      ],
-      "source": "SFBI France"
-    },
-    {
       "title": "Deux postes d’ingénieur·e d’études en bioinformatique et génomique",
       "org": "SFBI France",
       "country": "França",
@@ -560,43 +399,6 @@
         "workflow",
         "reproductible",
         "clinique"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage de M2 en Génomique/Bioinformatique",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202609300246-cdd-stage-de-m2-en-genomiquebioinformatique",
-      "description": "Stage de M2 en Génomique/Bioinformatique \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage de M2 en Génomique/Bioinformatique | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});\n        ",
-      "score": 80,
-      "matched": [
-        "r",
-        "python",
-        "bioinformatics",
-        "bioinformatique",
-        "computational biology",
-        "clinical"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage M2 &quot;Single cell analysis of dendritic cells to improve immunotherapy response &quot;",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202609280201-stage-stage-m2-single-cell-analysis-of-dendritic-cells-to-improve-immunotherapy-response",
-      "description": "Stage M2 &quot;Single cell analysis of dendritic cells to improve immunotherapy response &quot; \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage M2 &quot;Single cell analysis of dendritic cells to improve immunotherapy response &quot; | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = windo",
-      "score": 80,
-      "matched": [
-        "r",
-        "biostatistics",
-        "python",
-        "bioinformatics",
-        "bioinformatique"
       ],
       "source": "SFBI France"
     },
@@ -658,43 +460,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "Stage M2 en biologie cellulaire / analyse de données transcriptomique",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610290329-cdd-stage-m2-en-biologie-cellulaire-analyse-de-donnees-transcriptomique",
-      "description": "Stage M2 en biologie cellulaire / analyse de données transcriptomique \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage M2 en biologie cellulaire / analyse de données transcriptomique | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime'",
-      "score": 73,
-      "matched": [
-        "r",
-        "omiques",
-        "python",
-        "bioinformatique",
-        "linux"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage de Master 2",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610230957-stage-stage-de-master-2",
-      "description": "Stage de Master 2 \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage de Master 2 | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});\n            (function() {\n                var d=docume",
-      "score": 73,
-      "matched": [
-        "r",
-        "python",
-        "bioinformatics",
-        "bioinformatique",
-        "clinical",
-        "clinique"
-      ],
-      "source": "SFBI France"
-    },
-    {
       "title": "Deciphering metabolic trade-offs between growth, survival and virulence in a plant pathogen",
       "org": "SFBI France",
       "country": "França",
@@ -709,23 +474,6 @@
         "bioinformatics",
         "bioinformatique",
         "computational biology"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage M2 - Mixotrophie et respiration des microalgues : une approche par modélisation métabolique",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611300424-stage-stage-m2-mixotrophie-et-respiration-des-microalgues-une-approche-par-modelisation-metabolique",
-      "description": "Stage M2 - Mixotrophie et respiration des microalgues : une approche par modélisation métabolique \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage M2 - Mixotrophie et respiration des microalgues : une approche par modélisation métabolique | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = w",
-      "score": 67,
-      "matched": [
-        "r",
-        "omiques",
-        "python",
-        "bioinformatique"
       ],
       "source": "SFBI France"
     },
@@ -785,76 +533,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "Stage M2 : diversité génomique structurale de Toxoplasma gondii (long reads Nanopore)",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "micro",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611021039-stage-stage-m2-diversite-genomique-structurale-de-toxoplasma-gondii-long-reads-nanopore",
-      "description": "Stage M2 : diversité génomique structurale de Toxoplasma gondii (long reads Nanopore) \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage M2 : diversité génomique structurale de Toxoplasma gondii (long reads Nanopore) | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n      ",
-      "score": 67,
-      "matched": [
-        "r",
-        "python",
-        "microbiology",
-        "bioinformatique",
-        "linux"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage M2 en écologie statistique microbienne",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611020327-stage-stage-m2-en-ecologie-statistique-microbienne",
-      "description": "Stage M2 en écologie statistique microbienne \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage M2 en écologie statistique microbienne | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});\n",
-      "score": 67,
-      "matched": [
-        "r",
-        "omics",
-        "python",
-        "bioinformatique"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage Master 2 - Extraction de graphes de connaissances au service de l&#x27;agro-science",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202609300256-stage-stage-master-2-extraction-de-graphes-de-connaissances-au-service-de-lagro-science",
-      "description": "Stage Master 2 - Extraction de graphes de connaissances au service de l&#x27;agro-science \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage Master 2 - Extraction de graphes de connaissances au service de l&#x27;agro-science | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || []",
-      "score": 67,
-      "matched": [
-        "metabolomics",
-        "métabolomique",
-        "python",
-        "bioinformatique"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage M2 Cartographier la régulation génique : intégration et exploration en graphe de connaissance",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202609250303-stage-stage-m2-cartographier-la-regulation-genique-integration-et-exploration-en-graphe-de-connaissance",
-      "description": "Stage M2 Cartographier la régulation génique : intégration et exploration en graphe de connaissance \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage M2 Cartographier la régulation génique : intégration et exploration en graphe de connaissance | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm",
-      "score": 67,
-      "matched": [
-        "omiques",
-        "python",
-        "docker",
-        "bioinformatique",
-        "reproductible"
-      ],
-      "source": "SFBI France"
-    },
-    {
       "title": "Génomique évolutive et génétique des traits cardiovasculaires",
       "org": "SFBI France",
       "country": "França",
@@ -862,24 +540,6 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611260951-stage-genomique-evolutive-et-genetique-des-traits-cardiovasculaires",
       "description": "Génomique évolutive et génétique des traits cardiovasculaires \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Génomique évolutive et génétique des traits cardiovasculaires | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().ge",
-      "score": 60,
-      "matched": [
-        "r",
-        "python",
-        "bioinformatique",
-        "linux",
-        "reproductible"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage 6 mois BAC+5 - bioinformatique",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611040846-stage-stage-6-mois-bac5-bioinformatique",
-      "description": "Stage 6 mois BAC+5 - bioinformatique \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Stage 6 mois BAC+5 - bioinformatique | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});\n            (fun",
       "score": 60,
       "matched": [
         "r",
