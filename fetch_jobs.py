@@ -16,18 +16,17 @@ STRICT_DOMAIN_REGEX = re.compile(
     re.IGNORECASE
 )
 
-# Exclui estágios (M1/M2/graduação), teses de doutorado (você já tem PhD!) e cargos administrativos/TI genérica
+# Exclui vagas de estudante (M1/M2/graduação/PhD student), estágios, teses e cargos administrativos/TI genérica
 EXCLUDE_TITLE_REGEX = re.compile(
-    r"\b(stage|stages|stagiaire|stagiaires|stagaire|internship|internships|intern|trainee|alternance|apprentissage|th[èe]se|phd\s*position|doctorant|doctorante|[ée]tudiant\w*|sales|account\s*manager|recruiter|customer\s*care|marketing|human\s*resources|front-?end|devops)\b",
+    r"\b(stage|stages|stagiaire|stagiaires|stagaire|internship|internships|intern|trainee|alternance|apprentissage|th[èe]se|phd\s*(student|candidate|fellow\w*|position|project)|doctoral\s*(student|candidate|fellow\w*|position)|doctorant|doctorante|master\s*[12]?\s*(student|thesis|project)?|master'?s\s*(student|thesis)?|msc\s*(student|thesis)?|m[12]\s*student|bachelor\s*(student|thesis)?|undergraduate|graduate\s*(student|intern)|student\s*(assistant|worker|position|job)?|studentermedhj[æa]lper|specialestuderende|[ée]l[èe]ve\w*|[ée]tudiant\w*|sales|account\s*manager|recruiter|customer\s*care|marketing|human\s*resources|front-?end|devops)\b",
     re.IGNORECASE
 )
 
 def is_excluded_job(title, desc=""):
     if EXCLUDE_TITLE_REGEX.search(title or ""):
         return True
-    # Verifica também os primeiros 220 caracteres da descrição para pegar vagas onde "stage/internship" aparece no subtítulo
-    intro = (desc or "")[:220]
-    if re.search(r"\b(offre\s+de\s+stage|stage\s+m[12]|stage\s+de\s+fin|recherche\s+un\s+stagiaire|internship\s+position|th[èe]se\s+de\s+doctorat)\b", intro, re.IGNORECASE):
+    intro = (desc or "")[:280]
+    if re.search(r"\b(offre\s+de\s+stage|stage\s+m[12]|stage\s+de\s+fin|recherche\s+un\s+stagiaire|internship\s+position|th[èe]se\s+de\s+doctorat|master\s*2\s*student|master'?s\s*student|phd\s*student|student\s*assistant)\b", intro, re.IGNORECASE):
         return True
     return False
 
@@ -55,113 +54,101 @@ def infer_category(text_low):
         return "rshiny"
     return "omics"
 
-def detect_real_org(text, fallback_org):
+def detect_real_org(text, default_org):
     orgs = [
-        ("CNRS", r"\bCNRS\b"),
-        ("INSERM", r"\bINSERM\b"),
-        ("Institut Pasteur", r"\bPasteur\b"),
-        ("INRAE", r"\bINRAE\b"),
-        ("Institut Curie", r"\bCurie\b"),
-        ("University of Copenhagen (UCPH)", r"\b(University of Copenhagen|UCPH|CBMR|Københavns Universitet)\b"),
-        ("DTU (Technical University of Denmark)", r"\b(DTU|Biosustain|Technical University of Denmark)\b"),
-        ("Novo Nordisk", r"\bNovo Nordisk\b"),
-        ("Novonesis", r"\bNovonesis\b"),
-        ("Statens Serum Institut (SSI)", r"\bStatens Serum Institut\b"),
-        ("Université Côte d'Azur", r"\b(Côte d'Azur|IPMC)\b"),
-        ("Nantes Université", r"\bNantes\b"),
+        ("CNRS", r"\bcnrs\b"),
+        ("INSERM", r"\binserm\b"),
+        ("Institut Pasteur", r"\bpasteur\b"),
+        ("INRAE", r"\binrae\b"),
+        ("CEA", r"\bcea\b"),
+        ("Institut Curie", r"\bcurie\b"),
+        ("Université Côte d'Azur", r"c[ôo]te\s*d['’]azur"),
+        ("UCPH / University of Copenhagen", r"(university\s+of\s+copenhagen|\bucph\b|\bcbmr\b)"),
+        ("DTU (Technical University of Denmark)", r"\bdtu\b"),
+        ("Novo Nordisk", r"novo\s*nordisk")
     ]
     for label, pat in orgs:
         if re.search(pat, text, re.IGNORECASE):
             return label
-    return fallback_org
+    return default_org
 
-def fetch_euraxess_search(country_label, search_url):
+def fetch_euraxess_rss(country_label, rss_url):
     jobs = []
     try:
-        req = urllib.request.Request(search_url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/5.0)"})
+        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.5)"})
         with urllib.request.urlopen(req, timeout=25) as resp:
-            html = resp.read().decode("utf-8", errors="ignore")
-            # Extrai links de vagas individuais do novo portal EURAXESS (/jobs/123456)
-            matches = re.findall(r'<a[^>]+href=["\'](/jobs/\d+|https://euraxess\.ec\.europa\.eu/jobs/\d+)["\'][^>]*>(.*?)</a>', html, re.IGNORECASE | re.DOTALL)
-            for href, raw_title in matches:
-                title = re.sub("<[^<]+?>", " ", raw_title).strip()
-                title = re.sub(r"\s+", " ", title)
-                if len(title) < 12 or is_excluded_job(title):
+            xml_data = resp.read()
+            root = ET.fromstring(xml_data)
+            for item in root.findall(".//item"):
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
+                blob = f"{title} {desc}"
+                if is_excluded_job(title, desc):
                     continue
-                full_link = href if href.startswith("http") else f"https://euraxess.ec.europa.eu{href}"
-                page_text = title
-                try:
-                    req_d = urllib.request.Request(full_link, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/5.0)"})
-                    with urllib.request.urlopen(req_d, timeout=12) as resp_d:
-                        page_text = title + " " + re.sub("<[^<]+?>", " ", resp_d.read().decode("utf-8", errors="ignore"))
-                except Exception:
-                    pass
-                if is_excluded_job(title, page_text):
-                    continue
-                score, matched = compute_score(page_text)
-                if score < 55:
-                    continue
-                jobs.append({
-                    "title": title,
-                    "org": detect_real_org(page_text, f"EURAXESS ({country_label})"),
-                    "country": country_label,
-                    "category": infer_category(page_text.lower()),
-                    "cv": "CV Microbiology / AMR & Omics" if "microbiolog" in page_text.lower() else "CV Metabolomics & R/Shiny",
-                    "link": full_link,
-                    "description": page_text[:400],
-                    "score": score,
-                    "matched": matched,
-                    "source": "EURAXESS Portal"
-                })
+                if STRICT_DOMAIN_REGEX.search(blob):
+                    score, matched = compute_score(blob)
+                    if score < 55:
+                        continue
+                    jobs.append({
+                        "title": title,
+                        "org": detect_real_org(blob, f"EURAXESS ({country_label})"),
+                        "country": country_label,
+                        "category": infer_category(blob.lower()),
+                        "cv": "CV Microbiology / AMR & Omics" if "microbiolog" in blob.lower() else "CV Metabolomics & R/Shiny",
+                        "link": link,
+                        "description": desc[:400],
+                        "score": score,
+                        "matched": matched,
+                        "source": "EURAXESS"
+                    })
     except Exception as e:
-        print(f"Aviso EURAXESS HTML ({country_label}):", e)
-    return jobs
-
-def fetch_academic_positions(country_label, search_url):
-    jobs = []
-    try:
-        req = urllib.request.Request(search_url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/5.0)"})
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            html = resp.read().decode("utf-8", errors="ignore")
-            matches = re.findall(r'<a[^>]+href=["\'](/ad/[^"\']+|https://academicpositions\.com/ad/[^"\']+)["\'][^>]*>(.*?)</a>', html, re.IGNORECASE | re.DOTALL)
-            for href, raw_title in matches:
-                title = re.sub("<[^<]+?>", " ", raw_title).strip()
-                title = re.sub(r"\s+", " ", title)
-                if len(title) < 12 or is_excluded_job(title):
-                    continue
-                full_link = href if href.startswith("http") else f"https://academicpositions.com{href}"
-                page_text = title
-                try:
-                    req_d = urllib.request.Request(full_link, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/5.0)"})
-                    with urllib.request.urlopen(req_d, timeout=12) as resp_d:
-                        page_text = title + " " + re.sub("<[^<]+?>", " ", resp_d.read().decode("utf-8", errors="ignore"))
-                except Exception:
-                    pass
-                if is_excluded_job(title, page_text):
-                    continue
-                score, matched = compute_score(page_text)
-                if score < 55:
-                    continue
-                jobs.append({
-                    "title": title,
-                    "org": detect_real_org(page_text, f"Academic Positions ({country_label})"),
-                    "country": country_label,
-                    "category": infer_category(page_text.lower()),
-                    "cv": "CV Microbiology / AMR & Omics" if "microbiolog" in page_text.lower() else "CV Metabolomics & R/Shiny",
-                    "link": full_link,
-                    "description": page_text[:400],
-                    "score": score,
-                    "matched": matched,
-                    "source": "Academic Positions"
-                })
-    except Exception as e:
-        print(f"Aviso AcademicPositions ({country_label}):", e)
+        print(f"Aviso EURAXESS ({country_label}):", e)
     return jobs
 
 def fetch_sfbi_jobs():
     jobs = []
+    rss_urls = [
+        "https://www.sfbi.fr/emplois/offres-en-cours/feed",
+        "https://www.sfbi.fr/emplois/feed",
+        "https://www.sfbi.fr/feed"
+    ]
+    for url in rss_urls:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.5)"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                xml_data = resp.read()
+                root = ET.fromstring(xml_data)
+                for item in root.findall(".//item"):
+                    title = (item.findtext("title") or "").strip()
+                    link = (item.findtext("link") or "").strip()
+                    desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
+                    blob = f"{title} {desc}"
+                    if is_excluded_job(title, desc):
+                        continue
+                    if title and link:
+                        score, matched = compute_score(blob)
+                        if score < 55:
+                            continue
+                        jobs.append({
+                            "title": title,
+                            "org": detect_real_org(blob, "SFBI France"),
+                            "country": "França",
+                            "category": infer_category(blob.lower()),
+                            "cv": "CV Français (Ingénieur/Postdoc)",
+                            "link": link,
+                            "description": desc[:400],
+                            "score": score,
+                            "matched": matched,
+                            "source": "SFBI France"
+                        })
+            if jobs:
+                return jobs
+        except Exception as e:
+            print(f"Aviso SFBI RSS ({url}):", e)
+
     try:
-        req = urllib.request.Request("https://www.sfbi.fr/emplois/offres-en-cours", headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/5.0)"})
+        req = urllib.request.Request("https://www.sfbi.fr/emplois/offres-en-cours", headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.5)"})
         with urllib.request.urlopen(req, timeout=25) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
             matches = re.findall(r'<a[^>]+href=["\'](https?://www\.sfbi\.fr/emplois/[^"\']+|/emplois/[^"\']+)["\'][^>]*>(.*?)</a>', html, re.IGNORECASE | re.DOTALL)
@@ -173,16 +160,15 @@ def fetch_sfbi_jobs():
                     continue
                 full_link = href if href.startswith("http") else f"https://www.sfbi.fr{href}"
                 page_text = title
-                official_external_link = full_link
+                external_link = full_link
                 try:
-                    req_detail = urllib.request.Request(full_link, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/5.0)"})
+                    req_detail = urllib.request.Request(full_link, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.5)"})
                     with urllib.request.urlopen(req_detail, timeout=12) as resp_d:
                         detail_html = resp_d.read().decode("utf-8", errors="ignore")
-                        page_text = title + " " + re.sub("<[^<]+?>", " ", detail_html)
-                        # Tenta capturar link direto para o edital oficial (CNRS, INSERM, Pasteur, EURAXESS, etc.) se citado na vaga
-                        ext_match = re.search(r'href=["\'](https?://(?:emploi\.cnrs\.fr|rh\.inserm\.fr|euraxess\.ec\.europa\.eu|jobs\.inrae\.fr|.*pasteur\.fr|.*curie\.fr)[^"\']+)["\']', detail_html, re.IGNORECASE)
+                        ext_match = re.search(r'href=["\'](https?://(?:emploi\.cnrs\.fr|rh\.inserm\.fr|euraxess\.ec\.europa\.eu|jobs\.pasteur\.fr|jobs\.inrae\.fr)[^"\']+)["\']', detail_html, re.IGNORECASE)
                         if ext_match:
-                            official_external_link = ext_match.group(1)
+                            external_link = ext_match.group(1)
+                        page_text = title + " " + re.sub("<[^<]+?>", " ", detail_html)
                 except Exception:
                     pass
                 if is_excluded_job(title, page_text):
@@ -190,18 +176,17 @@ def fetch_sfbi_jobs():
                 score, matched = compute_score(page_text)
                 if score < 55:
                     continue
-                real_org = detect_real_org(page_text, "SFBI / Instituto Francês")
                 jobs.append({
                     "title": title,
-                    "org": real_org,
+                    "org": detect_real_org(page_text, "SFBI France"),
                     "country": "França",
                     "category": infer_category(page_text.lower()),
                     "cv": "CV Français (Ingénieur/Postdoc)",
-                    "link": official_external_link,
+                    "link": external_link,
                     "description": page_text[:400],
                     "score": score,
                     "matched": matched,
-                    "source": "SFBI -> Edital Oficial" if official_external_link != full_link else "SFBI France"
+                    "source": "SFBI / Edital Oficial" if external_link != full_link else "SFBI France"
                 })
     except Exception as e:
         print("Aviso SFBI HTML:", e)
@@ -212,7 +197,7 @@ def fetch_arbeitnow():
     for page in [1, 2, 3]:
         url = f"https://www.arbeitnow.com/api/job-board-api?page={page}"
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.0)"})
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.5)"})
             with urllib.request.urlopen(req, timeout=20) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 for item in data.get("data", []):
@@ -247,19 +232,11 @@ def fetch_arbeitnow():
 
 def main():
     collected = []
-    # 1. Portais da Dinamarca / Copenhaga (UCPH, DTU, CBMR, EURAXESS DK, Academic Positions DK)
-    collected.extend(fetch_euraxess_search("Copenhaga (Dinamarca)", "https://euraxess.ec.europa.eu/jobs/search?keywords=bioinformatics&f%5B0%5D=job_country%3A776"))
-    collected.extend(fetch_euraxess_search("Copenhaga (Dinamarca)", "https://euraxess.ec.europa.eu/jobs/search?keywords=metabolomics&f%5B0%5D=job_country%3A776"))
-    collected.extend(fetch_academic_positions("Copenhaga (Dinamarca)", "https://academicpositions.com/find-jobs?locations%5B0%5D=Copenhagen%2C%20Denmark&q=bioinformatics"))
-    collected.extend(fetch_academic_positions("Copenhaga (Dinamarca)", "https://academicpositions.com/find-jobs?locations%5B0%5D=Denmark&q=metabolomics"))
-
-    # 2. Portais da França (EURAXESS FR, Academic Positions FR, SFBI + Editais CNRS/INSERM/Pasteur)
-    collected.extend(fetch_euraxess_search("França", "https://euraxess.ec.europa.eu/jobs/search?keywords=bioinformatics&f%5B0%5D=job_country%3A784"))
-    collected.extend(fetch_euraxess_search("França", "https://euraxess.ec.europa.eu/jobs/search?keywords=metabolomics&f%5B0%5D=job_country%3A784"))
-    collected.extend(fetch_academic_positions("França", "https://academicpositions.com/find-jobs?locations%5B0%5D=France&q=bioinformatics"))
     collected.extend(fetch_sfbi_jobs())
-
-    # 3. APIs Europeias Abertas
+    collected.extend(fetch_euraxess_rss("França", "https://euraxess.ec.europa.eu/jobs/search/rss?keywords=bioinformatics+france"))
+    collected.extend(fetch_euraxess_rss("França", "https://euraxess.ec.europa.eu/jobs/search/rss?keywords=metabolomics+france"))
+    collected.extend(fetch_euraxess_rss("Copenhaga (Dinamarca)", "https://euraxess.ec.europa.eu/jobs/search/rss?keywords=bioinformatics+denmark"))
+    collected.extend(fetch_euraxess_rss("Copenhaga (Dinamarca)", "https://euraxess.ec.europa.eu/jobs/search/rss?keywords=copenhagen+omics"))
     collected.extend(fetch_arbeitnow())
 
     seen = set()
@@ -278,7 +255,7 @@ def main():
     }
     with open("vagas.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"Salvo vagas.json com {len(payload['jobs'])} vagas reais de múltiplos portais.")
+    print(f"Salvo vagas.json com {len(payload['jobs'])} vagas reais.")
 
 if __name__ == "__main__":
     main()
