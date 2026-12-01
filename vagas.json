@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-01 14:11 UTC",
+  "updated_at": "2026-12-01 14:17 UTC",
   "count": 30,
   "jobs": [
     {
       "title": "Master 2 Student in Computational Biology related to Research in Oncology",
-      "org": "SFBI France",
+      "org": "INSERM",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -26,7 +26,7 @@
     },
     {
       "title": "Temporal rhizosphere profiling in two contrasting wheat genotypes.",
-      "org": "SFBI France",
+      "org": "INRAE",
       "country": "França",
       "category": "micro",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -48,7 +48,7 @@
     },
     {
       "title": "Research Engineer - Bioinformatics",
-      "org": "SFBI France",
+      "org": "CNRS",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -71,11 +71,11 @@
     },
     {
       "title": "Research Engineer / Postdoctoral Researcher (M/F) – 24 months – Biostatistics and Multi-Omics Data",
-      "org": "SFBI France",
+      "org": "INSERM",
       "country": "França",
       "category": "postdoc",
       "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610210718-cdd-research-engineer-postdoctoral-researcher-mf-24-months-biostatistics-and-multi-omics-data",
+      "link": "https://euraxess.ec.europa.eu/jobs/473946",
       "description": "Research Engineer / Postdoctoral Researcher (M/F) – 24 months – Biostatistics and Multi-Omics Data \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Research Engineer / Postdoctoral Researcher (M/F) – 24 months – Biostatistics and Multi-Omics Data | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm =",
       "score": 99,
       "matched": [
@@ -96,11 +96,11 @@
         "linux",
         "clinical"
       ],
-      "source": "SFBI France"
+      "source": "SFBI -> Edital Oficial"
     },
     {
       "title": "Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc",
-      "org": "SFBI France",
+      "org": "INSERM",
       "country": "França",
       "category": "postdoc",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -123,7 +123,7 @@
     },
     {
       "title": "Bioinformatician position in cancer research (F/M)",
-      "org": "SFBI France",
+      "org": "Institut Curie",
       "country": "França",
       "category": "omics",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -144,7 +144,7 @@
     },
     {
       "title": "𝐁𝐢𝐨𝐢𝐧𝐟𝐨𝐫𝐦𝐚𝐭𝐢𝐜𝐬 &amp; 𝐂𝐨𝐦𝐩𝐮𝐭𝐚𝐭𝐢𝐨𝐧𝐚𝐥 𝐁𝐢𝐨𝐥𝐨𝐠𝐲 𝐈𝐧𝐭𝐞𝐫𝐧(Microbiome)",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "omics",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -164,7 +164,7 @@
     },
     {
       "title": "data scientist",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "micro",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -184,7 +184,7 @@
     },
     {
       "title": "Postdoc in statistical genetics – Decoding the genetics of young-onset diabetes",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "postdoc",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -206,7 +206,7 @@
     },
     {
       "title": "réserviste Data Analyst – bioinformatique, NGS et données multi-omiques",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -225,7 +225,7 @@
     },
     {
       "title": "Data engineering &amp; AI-ready software architecture",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "micro",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -245,7 +245,7 @@
     },
     {
       "title": "Development of a pipeline for HBV and HDV variants genotyping from Nanopore sequencing data",
-      "org": "SFBI France",
+      "org": "INSERM",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -265,7 +265,7 @@
     },
     {
       "title": "Modeling and Simulation Scientist, MonolixSuite Product Team",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -284,7 +284,7 @@
     },
     {
       "title": "Bioinformatician Engineer - Long-read sequencing and transcriptomics",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -304,7 +304,7 @@
     },
     {
       "title": "Postdoctorat en bioinformatique et génomique régulatrice",
-      "org": "SFBI France",
+      "org": "INSERM",
       "country": "França",
       "category": "postdoc",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -324,7 +324,7 @@
     },
     {
       "title": "Développement d&#x27;un graphe de connaissances pour étudier la relation carbone/azote chez les plantes",
-      "org": "SFBI France",
+      "org": "CNRS",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -342,7 +342,7 @@
     },
     {
       "title": "Postdoctoral Position in Machine Learning for Peptide Membrane Permeability Prediction",
-      "org": "SFBI France",
+      "org": "CNRS",
       "country": "França",
       "category": "postdoc",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -364,7 +364,7 @@
     },
     {
       "title": "Deux postes d’ingénieur·e d’études en bioinformatique et génomique",
-      "org": "SFBI France",
+      "org": "INRAE",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -383,7 +383,7 @@
     },
     {
       "title": "Développement d’un pipeline d’analyse des CNVs par ULP WGS et d’une interface de visualisation",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "micro",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -404,7 +404,7 @@
     },
     {
       "title": "Evaluation des approches de prédiction de gènes eucaryotes basées sur le deep learning",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -424,7 +424,7 @@
     },
     {
       "title": "Computational Engineer",
-      "org": "SFBI France",
+      "org": "INSERM",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -443,7 +443,7 @@
     },
     {
       "title": "Facteurs de transcription et réponses aux stress chez l’huître",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "omics",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -461,7 +461,7 @@
     },
     {
       "title": "Deciphering metabolic trade-offs between growth, survival and virulence in a plant pathogen",
-      "org": "SFBI France",
+      "org": "INRAE",
       "country": "França",
       "category": "micro",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -479,7 +479,7 @@
     },
     {
       "title": "Prédiction des gènes bactériens modulateurs de l’infection phagique via une approche mixte (ML+GWAS)",
-      "org": "SFBI France",
+      "org": "INRAE",
       "country": "França",
       "category": "micro",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -497,7 +497,7 @@
     },
     {
       "title": "Analyse de l’expression LVRF et de sa valeur pronostique dans le médulloblastome à partir de RNA-Seq",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -516,7 +516,7 @@
     },
     {
       "title": "Modélisation de l’hétérogénéité spatiale du microenvironnement tumoral et de son métabolisme",
-      "org": "SFBI France",
+      "org": "INSERM",
       "country": "França",
       "category": "postdoc",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -534,7 +534,7 @@
     },
     {
       "title": "Génomique évolutive et génétique des traits cardiovasculaires",
-      "org": "SFBI France",
+      "org": "CNRS",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -552,7 +552,7 @@
     },
     {
       "title": "Gestion des données manquantes à partir de données multi-omiques dans l&#x27;étude des effets des RI",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "omics",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -569,7 +569,7 @@
     },
     {
       "title": "Ingénieur(e) Bio-informaticien(ne) en métagénomiques/métatranscriptomiques",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "rshiny",
       "cv": "CV Français (Ingénieur/Postdoc)",
@@ -586,7 +586,7 @@
     },
     {
       "title": "Modeling the Spatial Heterogeneity of the Tumor Microenvironment and its Metabolism",
-      "org": "SFBI France",
+      "org": "SFBI / Instituto Francês",
       "country": "França",
       "category": "postdoc",
       "cv": "CV Français (Ingénieur/Postdoc)",
