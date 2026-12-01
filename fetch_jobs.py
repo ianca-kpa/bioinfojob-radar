@@ -63,47 +63,117 @@ def detect_real_org(text, default_org):
         ("CEA", r"\bcea\b"),
         ("Institut Curie", r"\bcurie\b"),
         ("Université Côte d'Azur", r"c[ôo]te\s*d['’]azur"),
-        ("UCPH / University of Copenhagen", r"(university\s+of\s+copenhagen|\bucph\b|\bcbmr\b)"),
+        ("UCPH / University of Copenhagen", r"(university\s+of\s+copenhagen|k[øo]benhavns\s+universitet|\bucph\b|\bcbmr\b)"),
         ("DTU (Technical University of Denmark)", r"\bdtu\b"),
-        ("Novo Nordisk", r"novo\s*nordisk")
+        ("Novo Nordisk", r"novo\s*nordisk"),
+        ("Novonesis", r"\bnovonesis\b"),
+        ("Statens Serum Institut (SSI)", r"statens\s+serum\s+institut|\bssi\b"),
+        ("Lund University (Medicon Valley)", r"lund\s+university")
     ]
     for label, pat in orgs:
         if re.search(pat, text, re.IGNORECASE):
             return label
     return default_org
 
-def fetch_euraxess_rss(country_label, rss_url):
+def fetch_jobindex_cph():
     jobs = []
-    try:
-        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.5)"})
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            xml_data = resp.read()
-            root = ET.fromstring(xml_data)
-            for item in root.findall(".//item"):
-                title = (item.findtext("title") or "").strip()
-                link = (item.findtext("link") or "").strip()
-                desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
-                blob = f"{title} {desc}"
-                if is_excluded_job(title, desc):
-                    continue
-                if STRICT_DOMAIN_REGEX.search(blob):
+    queries = ["bioinformatics", "metabolomics", "omics", "biostatistics"]
+    for q in queries:
+        rss_url = f"https://www.jobindex.dk/jobsoegning/storkoebenhavn.rss?q={q}"
+        try:
+            req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.6)"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                xml_data = resp.read()
+                root = ET.fromstring(xml_data)
+                for item in root.findall(".//item"):
+                    title = (item.findtext("title") or "").strip()
+                    link = (item.findtext("link") or "").strip()
+                    desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
+                    blob = f"{title} {desc}"
+                    if is_excluded_job(title, desc):
+                        continue
                     score, matched = compute_score(blob)
-                    if score < 55:
+                    if score < 50:
                         continue
                     jobs.append({
                         "title": title,
-                        "org": detect_real_org(blob, f"EURAXESS ({country_label})"),
-                        "country": country_label,
+                        "org": detect_real_org(blob, "Jobindex Copenhagen"),
+                        "country": "Copenhaga (Dinamarca)",
                         "category": infer_category(blob.lower()),
                         "cv": "CV Microbiology / AMR & Omics" if "microbiolog" in blob.lower() else "CV Metabolomics & R/Shiny",
                         "link": link,
                         "description": desc[:400],
                         "score": score,
                         "matched": matched,
-                        "source": "EURAXESS"
+                        "source": "Jobindex CPH"
+                    })
+        except Exception as e:
+            print(f"Aviso Jobindex ({q}):", e)
+    return jobs
+
+def fetch_ucph_vacancies():
+    jobs = []
+    url = "https://employment.ku.dk/all-vacancies/"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.6)"})
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+            links = re.findall(r'<a[^>]+href=["\']([^"\']*show-vacancy[^"\']*|https?://employment\.ku\.dk/[^"\']+)["\'][^>]*>(.*?)</a>', html, re.IGNORECASE | re.DOTALL)
+            for href, raw_title in links:
+                title = re.sub("<[^<]+?>", "", raw_title).strip()
+                if len(title) < 12 or is_excluded_job(title):
+                    continue
+                if STRICT_DOMAIN_REGEX.search(title):
+                    full_link = href if href.startswith("http") else f"https://employment.ku.dk{href}"
+                    score, matched = compute_score(title + " Postdoc Bioinformatics Omics")
+                    jobs.append({
+                        "title": title,
+                        "org": "University of Copenhagen (UCPH)",
+                        "country": "Copenhaga (Dinamarca)",
+                        "category": infer_category(title.lower()),
+                        "cv": "CV Metabolomics & R/Shiny",
+                        "link": full_link,
+                        "description": title,
+                        "score": max(65, score),
+                        "matched": matched or ["Bioinformatics", "Postdoc"],
+                        "source": "UCPH Oficial"
                     })
     except Exception as e:
-        print(f"Aviso EURAXESS ({country_label}):", e)
+        print("Aviso UCPH:", e)
+    return jobs
+
+def fetch_academic_positions_cph():
+    jobs = []
+    urls = [
+        "https://academicpositions.com/find-jobs?locations%5B0%5D=Copenhagen%2C%20Denmark&q=bioinformatics",
+        "https://academicpositions.com/find-jobs?locations%5B0%5D=Copenhagen%2C%20Denmark&q=omics"
+    ]
+    for url in urls:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.6)"})
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                html = resp.read().decode("utf-8", errors="ignore")
+                matches = re.findall(r'<a[^>]+href=["\'](/ad/[^"\']+)["\'][^>]*>(.*?)</a>', html, re.IGNORECASE | re.DOTALL)
+                for href, raw_title in matches:
+                    title = re.sub("<[^<]+?>", "", raw_title).strip()
+                    if len(title) < 12 or is_excluded_job(title):
+                        continue
+                    if STRICT_DOMAIN_REGEX.search(title):
+                        score, matched = compute_score(title + " Postdoc Copenhagen")
+                        jobs.append({
+                            "title": title,
+                            "org": detect_real_org(title, "Copenhagen / Medicon Valley"),
+                            "country": "Copenhaga (Dinamarca)",
+                            "category": infer_category(title.lower()),
+                            "cv": "CV Metabolomics & R/Shiny",
+                            "link": f"https://academicpositions.com{href}",
+                            "description": title,
+                            "score": max(60, score),
+                            "matched": matched or ["Bioinformatics"],
+                            "source": "Academic Positions CPH"
+                        })
+        except Exception as e:
+            print("Aviso Academic Positions CPH:", e)
     return jobs
 
 def fetch_sfbi_jobs():
@@ -230,8 +300,45 @@ def fetch_arbeitnow():
             print(f"Aviso Arbeitnow p.{page}:", e)
     return jobs
 
+def fetch_euraxess_rss(country_label, rss_url):
+    jobs = []
+    try:
+        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.6)"})
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            xml_data = resp.read()
+            root = ET.fromstring(xml_data)
+            for item in root.findall(".//item"):
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
+                blob = f"{title} {desc}"
+                if is_excluded_job(title, desc):
+                    continue
+                if STRICT_DOMAIN_REGEX.search(blob):
+                    score, matched = compute_score(blob)
+                    if score < 55:
+                        continue
+                    jobs.append({
+                        "title": title,
+                        "org": detect_real_org(blob, f"EURAXESS ({country_label})"),
+                        "country": country_label,
+                        "category": infer_category(blob.lower()),
+                        "cv": "CV Microbiology / AMR & Omics" if "microbiolog" in blob.lower() else "CV Metabolomics & R/Shiny",
+                        "link": link,
+                        "description": desc[:400],
+                        "score": score,
+                        "matched": matched,
+                        "source": "EURAXESS"
+                    })
+    except Exception as e:
+        print(f"Aviso EURAXESS ({country_label}):", e)
+    return jobs
+
 def main():
     collected = []
+    collected.extend(fetch_jobindex_cph())
+    collected.extend(fetch_ucph_vacancies())
+    collected.extend(fetch_academic_positions_cph())
     collected.extend(fetch_sfbi_jobs())
     collected.extend(fetch_euraxess_rss("França", "https://euraxess.ec.europa.eu/jobs/search/rss?keywords=bioinformatics+france"))
     collected.extend(fetch_euraxess_rss("França", "https://euraxess.ec.europa.eu/jobs/search/rss?keywords=metabolomics+france"))
