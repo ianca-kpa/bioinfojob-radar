@@ -321,9 +321,9 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h3 class="text-base font-bold text-slate-900">
-              <i class="fa-solid fa-bullseye text-petrol-700 mr-1.5"></i>Vagas Mapeadas & Feeds Dinâmicos (Ordenadas por Score %)
+              <i class="fa-solid fa-bullseye text-petrol-700 mr-1.5"></i>Vagas Reais Coletadas dos Feeds & APIs (Ordenadas por Score %)
             </h3>
-            <p class="text-xs text-slate-600">Cada card exibe o score real calculado pelo algoritmo e os termos detectados na vaga.</p>
+            <p class="text-xs text-slate-600">Exibe exclusivamente anúncios reais obtidos via <code class="font-mono text-[11px] bg-slate-100 px-1 rounded">vagas.json</code> (SFBI, EURAXESS) e APIs abertas, com score calculado para o seu perfil.</p>
           </div>
         </div>
         <div id="sample-jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -417,12 +417,12 @@
           <div class="flex flex-wrap gap-2.5 pt-1">
             <button type="button" onclick="runJobAnalysis()"
                     class="flex-1 bg-petrol-900 hover:bg-petrol-800 text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
-              <i class="fa-solid fa-calculator mr-1.5"></i>Calcular Aderência
-            </button>
-            <button type="button" onclick="clearAnalyzer()"
-                    class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
-              Limpar
-            </button>
+            <select id="radar-source-filter" onchange="applyRadarFilters()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700">
+              <option value="ALL">Todas as Fontes Reais</option>
+              <option value="SFBI">🇫🇷 SFBI (França)</option>
+              <option value="EURAXESS">🇪🇺 EURAXESS (FR & DK)</option>
+              <option value="API">🌐 APIs Europeias</option>
+            </select>
           </div>
         </div>
 
@@ -863,15 +863,16 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 WEIGHTS = {
-    3: ["r", "shiny", "metabolomics", "lc-ms", "compound discoverer", "omics", "biostatistics", "fdr"],
-    2: ["python", "microbiology", "antimicrobial", "antifungal", "fungal", "mycology", "git", "docker", "data integration", "bioinformatics"],
+    3: ["r", "shiny", "metabolomics", "lc-ms", "compound discoverer", "omics", "multi-omics", "biostatistics", "fdr"],
+    2: ["python", "microbiology", "antimicrobial", "antifungal", "fungal", "mycology", "git", "docker", "data integration", "bioinformatics", "computational biology"],
     1: ["phd", "postdoc", "postdoctoral", "linux", "workflow", "reproducible", "clinical", "digital health", "pca", "visualization"]
 }
 
-KEYWORDS_FILTER = [
-    "bioinformatic", "metabolomic", "omics", "computational biolog",
-    "biostatistic", "shiny", "microbiolog", "antimicrobial", "mycolog", "data scientist"
-]
+# Regex estrita com borda de palavra para evitar falsos positivos como "economics"
+STRICT_DOMAIN_REGEX = re.compile(
+    r"\b(bioinformatic\w*|metabolomic\w*|multi-?omics|omics|computational biolog\w*|biostatistic\w*|r\s*shiny|microbiolog\w*|antimicrobial\w*|mycolog\w*|genomic\w*|transcriptomic\w*|proteomic\w*)\b",
+    re.IGNORECASE
+)
 
 def compute_score(text):
     text_low = text.lower()
@@ -883,11 +884,11 @@ def compute_score(text):
             if re.search(pattern, text_low):
                 matched.append(term)
                 raw_points += weight
-    score = min(99, max(35, round((raw_points / 18) * 100)))
+    score = min(99, max(30, round((raw_points / 16) * 100)))
     return score, matched
 
 def infer_category(text_low):
-    if any(k in text_low for k in ["postdoc", "post-doc", "postdoctoral"]):
+    if any(k in text_low for k in ["postdoc", "post-doc", "postdoctoral", "post-doctorant"]):
         return "postdoc"
     if any(k in text_low for k in ["microbiolog", "antimicrobial", "antifungal", "fungal", "mycolog", "pathogen"]):
         return "micro"
@@ -898,8 +899,8 @@ def infer_category(text_low):
 def fetch_euraxess_rss(country_label, rss_url):
     jobs = []
     try:
-        req = urllib.request.Request(rss_url, headers={"User-Agent": "BioinfoJobRadar/2.0"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/3.0)"})
+        with urllib.request.urlopen(req, timeout=25) as resp:
             xml_data = resp.read()
             root = ET.fromstring(xml_data)
             for item in root.findall(".//item"):
@@ -907,7 +908,7 @@ def fetch_euraxess_rss(country_label, rss_url):
                 link = (item.findtext("link") or "").strip()
                 desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
                 blob = f"{title} {desc}"
-                if any(k in blob.lower() for k in KEYWORDS_FILTER):
+                if STRICT_DOMAIN_REGEX.search(blob):
                     score, matched = compute_score(blob)
                     jobs.append({
                         "title": title,
@@ -916,7 +917,7 @@ def fetch_euraxess_rss(country_label, rss_url):
                         "category": infer_category(blob.lower()),
                         "cv": "CV Microbiology / AMR & Omics" if "microbiolog" in blob.lower() else "CV Metabolomics & R/Shiny",
                         "link": link,
-                        "description": desc[:380],
+                        "description": desc[:400],
                         "score": score,
                         "matched": matched,
                         "source": "EURAXESS RSS"
@@ -927,49 +928,56 @@ def fetch_euraxess_rss(country_label, rss_url):
 
 def fetch_sfbi_rss():
     jobs = []
-    url = "https://www.sfbi.fr/emplois/feed"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "BioinfoJobRadar/2.0"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            xml_data = resp.read()
-            root = ET.fromstring(xml_data)
-            for item in root.findall(".//item"):
-                title = (item.findtext("title") or "").strip()
-                link = (item.findtext("link") or "").strip()
-                desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
-                blob = f"{title} {desc}"
-                score, matched = compute_score(blob)
-                jobs.append({
-                    "title": title,
-                    "org": "SFBI France",
-                    "country": "França",
-                    "category": infer_category(blob.lower()),
-                    "cv": "CV Français (Ingénieur/Postdoc)",
-                    "link": link,
-                    "description": desc[:380],
-                    "score": score,
-                    "matched": matched,
-                    "source": "SFBI RSS"
-                })
-    except Exception as e:
-        print("Aviso SFBI RSS:", e)
+    urls = ["https://www.sfbi.fr/emplois/feed", "https://www.sfbi.fr/feed"]
+    for url in urls:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/3.0)"})
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                xml_data = resp.read()
+                root = ET.fromstring(xml_data)
+                for item in root.findall(".//item"):
+                    title = (item.findtext("title") or "").strip()
+                    link = (item.findtext("link") or "").strip()
+                    desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
+                    blob = f"{title} {desc}"
+                    score, matched = compute_score(blob)
+                    jobs.append({
+                        "title": title,
+                        "org": "SFBI France",
+                        "country": "França",
+                        "category": infer_category(blob.lower()),
+                        "cv": "CV Français (Ingénieur/Postdoc)",
+                        "link": link,
+                        "description": desc[:400],
+                        "score": score,
+                        "matched": matched,
+                        "source": "SFBI RSS"
+                    })
+            if jobs:
+                break
+        except Exception as e:
+            print(f"Aviso SFBI RSS ({url}):", e)
     return jobs
 
 def fetch_arbeitnow():
     jobs = []
     url = "https://www.arbeitnow.com/api/job-board-api"
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "BioinfoJobRadar/2.0"})
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/3.0)"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             for item in data.get("data", []):
                 title = item.get("title", "")
                 desc = re.sub("<[^<]+?>", " ", item.get("description", ""))
                 loc = item.get("location", "")
-                blob = f"{title} {desc} {loc}"
-                if any(k in blob.lower() for k in KEYWORDS_FILTER):
+                blob = f"{title} {desc}"
+                if STRICT_DOMAIN_REGEX.search(blob):
                     score, matched = compute_score(blob)
-                    country = "Copenhaga (Dinamarca)" if any(c in loc.lower() for c in ["copenhagen", "denmark", "københavn"]) else ("França" if "france" in loc.lower() else f"Europa ({loc})")
+                    is_dk = any(c in loc.lower() for c in ["copenhagen", "denmark", "københavn", "lyngby", "søborg"])
+                    is_fr = any(c in loc.lower() for c in ["france", "paris", "nice", "lyon", "montpellier", "nantes"])
+                    if not (is_dk or is_fr or item.get("remote")):
+                        continue
+                    country = "Copenhaga (Dinamarca)" if is_dk else ("França" if is_fr else f"Europa Remoto ({loc})")
                     jobs.append({
                         "title": title,
                         "org": item.get("company_name", "European Employer"),
@@ -977,7 +985,7 @@ def fetch_arbeitnow():
                         "category": infer_category(blob.lower()),
                         "cv": "CV Metabolomics & R/Shiny",
                         "link": item.get("url", ""),
-                        "description": desc[:380],
+                        "description": desc[:400],
                         "score": score,
                         "matched": matched,
                         "source": "Arbeitnow API"
@@ -990,14 +998,16 @@ def main():
     collected = []
     collected.extend(fetch_sfbi_rss())
     collected.extend(fetch_euraxess_rss("França", "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_country%3A784&keywords=bioinformatics"))
+    collected.extend(fetch_euraxess_rss("França", "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_country%3A784&keywords=metabolomics"))
     collected.extend(fetch_euraxess_rss("Copenhaga (Dinamarca)", "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_country%3A776&keywords=bioinformatics"))
+    collected.extend(fetch_euraxess_rss("Copenhaga (Dinamarca)", "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_country%3A776&keywords=metabolomics"))
     collected.extend(fetch_arbeitnow())
 
     seen = set()
     unique_jobs = []
     for j in collected:
         key = j["link"] or j["title"].lower()
-        if key not in seen:
+        if key and key not in seen:
             seen.add(key)
             unique_jobs.append(j)
 
@@ -1005,11 +1015,11 @@ def main():
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "count": len(unique_jobs),
-        "jobs": unique_jobs[:45]
+        "jobs": unique_jobs[:60]
     }
     with open("vagas.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"Salvo vagas.json com {len(payload['jobs'])} vagas.")
+    print(f"Salvo vagas.json com {len(payload['jobs'])} vagas reais.")
 
 if __name__ == "__main__":
     main()</textarea>
@@ -1374,69 +1384,6 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
       { name: "Academic Positions (Copenhaga)", desc: "Vagas acadêmicas e pós-docs na região de Copenhaga", url: "https://academicpositions.com/find-jobs/in-denmark-copenhagen/bioinformatics/all/1", tag: "Acadêmico EN" }
     ];
 
-    const baseCuratedJobs = [
-      {
-        title: "Postdoctoral Researcher / IR in Biostatistics & Multi-Omics Integration",
-        org: "EURAXESS France (Pesquisa & Universidades)",
-        country: "França",
-        category: "omics",
-        portalLabel: "Buscar no EURAXESS FR",
-        link: "https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A784&keywords=biostatistics+multi-omics",
-        altLink: "https://www.google.com/search?q=Postdoctoral+Researcher+Biostatistics+Multi-Omics+France+jobs",
-        description: "Postdoctoral researcher in biostatistics, multi-omics data integration, R, Shiny, reproducible workflow, PCA, FDR correction, metabolomics and transcriptomics."
-      },
-      {
-        title: "Postdoctoral Researcher: Metabolism & LC-MS/MS Metabolomics",
-        org: "INSERM / CNRS France",
-        country: "França",
-        category: "postdoc",
-        portalLabel: "Buscar no EURAXESS FR",
-        link: "https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A784&keywords=metabolomics",
-        altLink: "https://www.google.com/search?q=Postdoctoral+Researcher+Metabolomics+INSERM+CNRS+France+jobs",
-        description: "Postdoc position studying metabolism using LC-MS/MS metabolomics, R statistical analysis, visualization, omics data integration and PhD in life sciences."
-      },
-      {
-        title: "Ingénieur de Recherche en Bioinformatique (Omics & R/Shiny)",
-        org: "SFBI Emplois (França)",
-        country: "França",
-        category: "rshiny",
-        portalLabel: "Abrir Portal SFBI",
-        link: "https://www.sfbi.fr/emplois",
-        altLink: "https://www.google.com/search?q=site%3Asfbi.fr%2Femplois+R+Shiny+bioinformatique",
-        description: "Bioinformatics engineer developing reproducible R and Shiny applications, Linux environment, Git, statistical testing, FDR, PCA and omics data visualization."
-      },
-      {
-        title: "Postdoctoral Fellowship in Multi-omics Integration & Data Science",
-        org: "University of Copenhagen (UCPH / CBMR)",
-        country: "Copenhaga (Dinamarca)",
-        category: "postdoc",
-        portalLabel: "Portal Oficial UCPH",
-        link: "https://employment.ku.dk/all-vacancies/",
-        altLink: "https://www.google.com/search?q=Postdoctoral+Fellowship+Multi-omics+University+of+Copenhagen+jobs",
-        description: "Postdoctoral fellow in Copenhagen focusing on multi-omics integration, metabolomics, R, Python, biostatistics, clinical data and reproducible research."
-      },
-      {
-        title: "Bioinformatician / Research Scientist — AMR & Microbial Omics",
-        org: "DTU (Technical University of Denmark)",
-        country: "Copenhaga (Dinamarca)",
-        category: "micro",
-        portalLabel: "Portal Oficial DTU",
-        link: "https://www.dtu.dk/english/about/job-and-career/vacant-positions",
-        altLink: "https://www.google.com/search?q=Bioinformatician+Antimicrobial+Resistance+DTU+Copenhagen+jobs",
-        description: "Bioinformatician with PhD in microbiology, antimicrobial resistance, fungal or bacterial pathogens, R, Python, Git and omics data analysis."
-      },
-      {
-        title: "Clinical & Omics Data Scientist (R / Shiny / Biomarkers)",
-        org: "Novo Nordisk (Søborg / Grande Copenhaga)",
-        country: "Copenhaga (Dinamarca)",
-        category: "rshiny",
-        portalLabel: "Carreiras Novo Nordisk",
-        link: "https://careers.novonordisk.com/jobs?search=Bioinformatics&location=Denmark",
-        altLink: "https://www.google.com/search?q=Clinical+Omics+Data+Scientist+Novo+Nordisk+Copenhagen+jobs",
-        description: "Data scientist working with omics biomarkers, LC-MS metabolomics, R, Shiny dashboards, biostatistics, quality control and clinical data."
-      }
-    ];
-
     const targetLabsDirectory = [
       {
         name: "IPMC — CNRS / Université Côte d'Azur",
@@ -1581,8 +1528,7 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
     }
 
     function getAllScoredJobs() {
-      const merged = [...dynamicJobs, ...baseCuratedJobs.map(j => ({ ...j, source: 'Alvo Estratégico' }))];
-      return merged.map(job => {
+      return dynamicJobs.map(job => {
         const analysis = calculateMatchScore(job.title, job.description);
         return {
           ...job,
@@ -1613,10 +1559,8 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
       if (countryF !== 'ALL') {
         list = list.filter(j => (j.country || '').toLowerCase().includes(countryF.toLowerCase()));
       }
-      if (sourceF === 'LIVE') {
-        list = list.filter(j => j.source !== 'Alvo Estratégico');
-      } else if (sourceF === 'CURATED') {
-        list = list.filter(j => j.source === 'Alvo Estratégico');
+      if (sourceF !== 'ALL') {
+        list = list.filter(j => (j.source || '').toUpperCase().includes(sourceF));
       }
       if (searchQ) {
         list = list.filter(j =>
@@ -1627,7 +1571,14 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
       window._renderedJobsCache = list;
 
       if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-500">Nenhuma vaga encontrada para esta combinação de filtros.</div>`;
+        grid.innerHTML = `
+          <div class="col-span-full bg-slate-50 border border-dashed border-slate-300 rounded-xl p-6 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-700">Nenhuma vaga real carregada neste filtro no momento.</p>
+            <p class="text-xs text-slate-500 max-w-xl mx-auto">
+              Para evitar vagas fictícias, esta lista exibe apenas anúncios reais vindos do <code class="font-mono">vagas.json</code> (SFBI / EURAXESS) ou APIs abertas.
+              Use os <strong>Portais Oficiais</strong> logo abaixo ou rode o workflow <strong>Atualizar BioinfoJob Radar Diariamente</strong> no GitHub Actions.
+            </p>
+          </div>`;
         return;
       }
 
@@ -1636,8 +1587,11 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
           ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
           : (job.score >= 60 ? 'bg-cyan-100 text-cyan-900 border-cyan-200' : 'bg-slate-100 text-slate-700 border-slate-200');
 
-        const isLive = job.source !== 'Alvo Estratégico';
-        const btnText = job.portalLabel || (isLive ? 'Abrir Edital Direto' : 'Abrir Portal');
+        const isFr = (job.country || '').includes('França');
+        const isDk = (job.country || '').includes('Copenhaga') || (job.country || '').includes('Dinamarca');
+        const flag = isFr ? '🇫🇷' : (isDk ? '🇩🇰' : '🇪🇺');
+        const countryBadge = isFr ? 'bg-blue-100 text-blue-800' : (isDk ? 'bg-rose-100 text-rose-800' : 'bg-indigo-100 text-indigo-800');
+
         const matchChips = (job.matched || []).slice(0, 5).map(t =>
           `<span class="text-[10px] font-mono bg-white border border-slate-200 text-slate-700 px-1.5 py-0.5 rounded">${t}</span>`
         ).join('');
@@ -1646,8 +1600,8 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
         <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 hover:bg-white hover:shadow-md transition flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${job.country.includes('França') ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800'}">
-                ${job.country.includes('França') ? '🇫🇷' : '🇩🇰'} ${job.country}
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${countryBadge}">
+                ${flag} ${job.country}
               </span>
               <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md border ${badgeColor}">
                 Score: ${job.score}%
@@ -1656,18 +1610,18 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
             <h4 class="font-bold text-sm text-slate-900 leading-snug">${job.title}</h4>
             <p class="text-xs text-slate-600 mt-1">${job.org}</p>
             <div class="flex flex-wrap gap-1 mt-2.5">
-              ${matchChips || '<span class="text-[10px] text-slate-400">Perfil geral</span>'}
+              ${matchChips || '<span class="text-[10px] text-slate-400">Área relacionada</span>'}
             </div>
             <p class="text-[11px] text-slate-500 mt-2">
-              Fonte: <span class="font-medium ${isLive ? 'text-emerald-700' : 'text-slate-700'}">${job.source}</span> • CV: <strong class="text-petrol-800">${job.cv}</strong>
+              Fonte: <span class="font-medium text-emerald-700">${job.source}</span> • CV: <strong class="text-petrol-800">${job.cv}</strong>
             </p>
           </div>
           <div class="flex items-center gap-2 pt-2 border-t border-slate-200/70">
             <a href="${job.link}" target="_blank" rel="noopener noreferrer"
                class="flex-1 text-center text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 py-2 px-2 rounded-lg transition truncate">
-              <i class="fa-solid fa-arrow-up-right-from-square text-petrol-700 mr-1"></i>${btnText}
+              <i class="fa-solid fa-arrow-up-right-from-square text-petrol-700 mr-1"></i>Ver Vaga Oficial
             </a>
-            <a href="${job.altLink || `https://www.google.com/search?q=${encodeURIComponent(job.title + ' ' + job.country + ' jobs')}`}" target="_blank" rel="noopener noreferrer"
+            <a href="https://www.google.com/search?q=${encodeURIComponent(job.title + ' ' + job.org)}" target="_blank" rel="noopener noreferrer"
                title="Pesquisar esta vaga no Google"
                class="px-2.5 text-center text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 py-2 rounded-lg transition">
               <i class="fa-brands fa-google"></i>
@@ -1745,17 +1699,20 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
         const resApi = await fetch('https://www.arbeitnow.com/api/job-board-api');
         if (resApi.ok) {
           const apiData = await resApi.json();
-          const keywords = ['bioinformatic', 'metabolomic', 'omics', 'computational biolog', 'biostatistic', 'r shiny', 'microbiolog'];
+          const strictRegex = /\b(bioinformatic\w*|metabolomic\w*|multi-?omics|omics|computational biolog\w*|biostatistic\w*|r\s*shiny|microbiolog\w*|antimicrobial\w*|mycolog\w*|genomic\w*|transcriptomic\w*|proteomic\w*)\b/i;
           const matchedApiJobs = (apiData.data || []).filter(item => {
-            const blob = `${item.title} ${item.description} ${item.location}`.toLowerCase();
-            return keywords.some(k => blob.includes(k));
-          }).slice(0, 9).map(item => {
+            const cleanDesc = (item.description || '').replace(/<[^>]*>?/gm, ' ');
+            const blob = `${item.title} ${cleanDesc}`;
+            const loc = (item.location || '').toLowerCase();
+            const isTargetRegion = /copenhagen|denmark|københavn|lyngby|søborg|france|paris|nice|lyon|montpellier|nantes/i.test(loc) || item.remote;
+            return isTargetRegion && strictRegex.test(blob);
+          }).slice(0, 12).map(item => {
             const cleanDesc = (item.description || '').replace(/<[^>]*>?/gm, ' ');
             const analysis = calculateMatchScore(item.title, cleanDesc);
             const loc = item.location || 'Europa';
-            const country = /copenhagen|denmark|københavn/i.test(loc)
+            const country = /copenhagen|denmark|københavn|lyngby|søborg/i.test(loc)
               ? 'Copenhaga (Dinamarca)'
-              : (/france|paris|nice|lyon/i.test(loc) ? 'França' : `Europa (${loc})`);
+              : (/france|paris|nice|lyon|montpellier|nantes/i.test(loc) ? 'França' : `Europa Remoto (${loc})`);
             return {
               title: item.title,
               org: item.company_name || 'Empregador Europeu',
@@ -1766,29 +1723,27 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
               description: cleanDesc.slice(0, 350),
               score: analysis.score,
               matched: analysis.matchedTerms.map(m => m.term),
-              source: 'Feed Europeu ao Vivo'
+              source: 'Arbeitnow API'
             };
           });
 
           if (matchedApiJobs.length > 0 && !loadedFromJson) {
             fresh.push(...matchedApiJobs);
-            statusText.textContent = `Feed ao vivo conectado (${new Date().toLocaleDateString('pt-BR')}) — ${matchedApiJobs.length} vagas europeias + alvos estratégicos.`;
+            statusText.textContent = `Feed ao vivo conectado (${new Date().toLocaleDateString('pt-BR')}) — ${matchedApiJobs.length} vagas reais filtradas.`;
           }
         }
       } catch (_) {
         if (!loadedFromJson) {
-          statusText.textContent = `Modo Offline / Local ativo — Exibindo alvos estratégicos e motor de score calibrado.`;
+          statusText.textContent = `Aguardando vagas.json — Use os Portais Oficiais abaixo ou rode o GitHub Actions.`;
           statusDot.classList.remove('bg-emerald-500');
           statusDot.classList.add('bg-cyan-500');
         }
       }
 
-      if (fresh.length > 0) {
-        dynamicJobs = fresh;
-      }
+      dynamicJobs = fresh;
       renderSampleJobs(currentRadarCategory);
       if (manualTrigger) {
-        showToast('Feeds e scores atualizados!');
+        showToast('Feeds reais atualizados!');
       }
     }
 
