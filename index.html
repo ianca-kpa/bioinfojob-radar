@@ -899,7 +899,7 @@ def infer_category(text_low):
 def fetch_euraxess_rss(country_label, rss_url):
     jobs = []
     try:
-        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/3.0)"})
+        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.0)"})
         with urllib.request.urlopen(req, timeout=25) as resp:
             xml_data = resp.read()
             root = ET.fromstring(xml_data)
@@ -920,19 +920,24 @@ def fetch_euraxess_rss(country_label, rss_url):
                         "description": desc[:400],
                         "score": score,
                         "matched": matched,
-                        "source": "EURAXESS RSS"
+                        "source": "EURAXESS"
                     })
     except Exception as e:
         print(f"Aviso EURAXESS ({country_label}):", e)
     return jobs
 
-def fetch_sfbi_rss():
+def fetch_sfbi_jobs():
     jobs = []
-    urls = ["https://www.sfbi.fr/emplois/offres-en-cours/feed", "https://www.sfbi.fr/emplois/feed", "https://www.sfbi.fr/feed"]
-    for url in urls:
+    # 1. Tenta feeds RSS da SFBI
+    rss_urls = [
+        "https://www.sfbi.fr/emplois/offres-en-cours/feed",
+        "https://www.sfbi.fr/emplois/feed",
+        "https://www.sfbi.fr/feed"
+    ]
+    for url in rss_urls:
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/3.0)"})
-            with urllib.request.urlopen(req, timeout=25) as resp:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.0)"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
                 xml_data = resp.read()
                 root = ET.fromstring(xml_data)
                 for item in root.findall(".//item"):
@@ -940,67 +945,96 @@ def fetch_sfbi_rss():
                     link = (item.findtext("link") or "").strip()
                     desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
                     blob = f"{title} {desc}"
-                    score, matched = compute_score(blob)
-                    jobs.append({
-                        "title": title,
-                        "org": "SFBI France",
-                        "country": "França",
-                        "category": infer_category(blob.lower()),
-                        "cv": "CV Français (Ingénieur/Postdoc)",
-                        "link": link,
-                        "description": desc[:400],
-                        "score": score,
-                        "matched": matched,
-                        "source": "SFBI RSS"
-                    })
+                    if title and link:
+                        score, matched = compute_score(blob)
+                        jobs.append({
+                            "title": title,
+                            "org": "SFBI France",
+                            "country": "França",
+                            "category": infer_category(blob.lower()),
+                            "cv": "CV Français (Ingénieur/Postdoc)",
+                            "link": link,
+                            "description": desc[:400],
+                            "score": score,
+                            "matched": matched,
+                            "source": "SFBI France"
+                        })
             if jobs:
-                break
+                return jobs
         except Exception as e:
             print(f"Aviso SFBI RSS ({url}):", e)
+
+    # 2. Fallback: extrai links diretos da página de ofertas da SFBI
+    try:
+        req = urllib.request.Request("https://www.sfbi.fr/emplois/offres-en-cours", headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.0)"})
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+            matches = re.findall(r'<a[^>]+href=["\'](https?://www\.sfbi\.fr/emplois/[^"\']+|/emplois/[^"\']+)["\'][^>]*>(.*?)</a>', html, re.IGNORECASE | re.DOTALL)
+            for href, raw_title in matches:
+                title = re.sub("<[^<]+?>", "", raw_title).strip()
+                if len(title) < 12 or "offres-en-cours" in href or "archive" in href:
+                    continue
+                full_link = href if href.startswith("http") else f"https://www.sfbi.fr{href}"
+                score, matched = compute_score(title)
+                jobs.append({
+                    "title": title,
+                    "org": "SFBI France",
+                    "country": "França",
+                    "category": infer_category(title.lower()),
+                    "cv": "CV Français (Ingénieur/Postdoc)",
+                    "link": full_link,
+                    "description": title,
+                    "score": score,
+                    "matched": matched,
+                    "source": "SFBI France"
+                })
+    except Exception as e:
+        print("Aviso SFBI HTML:", e)
     return jobs
 
 def fetch_arbeitnow():
     jobs = []
-    url = "https://www.arbeitnow.com/api/job-board-api"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/3.0)"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            for item in data.get("data", []):
-                title = item.get("title", "")
-                desc = re.sub("<[^<]+?>", " ", item.get("description", ""))
-                loc = item.get("location", "")
-                blob = f"{title} {desc}"
-                if STRICT_DOMAIN_REGEX.search(blob):
-                    score, matched = compute_score(blob)
-                    is_dk = any(c in loc.lower() for c in ["copenhagen", "denmark", "københavn", "lyngby", "søborg"])
-                    is_fr = any(c in loc.lower() for c in ["france", "paris", "nice", "lyon", "montpellier", "nantes"])
-                    if not (is_dk or is_fr or item.get("remote")):
-                        continue
-                    country = "Copenhaga (Dinamarca)" if is_dk else ("França" if is_fr else f"Europa Remoto ({loc})")
-                    jobs.append({
-                        "title": title,
-                        "org": item.get("company_name", "European Employer"),
-                        "country": country,
-                        "category": infer_category(blob.lower()),
-                        "cv": "CV Metabolomics & R/Shiny",
-                        "link": item.get("url", ""),
-                        "description": desc[:400],
-                        "score": score,
-                        "matched": matched,
-                        "source": "Arbeitnow API"
-                    })
-    except Exception as e:
-        print("Aviso Arbeitnow:", e)
+    for page in [1, 2, 3]:
+        url = f"https://www.arbeitnow.com/api/job-board-api?page={page}"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.0)"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                for item in data.get("data", []):
+                    title = item.get("title", "")
+                    desc = re.sub("<[^<]+?>", " ", item.get("description", ""))
+                    loc = item.get("location", "")
+                    blob = f"{title} {desc}"
+                    if STRICT_DOMAIN_REGEX.search(blob):
+                        score, matched = compute_score(blob)
+                        is_dk = any(c in loc.lower() for c in ["copenhagen", "denmark", "københavn", "lyngby", "søborg"])
+                        is_fr = any(c in loc.lower() for c in ["france", "paris", "nice", "lyon", "montpellier", "nantes"])
+                        if not (is_dk or is_fr or item.get("remote")):
+                            continue
+                        country = "Copenhaga (Dinamarca)" if is_dk else ("França" if is_fr else f"Europa Remoto ({loc})")
+                        jobs.append({
+                            "title": title,
+                            "org": item.get("company_name", "European Employer"),
+                            "country": country,
+                            "category": infer_category(blob.lower()),
+                            "cv": "CV Metabolomics & R/Shiny",
+                            "link": item.get("url", ""),
+                            "description": desc[:400],
+                            "score": score,
+                            "matched": matched,
+                            "source": "Arbeitnow API"
+                        })
+        except Exception as e:
+            print(f"Aviso Arbeitnow p.{page}:", e)
     return jobs
 
 def main():
     collected = []
-    collected.extend(fetch_sfbi_rss())
-    collected.extend(fetch_euraxess_rss("França", "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_country%3A784&keywords=bioinformatics"))
-    collected.extend(fetch_euraxess_rss("França", "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_country%3A784&keywords=metabolomics"))
-    collected.extend(fetch_euraxess_rss("Copenhaga (Dinamarca)", "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_country%3A776&keywords=bioinformatics"))
-    collected.extend(fetch_euraxess_rss("Copenhaga (Dinamarca)", "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_country%3A776&keywords=metabolomics"))
+    collected.extend(fetch_sfbi_jobs())
+    collected.extend(fetch_euraxess_rss("França", "https://euraxess.ec.europa.eu/jobs/search/rss?keywords=bioinformatics+france"))
+    collected.extend(fetch_euraxess_rss("França", "https://euraxess.ec.europa.eu/jobs/search/rss?keywords=metabolomics+france"))
+    collected.extend(fetch_euraxess_rss("Copenhaga (Dinamarca)", "https://euraxess.ec.europa.eu/jobs/search/rss?keywords=bioinformatics+denmark"))
+    collected.extend(fetch_euraxess_rss("Copenhaga (Dinamarca)", "https://euraxess.ec.europa.eu/jobs/search/rss?keywords=copenhagen+omics"))
     collected.extend(fetch_arbeitnow())
 
     seen = set()
@@ -1241,6 +1275,200 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
         showToast('Área Privada desbloqueada com sucesso!');
       } else {
         showToast('PIN incorreto. Tente novamente.', true);
+      }
+    }
+
+    // =========================================================================
+    // 5. ATUALIZAÇÃO DINÂMICA VIA VAGAS.JSON & MÚLTIPLOS FEEDS AO VIVO
+    // =========================================================================
+    async function fetchRssViaFallbackProxies(rssUrl) {
+      const encoded = encodeURIComponent(rssUrl);
+      // Tentativa 1: rss2json (retorna JSON limpo sem bloqueio CORS)
+      try {
+        const res1 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encoded}`);
+        if (res1.ok) {
+          const data1 = await res1.json();
+          if (data1.status === 'ok' && Array.isArray(data1.items) && data1.items.length > 0) {
+            return data1.items.map(it => ({
+              title: (it.title || '').trim(),
+              link: (it.link || '').trim(),
+              description: (it.description || it.content || '').replace(/<[^>]*>?/gm, ' ').trim()
+            }));
+          }
+        }
+      } catch (_) {}
+
+      // Tentativa 2: allorigins XML
+      try {
+        const res2 = await fetch(`https://api.allorigins.win/get?url=${encoded}`);
+        if (res2.ok) {
+          const wrapper = await res2.json();
+          if (wrapper && wrapper.contents) {
+            const parser = new DOMParser();
+            const xml = parser.parseFromString(wrapper.contents, 'text/xml');
+            return Array.from(xml.querySelectorAll('item')).map(item => ({
+              title: (item.querySelector('title')?.textContent || '').trim(),
+              link: (item.querySelector('link')?.textContent || '').trim(),
+              description: (item.querySelector('description')?.textContent || '').replace(/<[^>]*>?/gm, ' ').trim()
+            }));
+          }
+        }
+      } catch (_) {}
+
+      return [];
+    }
+
+    async function fetchDynamicFeeds(manualTrigger = false) {
+      const statusText = document.getElementById('feed-status-text');
+      const statusDot = document.getElementById('feed-status-dot');
+      if (manualTrigger) {
+        statusText.textContent = 'Buscando ao vivo em vagas.json, EURAXESS (FR & DK), SFBI e APIs europeias...';
+      }
+
+      let loadedFromJson = false;
+      const fresh = [];
+      const strictRegex = /\b(bioinformatic\w*|metabolomic\w*|multi-?omics|omics|computational biolog\w*|biostatistic\w*|r\s*shiny|microbiolog\w*|antimicrobial\w*|mycolog\w*|genomic\w*|transcriptomic\w*|proteomic\w*)\b/i;
+
+      // 1. Tenta carregar o vagas.json gerado pelo GitHub Actions
+      try {
+        const resJson = await fetch(`./vagas.json?t=${Date.now()}`);
+        if (resJson.ok) {
+          const dataJson = await resJson.json();
+          if (Array.isArray(dataJson.jobs) && dataJson.jobs.length > 0) {
+            fresh.push(...dataJson.jobs);
+            loadedFromJson = true;
+            statusText.textContent = `Atualizado via GitHub Actions (${dataJson.updated_at}) — ${dataJson.jobs.length} vagas ranqueadas!`;
+          }
+        }
+      } catch (_) {}
+
+      // 2. Busca ao vivo em paralelo: SFBI (França) + EURAXESS (França & Dinamarca)
+      const rssSources = [
+        { url: 'https://www.sfbi.fr/emplois/offres-en-cours/feed', country: 'França', org: 'SFBI France', source: 'SFBI RSS ao Vivo', filterDomain: false },
+        { url: 'https://euraxess.ec.europa.eu/jobs/search/rss?keywords=bioinformatics+france', country: 'França', org: 'EURAXESS France', source: 'EURAXESS FR ao Vivo', filterDomain: true },
+        { url: 'https://euraxess.ec.europa.eu/jobs/search/rss?keywords=bioinformatics+denmark', country: 'Copenhaga (Dinamarca)', org: 'EURAXESS Denmark', source: 'EURAXESS DK ao Vivo', filterDomain: true },
+        { url: 'https://euraxess.ec.europa.eu/jobs/search/rss?keywords=metabolomics', country: 'Europa / FR & DK', org: 'EURAXESS Metabolomics', source: 'EURAXESS ao Vivo', filterDomain: true }
+      ];
+
+      const rssResults = await Promise.all(
+        rssSources.map(async (src) => {
+          const items = await fetchRssViaFallbackProxies(src.url);
+          return items.filter(it => {
+            if (!it.title || !it.link) return false;
+            if (!src.filterDomain) return true;
+            return strictRegex.test(`${it.title} ${it.description}`);
+          }).slice(0, 12).map(it => {
+            const analysis = calculateMatchScore(it.title, it.description);
+            const blobLow = `${it.title} ${it.description}`.toLowerCase();
+            let detectedCountry = src.country;
+            if (src.country.includes('Europa')) {
+              if (/denmark|copenhagen|københavn|lyngby/i.test(blobLow)) detectedCountry = 'Copenhaga (Dinamarca)';
+              else if (/france|paris|nice|lyon|nantes|montpellier/i.test(blobLow)) detectedCountry = 'França';
+            }
+            return {
+              title: it.title,
+              org: src.org,
+              country: detectedCountry,
+              category: /postdoc|post-doc/i.test(it.title) ? 'postdoc' : (/microbiolog|antimicrobial|fungal/i.test(blobLow) ? 'micro' : (/shiny|engineer|ingénieur/i.test(blobLow) ? 'rshiny' : 'omics')),
+              cv: analysis.recommendedCV,
+              link: it.link,
+              description: it.description.slice(0, 350),
+              score: analysis.score,
+              matched: analysis.matchedTerms.map(m => m.term),
+              source: src.source
+            };
+          });
+        })
+      );
+      rssResults.forEach(list => fresh.push(...list));
+
+      // 3. Busca ao vivo nas páginas 1 e 2 da API europeia Arbeitnow
+      try {
+        const pages = await Promise.all([
+          fetch('https://www.arbeitnow.com/api/job-board-api?page=1').then(r => r.ok ? r.json() : { data: [] }),
+          fetch('https://www.arbeitnow.com/api/job-board-api?page=2').then(r => r.ok ? r.json() : { data: [] })
+        ]);
+        const allApiItems = [...(pages[0].data || []), ...(pages[1].data || [])];
+        const matchedApiJobs = allApiItems.filter(item => {
+          const cleanDesc = (item.description || '').replace(/<[^>]*>?/gm, ' ');
+          const blob = `${item.title} ${cleanDesc}`;
+          const loc = (item.location || '').toLowerCase();
+          const isTargetRegion = /copenhagen|denmark|københavn|lyngby|søborg|france|paris|nice|lyon|montpellier|nantes/i.test(loc) || item.remote;
+          return isTargetRegion && strictRegex.test(blob);
+        }).slice(0, 12).map(item => {
+          const cleanDesc = (item.description || '').replace(/<[^>]*>?/gm, ' ');
+          const analysis = calculateMatchScore(item.title, cleanDesc);
+          const loc = item.location || 'Europa';
+          const country = /copenhagen|denmark|københavn|lyngby|søborg/i.test(loc)
+            ? 'Copenhaga (Dinamarca)'
+            : (/france|paris|nice|lyon|montpellier|nantes/i.test(loc) ? 'França' : `Europa Remoto (${loc})`);
+          return {
+            title: item.title,
+            org: item.company_name || 'Empregador Europeu',
+            country,
+            category: /postdoc/i.test(item.title) ? 'postdoc' : 'omics',
+            cv: analysis.recommendedCV,
+            link: item.url,
+            description: cleanDesc.slice(0, 350),
+            score: analysis.score,
+            matched: analysis.matchedTerms.map(m => m.term),
+            source: 'Feed Europeu ao Vivo'
+          };
+        });
+        fresh.push(...matchedApiJobs);
+      } catch (_) {}
+
+      // 4. Busca complementar na API aberta Jobicy (Ciência / Dados / Europa)
+      try {
+        const resJobicy = await fetch('https://jobicy.com/api/v2/remote-jobs?count=30&tag=data');
+        if (resJobicy.ok) {
+          const jData = await resJobicy.json();
+          const matchedJobicy = (jData.jobs || []).filter(item => {
+            const cleanDesc = (item.jobDescription || '').replace(/<[^>]*>?/gm, ' ');
+            return strictRegex.test(`${item.jobTitle} ${cleanDesc}`);
+          }).map(item => {
+            const cleanDesc = (item.jobDescription || '').replace(/<[^>]*>?/gm, ' ');
+            const analysis = calculateMatchScore(item.jobTitle, cleanDesc);
+            return {
+              title: item.jobTitle,
+              org: item.companyName || 'European Remote',
+              country: `Europa (${item.jobGeo || 'Remoto'})`,
+              category: /postdoc/i.test(item.jobTitle) ? 'postdoc' : 'omics',
+              cv: analysis.recommendedCV,
+              link: item.url,
+              description: cleanDesc.slice(0, 350),
+              score: analysis.score,
+              matched: analysis.matchedTerms.map(m => m.term),
+              source: 'Jobicy ao Vivo'
+            };
+          });
+          fresh.push(...matchedJobicy);
+        }
+      } catch (_) {}
+
+      // Deduplica e atualiza o painel
+      if (fresh.length > 0) {
+        const seen = new Set();
+        dynamicJobs = fresh.filter(j => {
+          const key = j.link || j.title.toLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+        if (!loadedFromJson) {
+          statusText.textContent = `Busca ao vivo concluída (${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}) — ${dynamicJobs.length} vagas reais encontradas!`;
+        }
+        statusDot.classList.remove('bg-cyan-500');
+        statusDot.classList.add('bg-emerald-500');
+      } else if (!loadedFromJson) {
+        statusText.textContent = `Nenhuma vaga retornada pelos proxies neste instante — use os Portais Oficiais abaixo ou rode o GitHub Actions.`;
+        statusDot.classList.remove('bg-emerald-500');
+        statusDot.classList.add('bg-cyan-500');
+      }
+
+      renderSampleJobs(currentRadarCategory);
+      if (manualTrigger) {
+        showToast(`Busca concluída: ${getAllScoredJobs().length} vagas reais listadas!`);
       }
     }
 
