@@ -4,12 +4,16 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-# Pesos calibrados para o perfil da Ianca K. P. de Albuquerque
 WEIGHTS = {
     3: ["r", "shiny", "metabolomics", "lc-ms", "compound discoverer", "omics", "biostatistics", "fdr"],
     2: ["python", "microbiology", "antimicrobial", "antifungal", "fungal", "mycology", "git", "docker", "data integration", "bioinformatics"],
     1: ["phd", "postdoc", "postdoctoral", "linux", "workflow", "reproducible", "clinical", "digital health", "pca", "visualization"]
 }
+
+KEYWORDS_FILTER = [
+    "bioinformatic", "metabolomic", "omics", "computational biolog",
+    "biostatistic", "shiny", "microbiolog", "antimicrobial", "mycolog", "data scientist"
+]
 
 def compute_score(text):
     text_low = text.lower()
@@ -21,33 +25,101 @@ def compute_score(text):
             if re.search(pattern, text_low):
                 matched.append(term)
                 raw_points += weight
-    # Normaliza contra um alvo forte de 18 pontos
     score = min(99, max(35, round((raw_points / 18) * 100)))
     return score, matched
+
+def infer_category(text_low):
+    if any(k in text_low for k in ["postdoc", "post-doc", "postdoctoral"]):
+        return "postdoc"
+    if any(k in text_low for k in ["microbiolog", "antimicrobial", "antifungal", "fungal", "mycolog", "pathogen"]):
+        return "micro"
+    if any(k in text_low for k in ["shiny", "pipeline", "software", "engineer", "ingénieur"]):
+        return "rshiny"
+    return "omics"
+
+def fetch_euraxess_rss(country_label, rss_url):
+    jobs = []
+    try:
+        req = urllib.request.Request(rss_url, headers={"User-Agent": "BioinfoJobRadar/2.0"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            xml_data = resp.read()
+            root = ET.fromstring(xml_data)
+            for item in root.findall(".//item"):
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
+                blob = f"{title} {desc}"
+                if any(k in blob.lower() for k in KEYWORDS_FILTER):
+                    score, matched = compute_score(blob)
+                    jobs.append({
+                        "title": title,
+                        "org": f"EURAXESS ({country_label})",
+                        "country": country_label,
+                        "category": infer_category(blob.lower()),
+                        "cv": "CV Microbiology / AMR & Omics" if "microbiolog" in blob.lower() else "CV Metabolomics & R/Shiny",
+                        "link": link,
+                        "description": desc[:380],
+                        "score": score,
+                        "matched": matched,
+                        "source": "EURAXESS RSS"
+                    })
+    except Exception as e:
+        print(f"Aviso EURAXESS ({country_label}):", e)
+    return jobs
+
+def fetch_sfbi_rss():
+    jobs = []
+    url = "https://www.sfbi.fr/emplois/feed"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "BioinfoJobRadar/2.0"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            xml_data = resp.read()
+            root = ET.fromstring(xml_data)
+            for item in root.findall(".//item"):
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
+                blob = f"{title} {desc}"
+                score, matched = compute_score(blob)
+                jobs.append({
+                    "title": title,
+                    "org": "SFBI France",
+                    "country": "França",
+                    "category": infer_category(blob.lower()),
+                    "cv": "CV Français (Ingénieur/Postdoc)",
+                    "link": link,
+                    "description": desc[:380],
+                    "score": score,
+                    "matched": matched,
+                    "source": "SFBI RSS"
+                })
+    except Exception as e:
+        print("Aviso SFBI RSS:", e)
+    return jobs
 
 def fetch_arbeitnow():
     jobs = []
     url = "https://www.arbeitnow.com/api/job-board-api"
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "BioinfoJobRadar/1.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "BioinfoJobRadar/2.0"})
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             for item in data.get("data", []):
                 title = item.get("title", "")
-                desc = item.get("description", "")
+                desc = re.sub("<[^<]+?>", " ", item.get("description", ""))
                 loc = item.get("location", "")
                 blob = f"{title} {desc} {loc}"
-                if any(k in blob.lower() for k in ["bioinformatic", "metabolomic", "omics", "computational biolog", "biostatistic", "r shiny"]):
+                if any(k in blob.lower() for k in KEYWORDS_FILTER):
                     score, matched = compute_score(blob)
                     country = "Copenhaga (Dinamarca)" if any(c in loc.lower() for c in ["copenhagen", "denmark", "københavn"]) else ("França" if "france" in loc.lower() else f"Europa ({loc})")
                     jobs.append({
                         "title": title,
                         "org": item.get("company_name", "European Employer"),
                         "country": country,
-                        "category": "postdoc" if "postdoc" in title.lower() else "omics",
+                        "category": infer_category(blob.lower()),
                         "cv": "CV Metabolomics & R/Shiny",
                         "link": item.get("url", ""),
-                        "description": re.sub("<[^<]+?>", "", desc)[:400],
+                        "description": desc[:380],
                         "score": score,
                         "matched": matched,
                         "source": "Arbeitnow API"
@@ -57,12 +129,25 @@ def fetch_arbeitnow():
     return jobs
 
 def main():
-    collected = fetch_arbeitnow()
-    collected.sort(key=lambda x: x["score"], reverse=True)
+    collected = []
+    collected.extend(fetch_sfbi_rss())
+    collected.extend(fetch_euraxess_rss("França", "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_country%3A784&keywords=bioinformatics"))
+    collected.extend(fetch_euraxess_rss("Copenhaga (Dinamarca)", "https://euraxess.ec.europa.eu/jobs/search/rss?f%5B0%5D=job_country%3A776&keywords=bioinformatics"))
+    collected.extend(fetch_arbeitnow())
+
+    seen = set()
+    unique_jobs = []
+    for j in collected:
+        key = j["link"] or j["title"].lower()
+        if key not in seen:
+            seen.add(key)
+            unique_jobs.append(j)
+
+    unique_jobs.sort(key=lambda x: x["score"], reverse=True)
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "count": len(collected),
-        "jobs": collected[:30]
+        "count": len(unique_jobs),
+        "jobs": unique_jobs[:45]
     }
     with open("vagas.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
