@@ -899,7 +899,6 @@ EXCLUDE_TITLE_REGEX = re.compile(
     r"\b(stage\s*m1|stagiaire|internship|intern\b|alternance|apprentissage|sales|account\s*manager|recruiter|customer\s*care|marketing|human\s*resources|front-?end|devops)\b",
     re.IGNORECASE
 )
-    return score, matched
 
 def infer_category(text_low):
     if any(k in text_low for k in ["postdoc", "post-doc", "postdoctoral", "post-doctorant"]):
