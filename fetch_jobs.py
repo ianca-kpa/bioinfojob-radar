@@ -18,15 +18,18 @@ STRICT_DOMAIN_REGEX = re.compile(
 
 # Exclui estágios (M1/M2/graduação), teses de doutorado (você já tem PhD!) e cargos administrativos/TI genérica
 EXCLUDE_TITLE_REGEX = re.compile(
-    r"\b(stage|stagiaire|stagaire|internship|intern\b|alternance|apprentissage|th[èe]se|phd\s*position|doctorant|sales|account\s*manager|recruiter|customer\s*care|marketing|human\s*resources|front-?end|devops)\b",
+    r"\b(stage|stages|stagiaire|stagiaires|stagaire|internship|internships|intern|trainee|alternance|apprentissage|th[èe]se|phd\s*position|doctorant|doctorante|[ée]tudiant\w*|sales|account\s*manager|recruiter|customer\s*care|marketing|human\s*resources|front-?end|devops)\b",
     re.IGNORECASE
 )
 
-# Exclui estágios júnior (M1/graduação), alternance e cargos puramente administrativos/TI genérica
-EXCLUDE_TITLE_REGEX = re.compile(
-    r"\b(stage\s*m1|stagiaire|internship|intern\b|alternance|apprentissage|sales|account\s*manager|recruiter|customer\s*care|marketing|human\s*resources|front-?end|devops)\b",
-    re.IGNORECASE
-)
+def is_excluded_job(title, desc=""):
+    if EXCLUDE_TITLE_REGEX.search(title or ""):
+        return True
+    # Verifica também os primeiros 220 caracteres da descrição para pegar vagas onde "stage/internship" aparece no subtítulo
+    intro = (desc or "")[:220]
+    if re.search(r"\b(offre\s+de\s+stage|stage\s+m[12]|stage\s+de\s+fin|recherche\s+un\s+stagiaire|internship\s+position|th[èe]se\s+de\s+doctorat)\b", intro, re.IGNORECASE):
+        return True
+    return False
 
 def compute_score(text):
     text_low = text.lower()
@@ -64,7 +67,7 @@ def fetch_euraxess_rss(country_label, rss_url):
                 link = (item.findtext("link") or "").strip()
                 desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
                 blob = f"{title} {desc}"
-                if EXCLUDE_TITLE_REGEX.search(title):
+                if is_excluded_job(title, desc):
                     continue
                 if STRICT_DOMAIN_REGEX.search(blob):
                     score, matched = compute_score(blob)
@@ -104,7 +107,7 @@ def fetch_sfbi_jobs():
                     link = (item.findtext("link") or "").strip()
                     desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
                     blob = f"{title} {desc}"
-                    if EXCLUDE_TITLE_REGEX.search(title):
+                    if is_excluded_job(title, desc):
                         continue
                     if title and link:
                         score, matched = compute_score(blob)
@@ -136,7 +139,7 @@ def fetch_sfbi_jobs():
                 title = re.sub("<[^<]+?>", "", raw_title).strip()
                 if len(title) < 12 or "offres-en-cours" in href or "archive" in href:
                     continue
-                if EXCLUDE_TITLE_REGEX.search(title):
+                if is_excluded_job(title):
                     continue
                 full_link = href if href.startswith("http") else f"https://www.sfbi.fr{href}"
                 page_text = title
@@ -147,6 +150,8 @@ def fetch_sfbi_jobs():
                         page_text = title + " " + re.sub("<[^<]+?>", " ", detail_html)
                 except Exception:
                     pass
+                if is_excluded_job(title, page_text):
+                    continue
                 score, matched = compute_score(page_text)
                 if score < 55:
                     continue
@@ -179,7 +184,7 @@ def fetch_arbeitnow():
                     desc = re.sub("<[^<]+?>", " ", item.get("description", ""))
                     loc = item.get("location", "")
                     blob = f"{title} {desc}"
-                    if EXCLUDE_TITLE_REGEX.search(title):
+                    if is_excluded_job(title, desc):
                         continue
                     if STRICT_DOMAIN_REGEX.search(blob):
                         score, matched = compute_score(blob)
