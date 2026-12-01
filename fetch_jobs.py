@@ -190,40 +190,6 @@ def extract_application_deadline(title, desc=""):
             return f"{int(m_us.group(2)):02d}/{MONTHS_MAP[m_us.group(1).lower()]:02d}/{m_us.group(3)}"
     return ""
 
-        blob,
-        re.IGNORECASE
-    )
-    for snippet in deadline_ctx:
-        # Formato ISO: 2026-11-15
-        m_iso = re.search(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b", snippet)
-        if m_iso:
-            try:
-                d = datetime(int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3)), tzinfo=timezone.utc)
-                if d + timedelta(days=1) < now:
-                    return True
-            except ValueError:
-                pass
-        # Formato DD/MM/YYYY ou DD.MM.YYYY
-        m_eu = re.search(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](20\d{2})\b", snippet)
-        if m_eu:
-            try:
-                d = datetime(int(m_eu.group(3)), int(m_eu.group(2)), int(m_eu.group(1)), tzinfo=timezone.utc)
-                if d + timedelta(days=1) < now:
-                    return True
-            except ValueError:
-                pass
-        # Formato textual: 15 November 2026 ou November 15, 2026
-        m_txt = re.search(r"\b(\d{1,2})\s+([a-zA-Zéûô]+)\s+(20\d{2})\b", snippet)
-        if m_txt and m_txt.group(2).lower() in MONTHS_MAP:
-            try:
-                d = datetime(int(m_txt.group(3)), MONTHS_MAP[m_txt.group(2).lower()], int(m_txt.group(1)), tzinfo=timezone.utc)
-                if d + timedelta(days=1) < now:
-                    return True
-            except ValueError:
-                pass
-
-    return False
-
 def is_excluded_job(title, desc="", pub_date_str=""):
     if EXCLUDE_TITLE_REGEX.search(title or ""):
         return True
@@ -485,6 +451,8 @@ def fetch_sfbi_jobs():
                         score, matched = compute_score(blob)
                         if score < 55:
                             continue
+        except Exception as e:
+            print(f"Aviso SFBI RSS ({url}):", e)
     # 2. Fallback: extrai links diretos da página de ofertas da SFBI e cruza com o portal original
     try:
         req = urllib.request.Request("https://www.sfbi.fr/emplois/offres-en-cours", headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/5.0)"})
