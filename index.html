@@ -292,7 +292,12 @@
             <select id="radar-source-filter" onchange="applyRadarFilters()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700">
               <option value="ALL">Todas as Fontes</option>
               <option value="LIVE">⚡ Só Feeds Reais (Hoje)</option>
-              <option value="CURATED">🎯 Alvos Estratégicos</option>
+              <option value="MANUAL">📌 Adicionadas Manualmente</option>
+            </select>
+            <select id="radar-score-filter" onchange="applyRadarFilters()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-petrol-300 bg-petrol-50 text-petrol-950">
+              <option value="60" selected>🎯 Score ≥ 60% (Compatíveis)</option>
+              <option value="75">🔥 Score ≥ 75% (Alta Aderência)</option>
+              <option value="0">Mostrar Todas (0%+)</option>
             </select>
           </div>
         </div>
@@ -884,7 +889,16 @@ def compute_score(text):
             if re.search(pattern, text_low):
                 matched.append(term)
                 raw_points += weight
-    score = min(99, max(30, round((raw_points / 16) * 100)))
+    if raw_points == 0:
+        return 0, []
+    score = min(99, round((raw_points / 15) * 100))
+    return score, matched
+
+# Exclui estágios júnior (M1/graduação), alternance e cargos puramente administrativos/TI genérica
+EXCLUDE_TITLE_REGEX = re.compile(
+    r"\b(stage\s*m1|stagiaire|internship|intern\b|alternance|apprentissage|sales|account\s*manager|recruiter|customer\s*care|marketing|human\s*resources|front-?end|devops)\b",
+    re.IGNORECASE
+)
     return score, matched
 
 def infer_category(text_low):
@@ -908,8 +922,12 @@ def fetch_euraxess_rss(country_label, rss_url):
                 link = (item.findtext("link") or "").strip()
                 desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
                 blob = f"{title} {desc}"
+                if EXCLUDE_TITLE_REGEX.search(title):
+                    continue
                 if STRICT_DOMAIN_REGEX.search(blob):
                     score, matched = compute_score(blob)
+                    if score < 55:
+                        continue
                     jobs.append({
                         "title": title,
                         "org": f"EURAXESS ({country_label})",
@@ -945,8 +963,12 @@ def fetch_sfbi_jobs():
                     link = (item.findtext("link") or "").strip()
                     desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
                     blob = f"{title} {desc}"
+                    if EXCLUDE_TITLE_REGEX.search(title):
+                        continue
                     if title and link:
                         score, matched = compute_score(blob)
+                        if score < 55:
+                            continue
                         jobs.append({
                             "title": title,
                             "org": "SFBI France",
@@ -1005,13 +1027,15 @@ def fetch_arbeitnow():
                     desc = re.sub("<[^<]+?>", " ", item.get("description", ""))
                     loc = item.get("location", "")
                     blob = f"{title} {desc}"
+                    if EXCLUDE_TITLE_REGEX.search(title):
+                        continue
                     if STRICT_DOMAIN_REGEX.search(blob):
                         score, matched = compute_score(blob)
                         is_dk = any(c in loc.lower() for c in ["copenhagen", "denmark", "københavn", "lyngby", "søborg"])
                         is_fr = any(c in loc.lower() for c in ["france", "paris", "nice", "lyon", "montpellier", "nantes"])
-                        if not (is_dk or is_fr or item.get("remote")):
+                        if not (is_dk or is_fr) or score < 55:
                             continue
-                        country = "Copenhaga (Dinamarca)" if is_dk else ("França" if is_fr else f"Europa Remoto ({loc})")
+                        country = "Copenhaga (Dinamarca)" if is_dk else "França"
                         jobs.append({
                             "title": title,
                             "org": item.get("company_name", "European Employer"),
@@ -1343,8 +1367,9 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
       } catch (_) {}
 
       // 2. Busca ao vivo em paralelo: SFBI (França) + EURAXESS (França & Dinamarca)
+      const excludeTitleRegex = /\b(stage\s*m1|stagiaire|internship|intern\b|alternance|apprentissage|sales|account\s*manager|recruiter|customer\s*care|marketing|human\s*resources|front-?end|devops)\b/i;
       const rssSources = [
-        { url: 'https://www.sfbi.fr/emplois/offres-en-cours/feed', country: 'França', org: 'SFBI France', source: 'SFBI RSS ao Vivo', filterDomain: false },
+        { url: 'https://www.sfbi.fr/emplois/offres-en-cours/feed', country: 'França', org: 'SFBI France', source: 'SFBI RSS ao Vivo', filterDomain: true },
         { url: 'https://euraxess.ec.europa.eu/jobs/search/rss?keywords=bioinformatics+france', country: 'França', org: 'EURAXESS France', source: 'EURAXESS FR ao Vivo', filterDomain: true },
         { url: 'https://euraxess.ec.europa.eu/jobs/search/rss?keywords=bioinformatics+denmark', country: 'Copenhaga (Dinamarca)', org: 'EURAXESS Denmark', source: 'EURAXESS DK ao Vivo', filterDomain: true },
         { url: 'https://euraxess.ec.europa.eu/jobs/search/rss?keywords=metabolomics', country: 'Europa / FR & DK', org: 'EURAXESS Metabolomics', source: 'EURAXESS ao Vivo', filterDomain: true }
@@ -1355,8 +1380,11 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
           const items = await fetchRssViaFallbackProxies(src.url);
           return items.filter(it => {
             if (!it.title || !it.link) return false;
-            if (!src.filterDomain) return true;
-            return strictRegex.test(`${it.title} ${it.description}`);
+            if (excludeTitleRegex.test(it.title)) return false;
+            const blob = `${it.title} ${it.description}`;
+            if (!strictRegex.test(blob)) return false;
+            const check = calculateMatchScore(it.title, it.description);
+            return check.score >= 55;
           }).slice(0, 12).map(it => {
             const analysis = calculateMatchScore(it.title, it.description);
             const blobLow = `${it.title} ${it.description}`.toLowerCase();
@@ -1382,7 +1410,7 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
       );
       rssResults.forEach(list => fresh.push(...list));
 
-      // 3. Busca ao vivo nas páginas 1 e 2 da API europeia Arbeitnow
+      // 3. Busca ao vivo nas páginas 1 e 2 da API europeia Arbeitnow (apenas França & Dinamarca compatíveis)
       try {
         const pages = await Promise.all([
           fetch('https://www.arbeitnow.com/api/job-board-api?page=1').then(r => r.ok ? r.json() : { data: [] }),
@@ -1390,18 +1418,20 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
         ]);
         const allApiItems = [...(pages[0].data || []), ...(pages[1].data || [])];
         const matchedApiJobs = allApiItems.filter(item => {
+          if (excludeTitleRegex.test(item.title || '')) return false;
           const cleanDesc = (item.description || '').replace(/<[^>]*>?/gm, ' ');
           const blob = `${item.title} ${cleanDesc}`;
           const loc = (item.location || '').toLowerCase();
-          const isTargetRegion = /copenhagen|denmark|københavn|lyngby|søborg|france|paris|nice|lyon|montpellier|nantes/i.test(loc) || item.remote;
-          return isTargetRegion && strictRegex.test(blob);
+          const isTargetRegion = /copenhagen|denmark|københavn|lyngby|søborg|france|paris|nice|lyon|montpellier|nantes/i.test(loc);
+          if (!isTargetRegion || !strictRegex.test(blob)) return false;
+          return calculateMatchScore(item.title, cleanDesc).score >= 55;
         }).slice(0, 12).map(item => {
           const cleanDesc = (item.description || '').replace(/<[^>]*>?/gm, ' ');
           const analysis = calculateMatchScore(item.title, cleanDesc);
           const loc = item.location || 'Europa';
           const country = /copenhagen|denmark|københavn|lyngby|søborg/i.test(loc)
             ? 'Copenhaga (Dinamarca)'
-            : (/france|paris|nice|lyon|montpellier|nantes/i.test(loc) ? 'França' : `Europa Remoto (${loc})`);
+            : 'França';
           return {
             title: item.title,
             org: item.company_name || 'Empregador Europeu',
@@ -1572,8 +1602,8 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
         });
       });
 
-      const rawPct = Math.round((totalPoints / 18) * 100);
-      const score = Math.min(99, Math.max(fullText.trim().length > 10 ? 32 : 0, rawPct));
+      const rawPct = Math.round((totalPoints / 16) * 100);
+      const score = totalPoints === 0 ? 0 : Math.min(99, rawPct);
 
       const techPct = Math.min(100, Math.round((techPoints / techMax) * 100));
       const bioPct = Math.min(100, Math.round((bioPoints / bioMax) * 100));
@@ -1800,9 +1830,13 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
       const searchQ = (document.getElementById('radar-search-input')?.value || '').trim().toLowerCase();
       const countryF = document.getElementById('radar-country-filter')?.value || 'ALL';
       const sourceF = document.getElementById('radar-source-filter')?.value || 'ALL';
+      const minScoreF = parseInt(document.getElementById('radar-score-filter')?.value || '60', 10);
       const unlocked = isWorkspaceUnlocked();
 
       let list = getAllScoredJobs();
+      if (minScoreF > 0) {
+        list = list.filter(j => (j.score || 0) >= minScoreF);
+      }
       if (category !== 'all') {
         list = list.filter(j => j.category === category);
       }
@@ -1810,9 +1844,9 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
         list = list.filter(j => (j.country || '').toLowerCase().includes(countryF.toLowerCase()));
       }
       if (sourceF === 'LIVE') {
-        list = list.filter(j => j.source !== 'Alvo Estratégico');
-      } else if (sourceF === 'CURATED') {
-        list = list.filter(j => j.source === 'Alvo Estratégico');
+        list = list.filter(j => !j.manualId);
+      } else if (sourceF === 'MANUAL') {
+        list = list.filter(j => Boolean(j.manualId));
       }
       if (searchQ) {
         list = list.filter(j =>

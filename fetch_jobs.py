@@ -26,7 +26,16 @@ def compute_score(text):
             if re.search(pattern, text_low):
                 matched.append(term)
                 raw_points += weight
-    score = min(99, max(30, round((raw_points / 16) * 100)))
+    if raw_points == 0:
+        return 0, []
+    score = min(99, round((raw_points / 15) * 100))
+    return score, matched
+
+# Exclui estágios júnior (M1/graduação), alternance e cargos puramente administrativos/TI genérica
+EXCLUDE_TITLE_REGEX = re.compile(
+    r"\b(stage\s*m1|stagiaire|internship|intern\b|alternance|apprentissage|sales|account\s*manager|recruiter|customer\s*care|marketing|human\s*resources|front-?end|devops)\b",
+    re.IGNORECASE
+)
     return score, matched
 
 def infer_category(text_low):
@@ -50,8 +59,12 @@ def fetch_euraxess_rss(country_label, rss_url):
                 link = (item.findtext("link") or "").strip()
                 desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
                 blob = f"{title} {desc}"
+                if EXCLUDE_TITLE_REGEX.search(title):
+                    continue
                 if STRICT_DOMAIN_REGEX.search(blob):
                     score, matched = compute_score(blob)
+                    if score < 55:
+                        continue
                     jobs.append({
                         "title": title,
                         "org": f"EURAXESS ({country_label})",
@@ -87,8 +100,12 @@ def fetch_sfbi_jobs():
                     link = (item.findtext("link") or "").strip()
                     desc = re.sub("<[^<]+?>", " ", item.findtext("description") or "").strip()
                     blob = f"{title} {desc}"
+                    if EXCLUDE_TITLE_REGEX.search(title):
+                        continue
                     if title and link:
                         score, matched = compute_score(blob)
+                        if score < 55:
+                            continue
                         jobs.append({
                             "title": title,
                             "org": "SFBI France",
@@ -147,13 +164,15 @@ def fetch_arbeitnow():
                     desc = re.sub("<[^<]+?>", " ", item.get("description", ""))
                     loc = item.get("location", "")
                     blob = f"{title} {desc}"
+                    if EXCLUDE_TITLE_REGEX.search(title):
+                        continue
                     if STRICT_DOMAIN_REGEX.search(blob):
                         score, matched = compute_score(blob)
                         is_dk = any(c in loc.lower() for c in ["copenhagen", "denmark", "københavn", "lyngby", "søborg"])
                         is_fr = any(c in loc.lower() for c in ["france", "paris", "nice", "lyon", "montpellier", "nantes"])
-                        if not (is_dk or is_fr or item.get("remote")):
+                        if not (is_dk or is_fr) or score < 55:
                             continue
-                        country = "Copenhaga (Dinamarca)" if is_dk else ("França" if is_fr else f"Europa Remoto ({loc})")
+                        country = "Copenhaga (Dinamarca)" if is_dk else "França"
                         jobs.append({
                             "title": title,
                             "org": item.get("company_name", "European Employer"),
