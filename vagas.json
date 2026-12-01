@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 13:34 UTC",
+  "updated_at": "2026-12-01 13:48 UTC",
   "count": 109,
   "jobs": [
     {
@@ -10,11 +10,138 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202610210718-cdd-research-engineer-postdoctoral-researcher-mf-24-months-biostatistics-and-multi-omics-data",
       "description": "Research Engineer / Postdoctoral Researcher (M/F) – 24 months – Biostatistics and Multi-Omics Data",
-      "score": 62,
+      "score": 67,
       "matched": [
         "omics",
         "multi-omics",
         "biostatistics",
+        "postdoctoral"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "Phd-position in RNA Bioinformatics and AI for Sepsis biomarkers discovery",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "omics",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202610241056-cdd-phd-position-in-rna-bioinformatics-and-ai-for-sepsis-biomarkers-discovery",
+      "description": "Phd-position in RNA Bioinformatics and AI for Sepsis biomarkers discovery",
+      "score": 20,
+      "matched": [
+        "bioinformatics",
+        "phd"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "Master 2 Student in Computational Biology related to Research in Oncology",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "omics",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202611250407-cdd-master-2-student-in-computational-biology-related-to-research-in-oncology",
+      "description": "Master 2 Student in Computational Biology related to Research in Oncology",
+      "score": 13,
+      "matched": [
+        "computational biology"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "Research Engineer - Bioinformatics",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "rshiny",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202611090247-cdd-research-engineer-bioinformatics",
+      "description": "Research Engineer - Bioinformatics",
+      "score": 13,
+      "matched": [
+        "bioinformatics"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "Bioinformatics Intern",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "omics",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202610280332-stage-bioinformatics-intern",
+      "description": "Bioinformatics Intern",
+      "score": 13,
+      "matched": [
+        "bioinformatics"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "Post-doctoral researcher in bioinformatics - H/F",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "postdoc",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202610161151-cdd-post-doctoral-researcher-in-bioinformatics-hf",
+      "description": "Post-doctoral researcher in bioinformatics - H/F",
+      "score": 13,
+      "matched": [
+        "bioinformatics"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "PhD Position in Evolutionary Genomics of Transposable Elements",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "omics",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202611300908-cdd-phd-position-in-evolutionary-genomics-of-transposable-elements",
+      "description": "PhD Position in Evolutionary Genomics of Transposable Elements",
+      "score": 7,
+      "matched": [
+        "phd"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "Postdoc in statistical genetics – Decoding the genetics of young-onset diabetes",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "postdoc",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202611261006-cdd-postdoc-in-statistical-genetics-decoding-the-genetics-of-young-onset-diabetes",
+      "description": "Postdoc in statistical genetics – Decoding the genetics of young-onset diabetes",
+      "score": 7,
+      "matched": [
+        "postdoc"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "PhD Position - Breast Cancer Detection Using Artificial Intelligence and Multimodal Data",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "omics",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202606091109-cdd-phd-position-breast-cancer-detection-using-artificial-intelligence-and-multimodal-data",
+      "description": "PhD Position - Breast Cancer Detection Using Artificial Intelligence and Multimodal Data",
+      "score": 7,
+      "matched": [
+        "phd"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "Postdoctoral Position in Machine Learning for Peptide Membrane Permeability Prediction",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "postdoc",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202606010730-cdd-postdoctoral-position-in-machine-learning-for-peptide-membrane-permeability-prediction",
+      "description": "Postdoctoral Position in Machine Learning for Peptide Membrane Permeability Prediction",
+      "score": 7,
+      "matched": [
         "postdoctoral"
       ],
       "source": "SFBI France"
@@ -27,7 +154,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/ajouter",
       "description": "Ajouter une offre d'emploi",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -39,7 +166,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611300822-cdi-ingenieure-en-bioinformatique-ngs",
       "description": "Ingénieur(e) en bioinformatique NGS",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -51,7 +178,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611300554-stage-stage-master-2-comprendre-les-reservoirs-dantibioresistance",
       "description": "Stage Master 2 : Comprendre les réservoirs d’antibiorésistance",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -63,7 +190,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611300532-stage-stage-master-2-au-sein-dune-plateforme-technologique",
       "description": "stage Master 2 au sein d’une plateforme technologique",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -75,22 +202,8 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611300424-stage-stage-m2-mixotrophie-et-respiration-des-microalgues-une-approche-par-modelisation-metabolique",
       "description": "Stage M2 - Mixotrophie et respiration des microalgues : une approche par modélisation métabolique",
-      "score": 30,
+      "score": 0,
       "matched": [],
-      "source": "SFBI France"
-    },
-    {
-      "title": "PhD Position in Evolutionary Genomics of Transposable Elements",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611300908-cdd-phd-position-in-evolutionary-genomics-of-transposable-elements",
-      "description": "PhD Position in Evolutionary Genomics of Transposable Elements",
-      "score": 30,
-      "matched": [
-        "phd"
-      ],
       "source": "SFBI France"
     },
     {
@@ -101,7 +214,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611300904-cdd-postdoctor-in-ai-for-transposable-elements-tes-genome-evolution-and-biodiversity",
       "description": "Postdoctor in AI for transposable elements (TEs), genome evolution and biodiversity",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -113,7 +226,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611271245-stage-decoding-intrinsically-disordered-proteins-with-artificial-intelligence",
       "description": "Decoding intrinsically disordered proteins with artificial intelligence",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -125,36 +238,8 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611271124-cdd-post-doctorate-researcher-in-machine-learning-for-genomics-applied-to-dna-replication",
       "description": "Post doctorate researcher in Machine Learning for genomics applied to DNA replication",
-      "score": 30,
+      "score": 0,
       "matched": [],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Master 2 Student in Computational Biology related to Research in Oncology",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611250407-cdd-master-2-student-in-computational-biology-related-to-research-in-oncology",
-      "description": "Master 2 Student in Computational Biology related to Research in Oncology",
-      "score": 30,
-      "matched": [
-        "computational biology"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Postdoc in statistical genetics – Decoding the genetics of young-onset diabetes",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "postdoc",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611261006-cdd-postdoc-in-statistical-genetics-decoding-the-genetics-of-young-onset-diabetes",
-      "description": "Postdoc in statistical genetics – Decoding the genetics of young-onset diabetes",
-      "score": 30,
-      "matched": [
-        "postdoc"
-      ],
       "source": "SFBI France"
     },
     {
@@ -165,7 +250,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611260951-stage-genomique-evolutive-et-genetique-des-traits-cardiovasculaires",
       "description": "Génomique évolutive et génétique des traits cardiovasculaires",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -177,7 +262,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611250350-stage-stage-sur-la-diversite-genomique-au-sein-du-complexe-clonal-cc2-de-listeria-monocytogenes",
       "description": "Stage sur la &quot;Diversité génomique au sein du Complexe Clonal CC2 de Listeria  monocytogenes&quot;",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -189,7 +274,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611231247-stage-automatisation-de-lannotation-des-virus-geants",
       "description": "Automatisation de l’annotation des virus géants.",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -201,7 +286,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611231023-stage-offre-de-stage-en-informatiquebio-statistiques",
       "description": "OFFRE DE STAGE EN INFORMATIQUE/BIO-STATISTIQUES",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -213,7 +298,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611231014-stage-prediction-des-genes-bacteriens-modulateurs-de-linfection-phagique-via-une-approche-mixte-mlgwas",
       "description": "Prédiction des gènes bactériens modulateurs de l’infection phagique via une approche mixte (ML+GWAS)",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -225,7 +310,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611230732-stage-facteurs-de-transcription-et-reponses-aux-stress-chez-lhuitre",
       "description": "Facteurs de transcription et réponses aux stress chez l’huître",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -237,7 +322,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611201031-stage-m2-internship-benchmarking-data-structures-for-prediction-in-uk-biobank",
       "description": "M2 internship - Benchmarking data structures for prediction in UK Biobank",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -249,7 +334,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611200249-stage-comparative-evaluation-of-the-docking-and-dynamics-of-vhh-antigen-complexes",
       "description": "Comparative evaluation of the docking and dynamics of VHH-antigen complexes",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -261,7 +346,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611200243-stage-comparative-humanization-and-structural-modeling-of-camelid-vhh-domains-for-therapeutic-applications",
       "description": "Comparative humanization and structural modeling of camelid VHH domains for therapeutic applications",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -273,7 +358,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611200516-stage-stage-m2-ou-ingenieur-en-bioinformatique",
       "description": "Stage M2 ou ingénieur en bioinformatique",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -285,7 +370,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611180729-stage-computational-detection-of-cancer-specific-antigens",
       "description": "Computational detection of cancer-specific antigens",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -297,7 +382,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611190144-stage-stage-m2-analyse-de-signaux-nanopore-pour-la-detection-de-bases-modifiees-artificielles",
       "description": "Stage M2 - analyse de signaux Nanopore pour la détection de bases modifiées artificielles",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -309,7 +394,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611190102-stage-stage-m2-transformations-microbiennes-du-mercure-dans-un-ecosysteme-hydrothermal-profond",
       "description": "Stage M2 : Transformations microbiennes du mercure dans un écosystème hydrothermal profond",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -321,7 +406,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611161103-stage-simulation-de-donnees-de-crowdsourcing-en-agriculture-pour-levaluation-de-modeles",
       "description": "Simulation de données de crowdsourcing en agriculture pour l’évaluation de modèles",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -333,7 +418,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611160912-stage-methodes-statistiques-vs-apprentissage-profond-pour-de-linference-dascendance-locale",
       "description": "Méthodes statistiques vs apprentissage profond pour de l&#x27;inférence d&#x27;ascendance locale",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -345,7 +430,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611161115-stage-stagaire-bio-informaticienne",
       "description": "Stagaire bio-informaticien(ne)",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -357,7 +442,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611130954-stage-stage-m1-impact-du-type-de-reproduction-sur-les-dynamiques-delements-transposables-chez-arabidopsis",
       "description": "Stage M1 Impact du type de reproduction sur les dynamiques d’éléments transposables chez Arabidopsis",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -369,7 +454,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611120428-cdd-post-doctoral-position-in-surgical-data-science-for-womens-health",
       "description": "Post-Doctoral Position in Surgical Data Science for Women’s Health",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -381,7 +466,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611100244-stage-stage-m2-ou-ingenieur-en-bioinformatiquebiostatistique",
       "description": "Stage M2 ou ingénieur en bioinformatique/biostatistique",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -393,7 +478,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611100112-cdd-deux-postes-dingenieure-detudes-en-bioinformatique-et-genomique",
       "description": "Deux postes d’ingénieur·e d’études en bioinformatique et génomique",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -405,7 +490,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611100156-stage-temporal-rhizosphere-profiling-in-two-contrasting-wheat-genotypes",
       "description": "Temporal rhizosphere profiling in two contrasting wheat genotypes.",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -417,7 +502,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611121047-stage-stage-identification-de-marqueurs-genetiques-de-la-phenologie-chez-le-pommier",
       "description": "Stage Identification de marqueurs génétiques de la phénologie chez le pommier",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -429,7 +514,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611120916-stage-bioinformatique-structurale-modelisation-des-interactions-fibrinogenecollagene-de-types-i-et-iii",
       "description": "Bioinformatique structurale - Modélisation des interactions fibrinogène–collagène de types I et III",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -441,7 +526,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611120916-stage-analyse-de-lexpression-lvrf-et-de-sa-valeur-pronostique-dans-le-medulloblastome-a-partir-de-rna-seq",
       "description": "Analyse de l’expression LVRF et de sa valeur pronostique dans le médulloblastome à partir de RNA-Seq",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -453,7 +538,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611100438-stage-data-science-internship-clustering-analysis-of-continuous-glucose-monitoring-profiles-in-the-conte",
       "description": "Data science internship – Clustering analysis of continuous glucose monitoring profiles in the conte",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -465,7 +550,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611090311-stage-detection-danomalies-dans-les-donnees-de-solubilite-impact-de-lespace-de-descripteur",
       "description": "DETECTION D’ANOMALIES DANS LES DONNEES DE SOLUBILITE :  IMPACT DE L’ESPACE DE DESCRIPTEUR",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -477,22 +562,8 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611090418-stage-stage-de-m2-derniere-annee-decole-dingenieur-imagerie-medicaleia",
       "description": "Stage de M2 / dernière année d’école d’ingénieur – Imagerie médicale/IA",
-      "score": 30,
+      "score": 0,
       "matched": [],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Research Engineer - Bioinformatics",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611090247-cdd-research-engineer-bioinformatics",
-      "description": "Research Engineer - Bioinformatics",
-      "score": 30,
-      "matched": [
-        "bioinformatics"
-      ],
       "source": "SFBI France"
     },
     {
@@ -503,7 +574,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611051042-cdd-a-post-doctoral-position-in-molecular-modelling-and-design-of-enzymes-tbi-toulouse-france",
       "description": "A Post-doctoral position in  Molecular Modelling and Design of enzymes @TBI, Toulouse, France",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -515,7 +586,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611080956-cdd-modelisation-de-lheterogeneite-spatiale-du-microenvironnement-tumoral-et-de-son-metabolisme",
       "description": "Modélisation de l’hétérogénéité spatiale du microenvironnement tumoral et de son métabolisme",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -527,7 +598,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611060448-stage-stage-m2-statistiques-machine-learning",
       "description": "Stage M2 statistiques, machine learning",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -539,7 +610,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611060840-stage-stage-m2-developpement-de-pipeline-interface-web-pour-lorthologie-des-lncrna",
       "description": "Stage M2 - Développement de pipeline &amp; interface web pour l&#x27;orthologie des lncRNA",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -551,7 +622,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611060837-stage-stage-m2-developpement-dun-nouvel-outil-de-variant-calling-adapte-aux-genomes-parasitaires",
       "description": "Stage M2 : Développement d&#x27;un nouvel outil de variant calling adapté aux génomes parasitaires",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -563,7 +634,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611060836-autre-reserviste-data-analyst-bioinformatique-ngs-et-donnees-multi-omiques",
       "description": "réserviste Data Analyst – bioinformatique, NGS et données multi-omiques",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -575,7 +646,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611050456-cdd-ingenieure-en-bioinformatique_metagenomique-virale",
       "description": "Ingénieur(e) en bioinformatique_métagénomique virale",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -587,7 +658,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611050938-stage-stage-m2r-agentia-base-de-donnees-et-machine-learning",
       "description": "stage M2R - AgentIA, Base de données et machine learning",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -599,7 +670,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611031015-stage-stage-m2-machine-learning-to-uncover-hidden-mitochondrial-microproteins-in-dark-genomes",
       "description": "Stage M2 – Machine learning to uncover hidden mitochondrial microproteins in dark genomes",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -611,7 +682,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611040846-stage-stage-6-mois-bac5-bioinformatique",
       "description": "Stage 6 mois BAC+5 - bioinformatique",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -623,7 +694,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611040225-stage-inventaire-de-regions-de-rearrangements-dans-le-genome-pour-la-recherche-de-variants",
       "description": "Inventaire de régions de réarrangements dans le génome pour la recherche de variants",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -635,7 +706,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611040352-stage-stage-de-master-assemblage-et-annotation-de-genomes-doleastres",
       "description": "Stage de MASTER : Assemblage et annotation de génomes d’oléastres",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -647,7 +718,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611020339-stage-master-internship-in-microbial-statistical-ecology",
       "description": "Master internship in microbial statistical ecology",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -659,7 +730,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611021039-stage-stage-m2-diversite-genomique-structurale-de-toxoplasma-gondii-long-reads-nanopore",
       "description": "Stage M2 : diversité génomique structurale de Toxoplasma gondii (long reads Nanopore)",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     },
@@ -671,69 +742,7 @@
       "cv": "CV Français (Ingénieur/Postdoc)",
       "link": "https://www.sfbi.fr/emplois/offre/202611020327-stage-stage-m2-en-ecologie-statistique-microbienne",
       "description": "Stage M2 en écologie statistique microbienne",
-      "score": 30,
-      "matched": [],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Internship Machine Learning for Cell Dynamics",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610300113-stage-internship-machine-learning-for-cell-dynamics",
-      "description": "Internship Machine Learning for Cell Dynamics",
-      "score": 30,
-      "matched": [],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage de recherche",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610301223-stage-stage-de-recherche",
-      "description": "Stage de recherche",
-      "score": 30,
-      "matched": [],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stage M2 en biologie cellulaire / analyse de données transcriptomique",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610290329-cdd-stage-m2-en-biologie-cellulaire-analyse-de-donnees-transcriptomique",
-      "description": "Stage M2 en biologie cellulaire / analyse de données transcriptomique",
-      "score": 30,
-      "matched": [],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Bioinformatics Intern",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610280332-stage-bioinformatics-intern",
-      "description": "Bioinformatics Intern",
-      "score": 30,
-      "matched": [
-        "bioinformatics"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Stratégies de simulations de schémas de sélection appliquées à l’amélioration du tournesol",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610270709-stage-strategies-de-simulations-de-schemas-de-selection-appliquees-a-lamelioration-du-tournesol",
-      "description": "Stratégies de simulations de schémas de sélection appliquées à l’amélioration du tournesol",
-      "score": 30,
+      "score": 0,
       "matched": [],
       "source": "SFBI France"
     }
