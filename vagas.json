@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 08:40 UTC",
+  "updated_at": "2026-12-04 15:39 UTC",
   "count": 14,
   "jobs": [
     {
@@ -27,6 +27,28 @@
       "source": "SFBI France"
     },
     {
+      "title": "Bioinformatician position in cancer research (F/M)",
+      "org": "Institut Curie",
+      "country": "França",
+      "category": "omics",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202610160828-cdd-bioinformatician-position-in-cancer-research-fm",
+      "description": "Bioinformatician position in cancer research (F/M) \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Bioinformatician position in cancer research (F/M) | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mt",
+      "deadline": "",
+      "score": 99,
+      "matched": [
+        "r",
+        "omics",
+        "multi-omics",
+        "python",
+        "bioinformatics",
+        "bioinformatique",
+        "phd",
+        "clinical"
+      ],
+      "source": "SFBI France"
+    },
+    {
       "title": "Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc",
       "org": "INSERM",
       "country": "França",
@@ -46,28 +68,6 @@
         "computational biology",
         "linux",
         "workflow",
-        "clinical"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Bioinformatician position in cancer research (F/M)",
-      "org": "Institut Curie",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610160828-cdd-bioinformatician-position-in-cancer-research-fm",
-      "description": "Bioinformatician position in cancer research (F/M) \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Bioinformatician position in cancer research (F/M) | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mt",
-      "deadline": "",
-      "score": 99,
-      "matched": [
-        "r",
-        "omics",
-        "multi-omics",
-        "python",
-        "bioinformatics",
-        "bioinformatique",
-        "phd",
         "clinical"
       ],
       "source": "SFBI France"
