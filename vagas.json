@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-04 15:39 UTC",
-  "count": 14,
+  "updated_at": "2026-12-05 16:05 UTC",
+  "count": 13,
   "jobs": [
     {
-      "title": "Research Engineer - Bioinformatics",
-      "org": "CNRS",
+      "title": "Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc",
+      "org": "INSERM",
       "country": "França",
-      "category": "rshiny",
+      "category": "postdoc",
       "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202611090247-cdd-research-engineer-bioinformatics",
-      "description": "Research Engineer - Bioinformatics \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Research Engineer - Bioinformatics | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});\n            (functio",
-      "deadline": "04/12/2026",
+      "link": "https://www.sfbi.fr/emplois/offre/202610160312-cdi-de-mission-gustave-roussy-europes-leading-cancer-center-is-seeking-bioinformaticiandata-scientistpost-doc",
+      "description": "Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm =",
+      "deadline": "",
       "score": 99,
       "matched": [
         "r",
         "omics",
+        "multi-omics",
         "python",
         "bioinformatics",
         "bioinformatique",
         "computational biology",
-        "phd",
+        "linux",
         "workflow",
-        "reproducible",
-        "pca"
+        "clinical"
       ],
       "source": "SFBI France"
     },
@@ -44,30 +44,6 @@
         "bioinformatics",
         "bioinformatique",
         "phd",
-        "clinical"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc",
-      "org": "INSERM",
-      "country": "França",
-      "category": "postdoc",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610160312-cdi-de-mission-gustave-roussy-europes-leading-cancer-center-is-seeking-bioinformaticiandata-scientistpost-doc",
-      "description": "Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm =",
-      "deadline": "",
-      "score": 99,
-      "matched": [
-        "r",
-        "omics",
-        "multi-omics",
-        "python",
-        "bioinformatics",
-        "bioinformatique",
-        "computational biology",
-        "linux",
-        "workflow",
         "clinical"
       ],
       "source": "SFBI France"
