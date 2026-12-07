@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06 16:08 UTC",
-  "count": 13,
+  "updated_at": "2026-12-07 20:29 UTC",
+  "count": 14,
   "jobs": [
     {
       "title": "Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc",
@@ -236,6 +236,26 @@
         "phd"
       ],
       "source": "SFBI France"
+    },
+    {
+      "title": "Ingénieur-e bioinformaticien-ne en génomique et pangénomique végétales",
+      "org": "INRAE",
+      "country": "França",
+      "category": "rshiny",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://jobs.inrae.fr/ot-31144",
+      "description": "Ingénieur-e bioinformaticien-ne en génomique et pangénomique végétales \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Ingénieur-e bioinformaticien-ne en génomique et pangénomique végétales | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTim",
+      "deadline": "15/01/2027",
+      "score": 73,
+      "matched": [
+        "r",
+        "python",
+        "git",
+        "bioinformatique",
+        "linux",
+        "workflow"
+      ],
+      "source": "INRAE Oficial (via SFBI)"
     },
     {
       "title": "Modélisation de l’hétérogénéité spatiale du microenvironnement tumoral et de son métabolisme",
