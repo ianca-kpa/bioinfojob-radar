@@ -1,7 +1,29 @@
 {
-  "updated_at": "2026-12-07 20:29 UTC",
-  "count": 14,
+  "updated_at": "2026-12-08 19:18 UTC",
+  "count": 15,
   "jobs": [
+    {
+      "title": "PhD Opportunity: Integrating Foundation Models and Biological Knowledge to Identify Missing Interact",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "omics",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202612080953-cdd-phd-opportunity-integrating-foundation-models-and-biological-knowledge-to-identify-missing-interact",
+      "description": "PhD Opportunity: Integrating Foundation Models and Biological Knowledge to Identify Missing Interact \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t PhD Opportunity: Integrating Foundation Models and Biological Knowledge to Identify Missing Interact | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._m",
+      "deadline": "07/06/2027",
+      "score": 99,
+      "matched": [
+        "r",
+        "omics",
+        "multi-omics",
+        "python",
+        "bioinformatics",
+        "bioinformatique",
+        "computational biology",
+        "phd"
+      ],
+      "source": "SFBI France"
+    },
     {
       "title": "Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc",
       "org": "INSERM",
@@ -92,26 +114,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "Modeling and Simulation Scientist, MonolixSuite Product Team",
-      "org": "SFBI France",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610200959-cdi-modeling-and-simulation-scientist-monolixsuite-product-team",
-      "description": "Modeling and Simulation Scientist, MonolixSuite Product Team \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Modeling and Simulation Scientist, MonolixSuite Product Team | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getT",
-      "deadline": "",
-      "score": 87,
-      "matched": [
-        "r",
-        "biostatistics",
-        "python",
-        "bioinformatique",
-        "computational biology",
-        "phd"
-      ],
-      "source": "SFBI France"
-    },
-    {
       "title": "Bioinformatician Engineer - Long-read sequencing and transcriptomics",
       "org": "SFBI France",
       "country": "França",
@@ -173,6 +175,26 @@
         "postdoctoral",
         "linux",
         "clinical"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "PhD Opportunity: Multimodal Functional Prediction and Uncertainty Quantification for Microbial Genom",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "omics",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202612080959-cdd-phd-opportunity-multimodal-functional-prediction-and-uncertainty-quantification-for-microbial-genom",
+      "description": "PhD Opportunity: Multimodal Functional Prediction and Uncertainty Quantification for Microbial Genom \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t PhD Opportunity: Multimodal Functional Prediction and Uncertainty Quantification for Microbial Genom | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._m",
+      "deadline": "07/06/2027",
+      "score": 80,
+      "matched": [
+        "r",
+        "python",
+        "bioinformatics",
+        "bioinformatique",
+        "computational biology",
+        "phd"
       ],
       "source": "SFBI France"
     },
