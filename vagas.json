@@ -1,7 +1,30 @@
 {
-  "updated_at": "2026-12-09 22:01 UTC",
-  "count": 15,
+  "updated_at": "2026-12-10 23:44 UTC",
+  "count": 16,
   "jobs": [
+    {
+      "title": "Ingénieur.e Bioinformaticien.ne (H/F) Analyste single-cell RNAseq",
+      "org": "INSERM",
+      "country": "França",
+      "category": "rshiny",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202612101040-cdd-ingenieure-bioinformaticienne-hf-analyste-single-cell-rnaseq",
+      "description": "Ingénieur.e Bioinformaticien.ne (H/F) Analyste single-cell RNAseq \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Ingénieur.e Bioinformaticien.ne (H/F) Analyste single-cell RNAseq | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new D",
+      "deadline": "",
+      "score": 99,
+      "matched": [
+        "r",
+        "biostatistics",
+        "python",
+        "git",
+        "docker",
+        "bioinformatique",
+        "computational biology",
+        "ingénieur de recherche",
+        "workflow"
+      ],
+      "source": "SFBI France"
+    },
     {
       "title": "PhD Opportunity: Integrating Foundation Models and Biological Knowledge to Identify Missing Interact",
       "org": "SFBI France",
