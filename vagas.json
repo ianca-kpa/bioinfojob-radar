@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-13 22:34 UTC",
-  "count": 15,
+  "updated_at": "2026-12-15 03:10 UTC",
+  "count": 17,
   "jobs": [
     {
       "title": "Ingénieur.e Bioinformaticien.ne (H/F) Analyste single-cell RNAseq",
@@ -48,6 +48,28 @@
       "source": "SFBI France"
     },
     {
+      "title": "Bioinformatician position in cancer research (F/M)",
+      "org": "Institut Curie",
+      "country": "França",
+      "category": "omics",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202610160828-cdd-bioinformatician-position-in-cancer-research-fm",
+      "description": "Bioinformatician position in cancer research (F/M) \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Bioinformatician position in cancer research (F/M) | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mt",
+      "deadline": "",
+      "score": 99,
+      "matched": [
+        "r",
+        "omics",
+        "multi-omics",
+        "python",
+        "bioinformatics",
+        "bioinformatique",
+        "phd",
+        "clinical"
+      ],
+      "source": "SFBI France"
+    },
+    {
       "title": "Gustave Roussy, Europe’s leading cancer center is seeking Bioinformatician/Data Scientist/Post-doc",
       "org": "INSERM",
       "country": "França",
@@ -67,28 +89,6 @@
         "computational biology",
         "linux",
         "workflow",
-        "clinical"
-      ],
-      "source": "SFBI France"
-    },
-    {
-      "title": "Bioinformatician position in cancer research (F/M)",
-      "org": "Institut Curie",
-      "country": "França",
-      "category": "omics",
-      "cv": "CV Français (Ingénieur/Postdoc)",
-      "link": "https://www.sfbi.fr/emplois/offre/202610160828-cdd-bioinformatician-position-in-cancer-research-fm",
-      "description": "Bioinformatician position in cancer research (F/M) \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Bioinformatician position in cancer research (F/M) | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mt",
-      "deadline": "",
-      "score": 99,
-      "matched": [
-        "r",
-        "omics",
-        "multi-omics",
-        "python",
-        "bioinformatics",
-        "bioinformatique",
-        "phd",
         "clinical"
       ],
       "source": "SFBI France"
@@ -133,6 +133,25 @@
         "python",
         "bioinformatique",
         "linux"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "Ingénieur·e en bioinformatique - Pipelines multi-omiques et IA",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "rshiny",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202612140107-cdd-ingenieure-en-bioinformatique-pipelines-multi-omiques-et-ia",
+      "description": "Ingénieur·e en bioinformatique - Pipelines multi-omiques et IA \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Ingénieur·e en bioinformatique - Pipelines multi-omiques et IA | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().",
+      "deadline": "10/01/2027",
+      "score": 87,
+      "matched": [
+        "r",
+        "métabolomique",
+        "omiques",
+        "python",
+        "bioinformatique"
       ],
       "source": "SFBI France"
     },
@@ -257,6 +276,25 @@
         "bioinformatics",
         "bioinformatique",
         "computational biology",
+        "phd"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "Cell-ID MD-PhD/PhD International Research Program",
+      "org": "CNRS",
+      "country": "França",
+      "category": "postdoc",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202612140304-cdd-cell-id-md-phdphd-international-research-program",
+      "description": "Cell-ID MD-PhD/PhD International Research Program \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Cell-ID MD-PhD/PhD International Research Program | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.",
+      "deadline": "10/02/2027",
+      "score": 73,
+      "matched": [
+        "omics",
+        "multi-omics",
+        "data integration",
+        "bioinformatique",
         "phd"
       ],
       "source": "SFBI France"
