@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16 17:47 UTC",
-  "count": 14,
+  "updated_at": "2026-12-17 13:58 UTC",
+  "count": 12,
   "jobs": [
     {
       "title": "Ingénieur.e Bioinformaticien.ne (H/F) Analyste single-cell RNAseq",
@@ -194,27 +194,6 @@
       "source": "SFBI France"
     },
     {
-      "title": "Bioinformatics Data Engineer",
-      "org": "Rivercell",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Metabolomics & R/Shiny",
-      "link": "https://www.arbeitnow.fr/jobs/companies/rivercell/bioinformatics-data-engineer-paris-368575",
-      "description": "  The Role   You will join Rivercell's team as a  Bioinformatics Data Engineer , contributing to the datasets used to train and evaluate our AI virtual cell models. You will develop and maintain pipelines that turn sequencing and imaging data into versioned, analysis-ready datasets. Working with our ML scientists, biologists, chemists, and engineers, you will help improve data quality, harmonizati",
-      "deadline": "",
-      "score": 80,
-      "matched": [
-        "omics",
-        "python",
-        "bioinformatics",
-        "computational biology",
-        "phd",
-        "workflow",
-        "reproducible"
-      ],
-      "source": "Arbeitnow API"
-    },
-    {
       "title": "Cell-ID MD-PhD/PhD International Research Program",
       "org": "CNRS",
       "country": "França",
@@ -269,24 +248,6 @@
         "bioinformatique"
       ],
       "source": "SFBI France"
-    },
-    {
-      "title": "Ingénieur d’études en modélisation moléculaire F/H",
-      "org": "Université de Technologie de Compiègne",
-      "country": "França",
-      "category": "rshiny",
-      "cv": "CV Metabolomics & R/Shiny",
-      "link": "https://www.arbeitnow.fr/jobs/companies/universite-de-technologie-de-compiegne/ingenieur-detudes-en-modelisation-moleculaire-f-h-compiegne-34357",
-      "description": " L'Université de technologie de Compiègne recherche un ingénieur d’études en modélisation moléculaire F/H, support à l’analyse de données omics, gestion et sécurisation des données, gestion des équipements, au laboratoire Génie Enzymatique et Cellulaire (GEC).   Vos missions     Contribuer aux activités de recherche en modélisation moléculaire et en bioinformatique, notamment par le développement ",
-      "deadline": "",
-      "score": 60,
-      "matched": [
-        "omics",
-        "omiques",
-        "bioinformatique",
-        "ingénieur de recherche"
-      ],
-      "source": "Arbeitnow API"
     }
   ]
 }
