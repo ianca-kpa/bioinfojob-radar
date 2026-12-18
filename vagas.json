@@ -1,7 +1,81 @@
 {
-  "updated_at": "2026-12-17 13:58 UTC",
-  "count": 12,
+  "updated_at": "2026-12-18 13:37 UTC",
+  "count": 17,
   "jobs": [
+    {
+      "title": "Postdoctoral Researcher in Computational Biology and Plant–Microbiome Interactions",
+      "org": "INRAE",
+      "country": "França",
+      "category": "postdoc",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202612170236-cdd-postdoctoral-researcher-in-computational-biology-and-plantmicrobiome-interactions",
+      "description": "Postdoctoral Researcher in Computational Biology and Plant–Microbiome Interactions \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Postdoctoral Researcher in Computational Biology and Plant–Microbiome Interactions | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            ",
+      "deadline": "15/02/2027",
+      "score": 99,
+      "matched": [
+        "metabolomics",
+        "omics",
+        "multi-omics",
+        "microbiology",
+        "data integration",
+        "bioinformatics",
+        "bioinformatique",
+        "computational biology",
+        "phd",
+        "postdoc",
+        "postdoctoral",
+        "reproducible"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "Developing a robust causal inference framework to elucidate the role of sex hormones in asthma risk",
+      "org": "Institut Pasteur",
+      "country": "França",
+      "category": "postdoc",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202612171037-cdd-developing-a-robust-causal-inference-framework-to-elucidate-the-role-of-sex-hormones-in-asthma-risk",
+      "description": "Developing a robust causal inference framework to elucidate the role of sex hormones in asthma risk \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Developing a robust causal inference framework to elucidate the role of sex hormones in asthma risk | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm",
+      "deadline": "16/01/2027",
+      "score": 99,
+      "matched": [
+        "r",
+        "omics",
+        "multi-omics",
+        "biostatistics",
+        "python",
+        "bioinformatics",
+        "bioinformatique",
+        "computational biology",
+        "postdoc",
+        "postdoctoral",
+        "clinical"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "Bioinformatician (6-months fixed-term contract)",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "rshiny",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202612160257-cdd-bioinformatician-6-months-fixed-term-contract",
+      "description": "Bioinformatician (6-months fixed-term contract) \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Bioinformatician (6-months fixed-term contract) | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Star",
+      "deadline": "01/02/2027",
+      "score": 99,
+      "matched": [
+        "r",
+        "omics",
+        "python",
+        "git",
+        "docker",
+        "bioinformatics",
+        "bioinformatique",
+        "computational biology",
+        "reproducible"
+      ],
+      "source": "SFBI France"
+    },
     {
       "title": "Ingénieur.e Bioinformaticien.ne (H/F) Analyste single-cell RNAseq",
       "org": "INSERM",
@@ -48,6 +122,28 @@
       "source": "SFBI France"
     },
     {
+      "title": "Bioinformatician position in cancer research (F/M)",
+      "org": "Institut Curie",
+      "country": "França",
+      "category": "omics",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202610160828-cdd-bioinformatician-position-in-cancer-research-fm",
+      "description": "Bioinformatician position in cancer research (F/M) \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t Bioinformatician position in cancer research (F/M) | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mt",
+      "deadline": "",
+      "score": 99,
+      "matched": [
+        "r",
+        "omics",
+        "multi-omics",
+        "python",
+        "bioinformatics",
+        "bioinformatique",
+        "phd",
+        "clinical"
+      ],
+      "source": "SFBI France"
+    },
+    {
       "title": "Postdoc in statistical genetics – Decoding the genetics of young-onset diabetes",
       "org": "SFBI France",
       "country": "França",
@@ -87,6 +183,26 @@
         "python",
         "bioinformatique",
         "linux"
+      ],
+      "source": "SFBI France"
+    },
+    {
+      "title": "QSP Project Manager",
+      "org": "SFBI France",
+      "country": "França",
+      "category": "rshiny",
+      "cv": "CV Français (Ingénieur/Postdoc)",
+      "link": "https://www.sfbi.fr/emplois/offre/202612170318-cdi-qsp-project-manager",
+      "description": "QSP Project Manager \n\n\n\n\n\n \n\n\n\n\n\n \n\t \n\t\t \n\t\t \n\t\t\n\t\t \n\t\t \n\t\t\n\n\t\t\n          \n\t\t  \n\t\t  \n\t\t\n\t\t\n\t\t\t\n\t\t QSP Project Manager | SFBI Société Française de Bioinformatique \n\t\t \n\t\t<!--  -->\n\t\t \n\n\t\t \n\t\t \n             \n            var _mtm = window._mtm = window._mtm || [];\n            _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});\n            (function() {\n                var d=do",
+      "deadline": "",
+      "score": 87,
+      "matched": [
+        "r",
+        "omics",
+        "python",
+        "git",
+        "bioinformatique",
+        "clinical"
       ],
       "source": "SFBI France"
     },
