@@ -1349,6 +1349,8 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
       }
 
       let loadedFromJson = false;
+      let jsonUpdatedAt = 'indisponível';
+      let newJobCount = 0;
       const fresh = [];
       const strictRegex = /\b(bioinformatic\w*|metabolomic\w*|multi-?omics|omics|computational biolog\w*|biostatistic\w*|r\s*shiny|microbiolog\w*|antimicrobial\w*|mycolog\w*|genomic\w*|transcriptomic\w*|proteomic\w*)\b/i;
 
@@ -1357,10 +1359,10 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
         const resJson = await fetch(`./vagas.json?t=${Date.now()}`);
         if (resJson.ok) {
           const dataJson = await resJson.json();
+          jsonUpdatedAt = dataJson.updated_at || jsonUpdatedAt;
           if (Array.isArray(dataJson.jobs) && dataJson.jobs.length > 0) {
             fresh.push(...dataJson.jobs);
             loadedFromJson = true;
-            statusText.textContent = `Atualizado via GitHub Actions (${dataJson.updated_at}) — ${dataJson.jobs.length} vagas ranqueadas!`;
           }
         }
       } catch (_) {}
@@ -1477,6 +1479,9 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
 
       // Deduplica e atualiza o painel
       if (fresh.length > 0) {
+        const previousKeys = new Set(dynamicJobs.map(job =>
+          job.link || (job.title || '').toLowerCase()
+        ));
         const seen = new Set();
         dynamicJobs = fresh.filter(j => {
           const key = j.link || j.title.toLowerCase();
@@ -1484,9 +1489,16 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
           seen.add(key);
           return true;
         });
-        if (!loadedFromJson) {
-          statusText.textContent = `Busca ao vivo concluída (${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}) — ${dynamicJobs.length} vagas reais encontradas!`;
-        }
+        const copenhagenJobs = dynamicJobs.filter(job =>
+          (job.country || '').toLowerCase().includes('copenhaga')
+        ).length;
+        newJobCount = dynamicJobs.filter(job =>
+          !previousKeys.has(job.link || (job.title || '').toLowerCase())
+        ).length;
+        const updateTime = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        statusText.textContent = loadedFromJson
+          ? `Dados atualizados ${jsonUpdatedAt} + feeds ao vivo — ${dynamicJobs.length} vagas; ${copenhagenJobs} em Copenhaga.`
+          : `Busca concluída às ${updateTime} — ${dynamicJobs.length} vagas; ${copenhagenJobs} em Copenhaga.`;
         statusDot.classList.remove('bg-cyan-500');
         statusDot.classList.add('bg-emerald-500');
       } else if (!loadedFromJson) {
@@ -1497,7 +1509,10 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
 
       renderSampleJobs(currentRadarCategory);
       if (manualTrigger) {
-        showToast(`Busca concluída: ${getAllScoredJobs().length} vagas reais listadas!`);
+        const copenhagenJobs = dynamicJobs.filter(job =>
+          (job.country || '').toLowerCase().includes('copenhaga')
+        ).length;
+        showToast(`Busca concluída: ${newJobCount} novas vagas; ${copenhagenJobs} em Copenhaga.`);
       }
     }
 
@@ -1957,7 +1972,7 @@ Ianca Karine Prudencio de Albuquerque, PhD</textarea>
     // =========================================================================
     // 5. ATUALIZAÇÃO DINÂMICA VIA VAGAS.JSON & API EUROPEIA ABERTA
     // =========================================================================
-    async function fetchDynamicFeeds(manualTrigger = false) {
+    async function fetchDynamicFeedsLegacy(manualTrigger = false) {
       const statusText = document.getElementById('feed-status-text');
       const statusDot = document.getElementById('feed-status-dot');
       if (manualTrigger) {

@@ -1,5 +1,7 @@
 import json
 import re
+from html import unescape
+from urllib.parse import urljoin
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
@@ -295,27 +297,48 @@ def fetch_ucph_vacancies():
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (BioinfoJobRadar/4.6)"})
         with urllib.request.urlopen(req, timeout=25) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
-            links = re.findall(r'<a[^>]+href=["\']([^"\']*show-vacancy[^"\']*|https?://employment\.ku\.dk/[^"\']+)["\'][^>]*>(.*?)</a>', html, re.IGNORECASE | re.DOTALL)
-            for href, raw_title in links:
-                title = re.sub("<[^<]+?>", "", raw_title).strip()
+            anchors = re.finditer(
+                r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',
+                html,
+                re.IGNORECASE | re.DOTALL
+            )
+            seen = set()
+            for anchor in anchors:
+                href, raw_title = anchor.groups()
+                if not re.search(r"show-vacancy|vacan|position|job", href, re.IGNORECASE):
+                    if not re.match(r"https?://employment\.ku\.dk/", href, re.IGNORECASE):
+                        continue
+
+                title = unescape(re.sub("<[^<]+?>", " ", raw_title))
+                title = re.sub(r"\s+", " ", title).strip()
                 if len(title) < 12 or is_excluded_job(title):
                     continue
-                if STRICT_DOMAIN_REGEX.search(title):
-                    full_link = href if href.startswith("http") else f"https://employment.ku.dk{href}"
-                    score, matched = compute_score(title + " Postdoc Bioinformatics Omics")
-                    jobs.append({
-                        "title": title,
-                        "org": "University of Copenhagen (UCPH)",
-                        "country": "Copenhaga (Dinamarca)",
-                        "category": infer_category(title.lower()),
-                        "cv": "CV Metabolomics & R/Shiny",
-                        "link": full_link,
-                        "description": title,
-                        "deadline": extract_application_deadline(title, ""),
-                        "score": max(65, score),
-                        "matched": matched or ["Bioinformatics", "Postdoc"],
-                        "source": "UCPH Oficial"
-                    })
+                context_start = max(0, anchor.start() - 900)
+                context_end = min(len(html), anchor.end() + 900)
+                context = unescape(re.sub("<[^<]+?>", " ", html[context_start:context_end]))
+                context = re.sub(r"\s+", " ", context).strip()
+                searchable_text = f"{title} {context}"
+                if not STRICT_DOMAIN_REGEX.search(searchable_text):
+                    continue
+
+                full_link = urljoin(url, href)
+                if full_link in seen:
+                    continue
+                seen.add(full_link)
+                score, matched = compute_score(searchable_text)
+                jobs.append({
+                    "title": title,
+                    "org": detect_real_org(searchable_text, "University of Copenhagen (UCPH)"),
+                    "country": "Copenhaga (Dinamarca)",
+                    "category": infer_category(searchable_text.lower()),
+                    "cv": "CV Metabolomics & R/Shiny",
+                    "link": full_link,
+                    "description": context[:400] or title,
+                    "deadline": extract_application_deadline(title, context),
+                    "score": max(65, score),
+                    "matched": matched or ["Bioinformatics", "Postdoc"],
+                    "source": "UCPH Oficial"
+                })
     except Exception as e:
         print("Aviso UCPH:", e)
     return jobs
