@@ -1,5 +1,44 @@
 {
-  "updated_at": "2026-12-24 14:37 UTC",
-  "count": 0,
-  "jobs": []
+  "updated_at": "2026-12-25 14:29 UTC",
+  "count": 2,
+  "jobs": [
+    {
+      "title": "Senior Scientist, Biomedical (K Solutions & Platform) – Oncology",
+      "org": "Owkin",
+      "country": "França",
+      "category": "postdoc",
+      "cv": "CV Metabolomics & R/Shiny",
+      "link": "https://www.arbeitnow.fr/jobs/companies/owkin/senior-scientist-biomedical-k-solutions-platform-oncology-paris-321951",
+      "description": " About us  Owkin is an agentic AI company pioneering Biological Artificial Superintelligence to solve problems in biology where human researchers alone have failed. Owkin builds K Pro - an AI scientist for pharmaceutical research and strategic decision-making. K Pro orchestrates a suite of AI skills and tools to decode complex biology, accelerate research, and dramatically increase productivity. K",
+      "deadline": "",
+      "score": 73,
+      "matched": [
+        "r",
+        "omics",
+        "multi-omics",
+        "phd",
+        "clinical"
+      ],
+      "source": "Arbeitnow API"
+    },
+    {
+      "title": "Head of / VP Biology",
+      "org": "Orakl Oncology",
+      "country": "França",
+      "category": "rshiny",
+      "cv": "CV Metabolomics & R/Shiny",
+      "link": "https://www.arbeitnow.fr/jobs/companies/orakl-oncology/head-of-vp-biology-paris-48934",
+      "description": "  About Orakl Oncology   At Orakl Oncology, we are accelerating the development of oncology treatments. Today, fewer than 5% of new cancer drugs succeed in clinical trials. Clearly, new methods are needed. We combine cutting-edge biology and AI to build the next generation of insight platforms with the world's largest cohort of patient tumor avatars. These avatars fuel our AI-powered predictive en",
+      "deadline": "",
+      "score": 67,
+      "matched": [
+        "omics",
+        "multi-omics",
+        "computational biology",
+        "phd",
+        "clinical"
+      ],
+      "source": "Arbeitnow API"
+    }
+  ]
 }
